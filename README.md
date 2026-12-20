@@ -2,7 +2,7 @@
 
 A retro pulp sci-fi creature-collecting game that runs in the browser. You play a rookie zoologist for the Interstellar Museum, flying across a randomly generated galaxy to catalog every alien lifeform.
 
-![All 42 creatures](images/all-creatures.png)
+![All 60 creatures](images/all-creatures.png)
 
 ## Play
 
@@ -12,7 +12,7 @@ Open `index.html` in any modern browser. Everything (code, art, sound) lives in 
 
 - **Star map:** a new galaxy each game, with 9 planets across 7 biomes. Tougher creatures live farther from the Museum Outpost. Eclipses and meteor showers come and go as you travel.
 - **Turn-based battles:** a team of 6, fighting 1v1, with status effects (radiation, stun, attack and defense changes, healing).
-- **42 hand-drawn creatures** in 6 types (Atomic, Ray, Robot, Mutant, Psychic, Martian) and 4 rarities. Some appear only during eclipses or meteor showers.
+- **60 hand-drawn creatures** in 6 types (Atomic, Ray, Robot, Mutant, Psychic, Martian) and 4 rarities. Some appear only during eclipses or meteor showers.
 - **Capture ray:** your live odds show on the button and depend on the target's health, its rarity, ray upgrades and Stasis Charges.
 - **Mutations:** a Mutagen Serum turns a level 10+ creature into a stronger, recolored form with a signature move. Mutated wild creatures also appear occasionally.
 - **Implants:** 8 craftable cybernetic upgrades, one per creature.
