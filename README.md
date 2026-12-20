@@ -6,19 +6,28 @@ A retro pulp sci-fi creature-collecting game that runs in the browser. You play 
 
 ## Play
 
-Open `index.html` in any modern browser. Everything (code, art, sound) lives in that one file, with no build step and no dependencies. Progress saves to the browser automatically.
+Open `index.html` in any modern browser, or play the hosted copy at https://shidub.github.io/astounding-specimens/. Everything (code, art, sound and music) lives in that one file, with no build step and no dependencies. Progress saves to the browser automatically.
 
 ## Features
 
 - **Star map:** a new galaxy each game, with 9 planets across 7 biomes. Tougher creatures live farther from the Museum Outpost. Eclipses and meteor showers come and go as you travel.
+- **Planet hazards:** radiation storms, solar glare, magnetic storms, spore clouds, psychic fog and low gravity. Each one boosts one type and changes how battles play out.
 - **Turn-based battles:** a team of 6, fighting 1v1, with status effects (radiation, stun, attack and defense changes, healing).
 - **60 hand-drawn creatures** in 6 types (Atomic, Ray, Robot, Mutant, Psychic, Martian) and 4 rarities. Some appear only during eclipses or meteor showers.
+- **Passive traits:** every creature has one of 12, such as Radioactive, Hive mind, Sturdy or Intimidating.
+- **Colour variants:** about 1 in 150 wild creatures has rare colouring and sparkles, and gets its own mark in the catalog.
 - **Capture ray:** your live odds show on the button and depend on the target's health, its rarity, ray upgrades and Stasis Charges.
 - **Mutations:** a Mutagen Serum turns a level 10+ creature into a stronger, recolored form with a signature move. Mutated wild creatures also appear occasionally.
 - **Implants:** 8 craftable cybernetic upgrades, one per creature.
+- **Gene splicer:** combine two creatures into an egg that inherits a move from the donor. Eggs hatch after three warp jumps.
+- **Your starship:** upgrade the capture ray, warp drive (which planets you can reach), bio-scanner, hull plating and cargo bay.
+- **Museum ranks:** eight ranks from Volunteer to Legend of the Museum. Each promotion brings rewards and unlocks new ship plans and facilities.
+- **Mission board:** the Museum posts three missions at a time for salvage, items and implants.
 - **Salvage and crafting** in the ship lab.
-- **Five rival collectors** to duel for prized specimens, including a final secret rival.
-- Synth sound effects, a phone-friendly layout and keyboard shortcuts.
+- **Five rival collectors** to duel for prized specimens, then a **final showdown** aboard the Collector's Ark and an ending.
+- **Achievements** (25) and **field notes** that record where and when you first caught each species.
+- **Online (Claude artifact version only):** a holo-arena where you fight holographic copies of other players' teams at level 30, and a trading post where you swap specimens through an escrow, so a trade can't duplicate or lose a creature. The GitHub Pages copy plays fully offline and shows these two as unavailable.
+- Synth sound effects and music, a phone-friendly layout and keyboard shortcuts.
 
 ## Type match-ups
 

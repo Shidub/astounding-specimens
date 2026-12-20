@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Astounding Specimens!</title>
-<meta name="claude:search" content="A retro pulp sci-fi creature collecting game. Fly a rocket across a randomly generated star map, land on alien planets, battle wild creatures in turn-based fights and catch them with a capture ray to fill the Museum catalog of 60 aliens. Craft cybernetic implants, mutate creatures into stronger forms and duel rival collectors for prized specimens. Bold 1950s poster colors and hand-drawn alien critters, like a monster-taming RPG in the browser.">
+<meta name="claude:search" content="A retro pulp sci-fi creature collecting game. Fly a rocket across a randomly generated star map, land on alien planets, battle wild creatures in turn-based fights and catch them with a capture ray to fill the Museum catalog of 60 aliens. Upgrade your starship, rise through the Museum ranks, splice eggs, hunt rare colour variants, take Museum missions, mutate creatures and duel rival collectors, other players' holo-teams and the Collector in a final showdown. Bold 1950s poster colors and hand-drawn alien critters, like a monster-taming RPG in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:16px}
 .bar.xp{height:7px}.bar.xp i{background:#5fd1ff}
 .mon{width:100%;height:auto;display:block;overflow:visible}
 .mon *{stroke:#140a26;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.mon .ns{stroke:none}
+.mon .ns,.mon .spk *{stroke:none}
 .sil *{fill:#0d0620!important;stroke:#0d0620!important;opacity:1!important}
 .sil .ns[opacity]{opacity:0!important}
 nav#nav{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel2);border-top:4px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -155,11 +155,44 @@ nav#nav[hidden]{display:none}
 @media(max-width:640px){.rport{width:17%;top:3%}}
 .pips{display:flex;gap:4px;margin:2px 0 4px}.pips i{width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--line)}.pips i.out{background:#9a8fb0;opacity:.6}
 .keys{font-size:13px;margin-top:14px}@media(hover:none){.keys{display:none}}
+/* v6 */
+.tag-v{font-size:12px;font-weight:800;padding:1px 7px;border-radius:6px;background:#fff36b;color:var(--line);border:2px solid var(--line)}
+.hz{background:#4a1f3f;border:3px solid var(--line);border-radius:10px;padding:4px 10px;font-size:15px;margin-top:6px}
+.hzb{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:2;background:var(--line);color:#fff36b;font:800 13px Barlow,sans-serif;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.rankcard{display:flex;gap:16px;align-items:center}
+.badge{flex:none;width:64px;height:64px;display:grid;place-items:center;font:28px Bungee,sans-serif;color:var(--line);background:var(--gold);border:3px solid var(--line);clip-path:polygon(50% 0,61% 18%,80% 8%,78% 30%,100% 32%,86% 50%,100% 68%,78% 70%,80% 92%,61% 82%,50% 100%,39% 82%,20% 92%,22% 70%,0 68%,14% 50%,0 32%,22% 30%,20% 8%,39% 18%)}
+.missions,.eggs,.notes,.achs,.opps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mission{display:flex;flex-direction:column;gap:6px}.mission .btn{margin-top:auto}
+.mission.done{background-color:#2f5a3a}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.pick{background:var(--panel2);border:3px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pick .mon{max-width:66px}.pick small{color:var(--dim)}
+.pick.on{background:var(--gold);color:var(--line)}.pick.on small{color:var(--line)}
+.egg{display:flex;gap:12px;align-items:center}
+.ship{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.module{display:flex;flex-direction:column;gap:4px}.module .btn{align-self:flex-start}
+.mk{font:15px Bungee,sans-serif;color:var(--gold)}
+.pips2{display:flex;gap:6px}.pips2 i{width:28px;height:10px;border:2px solid var(--line);border-radius:4px;background:#140a26}.pips2 i.on{background:var(--teal)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:800 15px Barlow,sans-serif;min-height:44px;padding:6px 14px;border:3px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--line)}
+.note{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;text-align:left;cursor:pointer;align-items:center}
+.note .art,.egg>div:first-child{background:var(--panel2);border:3px solid var(--line);border-radius:10px;padding:4px}
+.ach{display:flex;gap:12px;align-items:center;opacity:.55}.ach.got{opacity:1}
+.medal{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:22px Bungee,sans-serif;background:#140a26;border:3px solid var(--line);color:var(--dim)}
+.ach.got .medal{background:var(--gold);color:var(--line)}
+.mini-team{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.mini-team>div{width:46px;background:var(--panel2);border:2px solid var(--line);border-radius:8px;padding:2px}
+.opp{display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+input,select{font:700 16px Barlow,sans-serif;min-height:44px;padding:6px 10px;border:3px solid var(--line);border-radius:10px;background:var(--ink);color:var(--line)}
+#cs{flex:1;min-width:160px}
+.pl.far{opacity:.45}
+.arena.holo{background:repeating-linear-gradient(0deg,rgba(127,246,255,.12) 0 2px,transparent 2px 8px),#0f3e52}
+.arena.holo .spr{filter:drop-shadow(0 0 6px #7ff6ff) saturate(.8);opacity:.92}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<claude-header><span class="brand">Astounding Specimens!</span><button class="icon-btn" id="mute" aria-label="Toggle sound" title="Sound">♪</button></claude-header>
+<claude-header><span class="brand">Astounding Specimens!</span><button class="icon-btn" id="music" title="Music" style="padding:0 10px">♫ Off</button><button class="icon-btn" id="mute" aria-label="Toggle sound" title="Sound">♪</button></claude-header>
 <main id="app"><p>Fueling the rocket…</p></main>
 <nav id="nav" hidden></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -257,10 +290,58 @@ const RECIPES=[
  {id:'spark',cat:'Supplies',n:'Revive Spark',d:'Wakes a fainted creature at half health.',cost:{isotope:2,crystal:2},give:()=>S.items.spark++},
  {id:'charge',cat:'Supplies',n:'Stasis Charge',d:'Makes your next capture shot 1.5\u00d7 as likely to work.',cost:{crystal:2,isotope:1},give:()=>S.items.charge++},
  {id:'serum',cat:'Supplies',n:'Mutagen Serum',d:'Mutates a creature of level 10 or higher: +15% to every stat, a new look and a signature move. Use it from the Team screen.',cost:{goo:4,isotope:3,crystal:2},give:()=>S.items.serum++},
- ...Object.entries(IMP).map(([id,x])=>({id,cat:'Implants',n:x.n,d:x.d+' Fit it from the Team screen.',cost:x.cost,give:()=>S.implants[id]=(S.implants[id]||0)+1})),
- {id:'ray2',cat:'Upgrades',n:'Capture Ray Mk II',d:'Permanent upgrade. Capture odds \u00d71.35.',cost:{scrap:6,crystal:4},show:()=>S.ray===1,give:()=>S.ray=2},
- {id:'ray3',cat:'Upgrades',n:'Capture Ray Mk III',d:'Permanent upgrade. Capture odds \u00d71.8.',cost:{scrap:10,isotope:6,crystal:6},show:()=>S.ray===2,give:()=>S.ray=3}
+ ...Object.entries(IMP).map(([id,x])=>({id,cat:'Implants',n:x.n,d:x.d+' Fit it from the Team screen.',cost:x.cost,give:()=>S.implants[id]=(S.implants[id]||0)+1}))
 ];
+const SHIP={
+ ray:{n:'Capture ray',d:['Capture odds \u00d71.','Capture odds \u00d71.35.','Capture odds \u00d71.8.'],cost:[0,{scrap:6,crystal:4},{scrap:10,isotope:6,crystal:6}],rank:[0,0,2]},
+ warp:{n:'Warp drive',d:['Reaches the 5 nearest planets.','Reaches the 7 nearest planets.','Reaches every planet in the galaxy.'],cost:[0,{scrap:6,isotope:5},{scrap:10,isotope:8,crystal:4}],rank:[0,2,4]},
+ scan:{n:'Bio-scanner',d:['Standard sensors.','Rare and legendary creatures turn up 1.5\u00d7 as often, and so do colour variants.','Rare and legendary creatures and colour variants turn up twice as often.'],cost:[0,{crystal:5,scrap:3},{crystal:8,isotope:4,scrap:4}],rank:[0,1,5]},
+ hull:{n:'Hull plating',d:['If your whole team faints, you drop a quarter of your salvage.','If your whole team faints, you drop an eighth of your salvage.','If your whole team faints, you keep all your salvage.'],cost:[0,{scrap:6,goo:2},{scrap:9,goo:4,crystal:2}],rank:[0,0,3]},
+ cargo:{n:'Cargo bay',d:['3 salvage searches per planet visit.','4 salvage searches per planet visit.','5 salvage searches per planet visit.'],cost:[0,{scrap:4,goo:3},{scrap:7,goo:5,isotope:2}],rank:[0,1,3]}
+};
+const MK=['','I','II','III'],REACH=[0,5,7,99];
+const RANKS=[
+ {at:0,n:'Volunteer'},
+ {at:5,n:'Field Assistant',u:'The mission board opens at the Outpost. Plans arrive for Bio-scanner Mk II and Cargo bay Mk II.',g:()=>{S.items.charge+=2},gt:'2 Stasis Charges'},
+ {at:10,n:'Junior Zoologist',u:'The gene splicer and the holo-arena open. Plans arrive for Warp drive Mk II and Capture ray Mk III.',g:()=>{S.items.spark++},gt:'a Revive Spark'},
+ {at:18,n:'Zoologist',u:'The trading post opens. Plans arrive for Hull plating Mk III and Cargo bay Mk III.',g:()=>{S.items.serum++},gt:'a Mutagen Serum'},
+ {at:26,n:'Senior Zoologist',u:'Plans arrive for Warp drive Mk III. Soon every planet will be within reach.',g:()=>{S.items.gel+=3},gt:'3 Med Gels'},
+ {at:35,n:'Expedition Leader',u:'Plans arrive for Bio-scanner Mk III.',g:()=>{S.items.serum++},gt:'a Mutagen Serum'},
+ {at:45,n:'Head of Xenobiology',u:'The Museum shares its greatest secret: the location of the Collector\u2019s Ark. Beat all five rivals and the Ark will come to you.',g:()=>{S.items.spark+=2},gt:'2 Revive Sparks'},
+ {at:60,n:'Legend of the Museum',u:'Every known lifeform, cataloged. Your name goes over the Museum\u2019s front door.',g:()=>{S.items.serum+=2},gt:'2 Mutagen Serums'}
+];
+const rankOf=n=>{let r=0;RANKS.forEach((x,i)=>{if(n>=x.at)r=i});return r};
+const TRAIT={
+ glow:{n:'Radioactive',d:'Creatures that hit it may be irradiated.'},
+ static:{n:'Static skin',d:'Creatures that hit it may be stunned.'},
+ hide:{n:'Thick hide',d:'Takes 12% less damage.'},
+ hive:{n:'Hive mind',d:'Heals 1/16 of its health every turn.'},
+ rage:{n:'Berserker',d:'Hits 30% harder when below a third of its health.'},
+ sure:{n:'Sharpshooter',d:'Its moves never miss.'},
+ lucky:{n:'Lucky',d:'One hit in eight is a critical hit, doing 1.5\u00d7 damage.'},
+ sturdy:{n:'Sturdy',d:'Survives a knockout blow from full health with 1 HP.'},
+ calm:{n:'Clear mind',d:'Cannot be stunned.'},
+ lead:{n:'Rad-proof',d:'Cannot be irradiated.'},
+ scare:{n:'Intimidating',d:'Lowers the foe\u2019s attack when it enters battle.'},
+ swift:{n:'Swift',d:'15% faster.'}
+};
+const TRT={fizzlet:'glow',reactorox:'hide',lumipede:'glow',geigerbat:'swift',neutronewt:'lead',mushroomb:'rage',gammammoth:'sturdy',sparkroach:'static',ionion:'scare',fissionix:'rage',
+ zappit:'swift',prismoth:'lucky',flashlite:'static',lenslug:'hide',flarefox:'rage',glimmeray:'sure',coronet:'glow',twinklet:'lucky',prismadillo:'hide',laserpent:'sure',
+ boltbot:'sturdy',servoctopus:'sure',cograt:'swift',toastron:'static',rotorbee:'swift',gyrobot:'calm',omegatron:'hide',springer:'lucky',drillmole:'sturdy',mechaurus:'scare',
+ gloop:'hive',tentaclaw:'rage',croakoid:'hive',fungoid:'lead',cyclopup:'sure',chompweed:'rage',behemaw:'scare',blobbit:'hive',wartwyrm:'hide',primordia:'sturdy',
+ brainling:'calm',hypnowl:'sure',peeper:'lucky',sleepeep:'calm',fortunoid:'lucky',telekitty:'swift',sphinxar:'scare',thinkfish:'calm',hatrick:'lucky',moonmonk:'calm',
+ marsnip:'swift',saucerian:'scare',zorblet:'lucky',canalope:'sturdy',tripodder:'sure',spudnik:'hide',grandzorbo:'scare',dustbunny:'static',saucerling:'swift',marsquatch:'rage'};
+const tr=m=>TRT[m.id];
+const HZ={
+ rad:{n:'Radiation storm',t:'Atomic',d:'Atomic moves hit 30% harder. Other creatures lose a little health every turn.'},
+ glare:{n:'Solar glare',t:'Ray',d:'Ray moves hit 30% harder. Every other move misses more often.'},
+ mag:{n:'Magnetic storm',t:'Robot',d:'Robot moves hit 30% harder. The capture ray drifts, so captures are harder.'},
+ spore:{n:'Spore cloud',t:'Mutant',d:'Mutant moves hit 30% harder. Every creature heals a little each turn.'},
+ fog:{n:'Psychic fog',t:'Psychic',d:'Psychic moves hit 30% harder. Other moves miss more often.'},
+ grav:{n:'Low gravity',t:'Martian',d:'Martian moves hit 30% harder. Moves with 80 or more power miss more often.'}
+};
+const HZK=Object.keys(HZ);
+const SPLICE={goo:3,crystal:2};
 
 /* ---------- creature art ---------- */
 const E=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle class="ns" cx="${x+r*.25}" cy="${y+r*.1}" r="${r*.5}" fill="#140a26"/><circle class="ns" cx="${x+r*.42}" cy="${y-r*.3}" r="${r*.2}" fill="#fff"/>`;
@@ -494,12 +575,20 @@ const RIV={
   art:'<path d="M10 100Q14 72 50 70Q86 72 90 100Z" fill="#3a3548"/><path d="M30 76L38 56L50 72L62 56L70 76Z" fill="#4a4460"/><ellipse cx="50" cy="52" rx="16" ry="18" fill="#1d1730"/><path d="M32 38Q32 16 50 16Q68 16 68 38Z" fill="#2a2540"/><ellipse cx="50" cy="38" rx="32" ry="7" fill="#2a2540"/><path d="M33 33h34" fill="none" style="stroke:#ff4f3a;stroke-width:4"/><ellipse class="ns" cx="43" cy="52" rx="4.5" ry="2.5" fill="#fff36b"/><ellipse class="ns" cx="57" cy="52" rx="4.5" ry="2.5" fill="#fff36b"/>'}
 };
 const RORDER=['klaw','nebula','kranium','zarg','collector'];
+RIV.ark={n:'The Collector',s:'Collector',title:'Last stand aboard the Ark',
+ team:[['coronet',0,1,'boots'],['primordia',0,1,'regen'],['omegatron',1,1,'plate'],['grandzorbo',1,1,'damp'],['fissionix',2,1,'chip'],['saucerian',3,1,'amp']],prize:{id:'fissionix',shiny:1},
+ intro:'You have cataloged nearly everything that crawls, glows or hovers. Everything except my finest collection. Let us finish this, zoologist.',
+ lose:'Remarkable. My Ark, my specimens, my life\u2019s work\u2026 outclassed. Take this rarest of firebirds. The Museum has earned it.',win:'Back to the Outpost with you. The Ark will wait. It always waits.',art:RIV.collector.art};
 const svgRival=(id,sil)=>`<svg viewBox="0 0 100 100" class="mon${sil?' sil':''}" role="img" aria-label="${sil?'Unknown rival':RIV[id].n}">${RIV[id].art}</svg>`;
 const hue=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))%997;return 100+h%160};
-const svgMon=(id,sil,mut)=>{const c=CRM[id];
- if(!mut||sil)return `<svg viewBox="0 0 100 100" class="mon${sil?' sil':''}" role="img" aria-label="${sil?'Unknown creature':c.n}">${c.d}</svg>`;
- const h=hue(id),tc=TYPES[c.t].c;
- return `<svg viewBox="0 0 100 100" class="mon" role="img" aria-label="${MUT[c.t].p} ${c.n}"><defs><filter id="h${h}"><feColorMatrix type="hueRotate" values="${h}"/></filter></defs><circle class="ns" cx="50" cy="54" r="44" fill="${tc}" opacity=".2"/><circle class="ns aura" cx="50" cy="54" r="47" fill="none" style="stroke:${tc};stroke-width:3;stroke-dasharray:7 9"/><g filter="url(#h${h})">${c.d}</g>${MUT[c.t].x}</svg>`};
+const SPARK='<g class="ns spk" fill="#fff36b"><path d="M12 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M88 40l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M80 80l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>';
+const svgMon=(id,sil,mut,shiny)=>{const c=CRM[id];
+ if((!mut&&!shiny)||sil)return `<svg viewBox="0 0 100 100" class="mon${sil?' sil':''}" role="img" aria-label="${sil?'Unknown creature':c.n}">${c.d}</svg>`;
+ let defs='',pre='',body=c.d,post='';
+ if(shiny){const v=(hue(id)+150)%360;defs+=`<filter id="v${v}"><feColorMatrix type="hueRotate" values="${v}"/><feColorMatrix type="saturate" values="1.3"/></filter>`;body=`<g filter="url(#v${v})">${body}</g>`;post+=SPARK}
+ if(mut){const h=hue(id),tc=TYPES[c.t].c;defs+=`<filter id="h${h}"><feColorMatrix type="hueRotate" values="${h}"/></filter>`;pre=`<circle class="ns" cx="50" cy="54" r="44" fill="${tc}" opacity=".2"/><circle class="ns aura" cx="50" cy="54" r="47" fill="none" style="stroke:${tc};stroke-width:3;stroke-dasharray:7 9"/>`;body=`<g filter="url(#h${h})">${body}</g>`;post+=MUT[c.t].x}
+ return `<svg viewBox="0 0 100 100" class="mon" role="img" aria-label="${shiny?'Colour variant ':''}${mut?MUT[c.t].p+' ':''}${c.n}"><defs>${defs}</defs>${pre}${body}${post}</svg>`};
+const svgM=(m,sil)=>svgMon(m.id,sil,m.mut,m.shiny);
 
 /* ---------- sound ---------- */
 let AC=null,muted=false;
@@ -531,6 +620,26 @@ const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
 addEventListener('pointerdown',()=>{if(!muted)ac()},{once:true});
 function paintMute(){const b=$('#mute');b.textContent=muted?'Muted':'♪';b.setAttribute('aria-pressed',String(!muted))}
 
+/* ---------- music ---------- */
+let musicOn=false;try{musicOn=localStorage.getItem('as-music')==='1'}catch(e){}
+const mf=n=>440*2**((n-69)/12);
+const SONGS={
+ explore:{bpm:92,bass:[45,41,48,43],ch:[[69,72,76],[65,69,72],[67,72,76],[67,71,74]],bp:[1,0,0,1,0,0,1,0,1,0,0,0,1,0,1,0],lp:[1,0,1,0,0,1,0,1,0,0,1,0,1,0,0,0],lw:'triangle'},
+ battle:{bpm:138,bass:[40,36,38,35],ch:[[64,67,71],[64,67,72],[62,66,69],[63,66,71]],bp:[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1],lp:[1,1,0,1,0,1,1,0,1,0,1,1,0,1,0,1],lw:'square'}
+};
+const MUS={mode:null,step:0,next:0,timer:0};
+function music(mode){MUS.mode=mode;if(!musicOn){clearInterval(MUS.timer);MUS.timer=0;return}if(!MUS.timer)MUS.timer=setInterval(musTick,60)}
+function musTick(){
+ if(!musicOn||muted||!AC||AC.state!=='running'){MUS.next=0;return}
+ const sg=SONGS[MUS.mode]||SONGS.explore,st=60/sg.bpm/4;if(MUS.next<AC.currentTime)MUS.next=AC.currentTime+.05;
+ while(MUS.next<AC.currentTime+.2){const i=MUS.step%64,bar=Math.floor(i/16),s=i%16,dt=MUS.next-AC.currentTime;
+  if(sg.bp[s])tone(mf(sg.bass[bar]+(s%8===6?12:0)),st*1.6,'triangle',.05,0,dt);
+  if(sg.lp[s]){const c=sg.ch[bar];tone(mf(c[(s+bar)%3]+12),st*.9,sg.lw,.014,0,dt)}
+  if(MUS.mode==='battle'&&s%4===0)noise(.04,.03,dt);
+  MUS.step++;MUS.next+=st}
+}
+function paintMusic(){const b=$('#music');if(b){b.textContent=musicOn?'\u266b On':'\u266b Off';b.setAttribute('aria-pressed',String(musicOn))}}
+
 /* ---------- helpers ---------- */
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,R){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -547,16 +656,16 @@ function genGalaxy(seed){
  out.sort((a,b)=>a.lvl-b.lvl);out[0].lvl=3;
  return out;
 }
-function stats(m){const c=CRM[m.id],L=m.lvl,k=m.mut?1.15:1,i=m.imp;return{hp:Math.floor((c.s[0]*L/18+L+12)*k),atk:Math.floor((c.s[1]*L/30+6)*k*(i==='chip'?1.2:1)),def:Math.floor((c.s[2]*L/30+6)*k*(i==='plate'?1.25:1)),spd:Math.floor((c.s[3]*L/30+6)*k*(i==='boots'?1.3:1))}}
+function stats(m){const c=CRM[m.id],L=m.lvl,k=m.mut?1.15:1,i=m.imp;return{hp:Math.floor((c.s[0]*L/18+L+12)*k),atk:Math.floor((c.s[1]*L/30+6)*k*(i==='chip'?1.2:1)),def:Math.floor((c.s[2]*L/30+6)*k*(i==='plate'?1.25:1)),spd:Math.floor((c.s[3]*L/30+6)*k*(i==='boots'?1.3:1)*(TRT[m.id]==='swift'?1.15:1))}}
 const need=L=>Math.floor(L*L*1.6)+12;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function mk(id,lvl){const m={u:uid(),id,lvl,xp:0,hp:0};m.hp=stats(m).hp;return m}
-const known=m=>{const k=CRM[m.id].m.filter(x=>x[1]<=m.lvl).map(x=>x[0]);if(m.mut&&m.lvl>=10)k.push(MUT[CRM[m.id].t].mv);return k.slice(-4)};
+const known=m=>{const k=CRM[m.id].m.filter(x=>x[1]<=m.lvl).map(x=>x[0]);if(m.egg&&!k.includes(m.egg))k.push(m.egg);if(m.mut&&m.lvl>=10)k.push(MUT[CRM[m.id].t].mv);return k.slice(-4)};
 const mn=m=>(m.mut?MUT[CRM[m.id].t].p+' ':'')+CRM[m.id].n;
 const cur=()=>S.loc==='station'?null:S.planets[S.loc];
 const rUnlocked=k=>k!=='collector'||RORDER.slice(0,4).every(x=>S.rivals[x].beat);
 const rivalsAt=i=>RORDER.filter(k=>S.rivals[k].pl===i&&rUnlocked(k));
-function rivalTeam(k){const R=RIV[k],st=S.rivals[k],L=S.planets[st.pl].lvl+1+st.beat*3;return R.team.map(([id,off,mut,imp])=>{const m={u:uid(),id,lvl:Math.max(3,L+off),xp:0,hp:0};if(mut)m.mut=1;if(imp)m.imp=imp;m.hp=stats(m).hp;return m})}
+function rivalTeam(k){const R=RIV[k],L=k==='ark'?Math.max(...S.planets.map(p=>p.lvl))+8+S.final.beat*3:S.planets[S.rivals[k].pl].lvl+1+S.rivals[k].beat*3;return R.team.map(([id,off,mut,imp])=>{const m={u:uid(),id,lvl:Math.max(3,L+off),xp:0,hp:0};if(mut)m.mut=1;if(imp)m.imp=imp;m.hp=stats(m).hp;return m})}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function bar(v,mx,cls=''){const p=Math.max(0,Math.min(100,v/mx*100));return `<div class="bar ${cls}"><i style="width:${p}%;${cls?'':`background:${p<25?'#ff4f3a':p<50?'#ffc43d':'var(--hp)'}`}"></i></div>`}
 const caughtN=()=>Object.keys(S.caught).length;
@@ -564,14 +673,20 @@ const caughtN=()=>Object.keys(S.caught).length;
 /* ---------- state & saving ---------- */
 let S=null,B=null,view='title',selPl=null,eraseArm=false;
 const KEY='astounding-specimens-v1';
-function norm(s){if(s){s.done=!!s.done&&Object.keys(s.caught).length>=CR.length;s.implants=s.implants||{};s.mutlog=s.mutlog||{};s.items.serum=s.items.serum||0;if(!s.rivals){s.rivals={};for(const k of RORDER)s.rivals[k]={pl:Math.min(RIV[k].slot,s.planets.length-1),beat:0}}}return s}
+function norm(s){if(s){s.done=!!s.done&&Object.keys(s.caught).length>=CR.length;s.implants=s.implants||{};s.mutlog=s.mutlog||{};s.items.serum=s.items.serum||0;if(!s.rivals){s.rivals={};for(const k of RORDER)s.rivals[k]={pl:Math.min(RIV[k].slot,s.planets.length-1),beat:0}}
+ s.ship=s.ship||{warp:s.jumps>0?3:1,scan:1,hull:1,cargo:1};s.shinylog=s.shinylog||{};s.notes=s.notes||{};if(!s.ach){s.ach={};if(s.jumps>0)s.achQuiet=1}s.eggs=s.eggs||[];s.missions=s.missions||[];s.final=s.final||{beat:0};
+ s.st=Object.assign({caps:0,evcaps:0,hatched:0,missions:0,searches:0,holo:0,trades:0,hz:{}},s.st||{});
+ if(s.rankSeen===undefined)s.rankSeen=rankOf(Object.keys(s.caught).length);
+ const HR=rng(s.seed+99);s.planets.forEach((p,i)=>{const a=HR(),b=HR();if(p.hz===undefined)p.hz=i&&a<.55?HZK[Math.floor(b*HZK.length)]:null});
+ s.online=s.online||{};
+}return s}
 function loadLocal(){try{const j=localStorage.getItem(KEY);if(j){const s=JSON.parse(j);if(s&&s.v===1)return norm(s)}}catch(e){}return null}
 let dbDoc=null,dbRead=false,dbBusy=false,dbAgain=false,dbTimer=0;
-function save(){if(!S)return;S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(dbTimer);dbTimer=setTimeout(pushDb,1500)}
+function save(){if(!S)return;achCheck();S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(dbTimer);dbTimer=setTimeout(pushDb,1500)}
 async function pushDb(){if(!dbDoc||!dbRead||!S)return;if(dbBusy){dbAgain=true;return}dbBusy=true;try{await dbDoc.set({state:JSON.stringify(S),savedAt:S.savedAt})}catch(e){console.warn('cloud save failed',e)}dbBusy=false;if(dbAgain){dbAgain=false;pushDb()}}
 function newGame(starter){
  const seed=Math.floor(Math.random()*1e9);S=null;
- S={v:1,seed,team:[mk(starter,6)],vault:[],seen:{[starter]:1},caught:{[starter]:1},salv:{scrap:2,isotope:1,goo:2,crystal:1},items:{gel:2,spark:1,charge:0,serum:0},implants:{},mutlog:{},ray:1,planets:genGalaxy(seed),loc:'station',jumps:0,grants:0,done:false};norm(S);
+ S={v:1,seed,notes:{[starter]:{how:'start',t:Date.now()}},team:[mk(starter,6)],vault:[],seen:{[starter]:1},caught:{[starter]:1},salv:{scrap:2,isotope:1,goo:2,crystal:1},items:{gel:2,spark:1,charge:0,serum:0},implants:{},mutlog:{},ray:1,planets:genGalaxy(seed),loc:'station',jumps:0,grants:0,done:false};norm(S);
  save();
 }
 function weather(){
@@ -580,14 +695,15 @@ function weather(){
 }
 
 /* ---------- navigation ---------- */
-const TABS=[['here','Here'],['map','Star map'],['team','Team'],['catalog','Catalog'],['lab','Lab']];
+const TABS=[['here','Here'],['map','Star map'],['team','Team'],['catalog','Catalog'],['lab','Ship']];
 function go(v){
  view=v;
  if(v==='here')v=S.loc==='station'?'station':'planet';
  const showNav=S&&S.team.length&&!['title','starter','battle'].includes(v);
  nav.hidden=!showNav;
- if(showNav)nav.innerHTML=TABS.map(([k,l])=>`<button data-act="go" data-v="${k}" ${view===k?'aria-current="page"':''}>${k==='here'?(S.loc==='station'?'Outpost':'Planet'):l}</button>`).join('');
- ({title:vTitle,starter:vStarter,station:vStation,planet:vPlanet,map:vMap,team:vTeam,catalog:vCatalog,lab:vLab,battle:vBattle})[v]();
+ if(showNav)nav.innerHTML=TABS.map(([k,l])=>`<button data-act="go" data-v="${k}" ${view===k||(k==='here'&&['splice','holo','trade'].includes(view))?'aria-current="page"':''}>${k==='here'?(S.loc==='station'?'Outpost':'Planet'):l}</button>`).join('');
+ ({title:vTitle,starter:vStarter,station:vStation,planet:vPlanet,map:vMap,team:vTeam,catalog:vCatalog,lab:vLab,battle:vBattle,splice:vSplice,holo:vHolo,trade:vTrade})[v]();
+ music(v==='battle'?'battle':'explore');
  if(v!=='battle')scrollTo(0,0);
 }
 
@@ -633,12 +749,17 @@ function curatorLine(){
  const nb=RORDER.filter(k=>S.rivals[k].beat).length;
  if(n>=3&&nb===0)return `Careful out there! Baron Von Klaw, a rival collector, has been spotted on ${S.planets[S.rivals.klaw.pl].n}. Beat him and he\u2019ll have to hand over one of his prize specimens.`;
  if(nb===4&&!S.rivals.collector.beat)return `You\u2019ve beaten all four rivals! But our scanners picked up a strange signal from ${S.planets[S.rivals.collector.pl].n}. Someone called The Collector is waiting. Go prepared.`;
+ if(S.missions.some(mDone))return 'You\u2019ve finished a mission! Claim your reward on the mission board below.';
+ if(arkReady()&&!S.final.beat)return 'The Collector\u2019s Ark has docked right next to the Outpost. This is it, the final showdown. Heal up and good luck!';
+ if(S.rivals.collector.beat===0&&!reach(S.rivals.collector.pl)&&RORDER.slice(0,4).every(x=>S.rivals[x].beat))return 'The Collector is hiding beyond our warp range. Upgrade the Curio\u2019s warp drive to reach that far.';
  if(n<3)return 'Pick any planet on the star map and scan for lifeforms. Weaken a creature before you fire the capture ray, and the odds improve a lot.';
  if(!S.planets.some(p=>p.ev))return `${n} specimens so far, splendid! Watch the star map for cosmic weather. Some creatures only show up during eclipses or meteor showers.`;
  const ev=S.planets.find(p=>p.ev);return `Our telescopes report a ${EV[ev.ev].toLowerCase()} over ${ev.n}! Rare lifeforms come out at times like this.`;
 }
 function vStation(){
- const hurt=S.team.some(m=>m.hp<stats(m).hp);
+ const hurt=S.team.some(m=>m.hp<stats(m).hp),r=myRank(),nx=RANKS[r+1],n=caughtN();
+ fillMissions();rankCheck();
+ const fac=[['splice','Gene splicer',2,`${S.eggs.length?pl(S.eggs.length,'egg')+' incubating':'Breed eggs with borrowed moves'}`],['holo','Holo-arena',2,'Duel other zoologists\u2019 teams'],['trade','Trading post',3,'Swap specimens with other zoologists']];
  app.innerHTML=`<div class="grid2" style="align-items:center">
   <div>${stationArt()}</div>
   <div><h2>Museum Outpost</h2>
@@ -647,11 +768,19 @@ function vStation(){
     <button class="btn teal" data-act="heal" ${hurt?'':'disabled'}>Repair bay<small>${hurt?'Heal your whole team':'Team is fully healed'}</small></button>
     <button class="btn" data-act="go" data-v="map">Star map<small>Pick a planet</small></button>
     <button class="btn ghost" data-act="go" data-v="team">Team &amp; vault<small>${S.team.length} on board, ${S.vault.length} in vault</small></button>
-    <button class="btn ghost" data-act="go" data-v="catalog">Catalog<small>${caughtN()} of ${CR.length}</small></button>
+    <button class="btn ghost" data-act="go" data-v="lab">Ship &amp; lab<small>Upgrades and crafting</small></button>
    </div></div></div>
+ <div class="card rankcard" style="margin-top:26px"><div class="badge">${r+1}</div><div style="flex:1">
+  <p class="muted" style="font-weight:700">Museum rank</p><h3 style="font-size:24px">${RANKS[r].n}</h3>
+  ${nx?`<div class="row" style="gap:8px;flex-wrap:nowrap;margin-top:6px"><div style="flex:1">${bar(n-RANKS[r].at,nx.at-RANKS[r].at,'xp')}</div><b>${n}/${nx.at}</b></div><p style="font-size:14px">Next: <b>${nx.n}</b>. ${nx.u}</p>`:'<p>The highest honour the Museum can give.</p>'}</div></div>
+ ${arkReady()?`<div class="card rivalcard" style="margin-top:22px"><div class="rp">${svgRival('ark')}</div><div><h3>The Collector\u2019s Ark has docked!</h3><p class="muted">${S.final.beat?`Defeated ${S.final.beat}\u00d7. The Ark is back, and its specimens are stronger.`:'A shadowy ship hangs off the Outpost. Six mutated specimens wait inside.'}</p><div class="speech" style="margin:8px 0 12px">\u201cYou have done well, zoologist. Come aboard. Let us see whose collection is truly finest.\u201d</div><button class="btn red" data-act="ark" ${S.team.some(m=>m.hp>0)?'':'disabled'}>${S.final.beat?'Rematch':'Board the Ark'}<small>Final showdown \u00b7 6 mutated specimens</small></button></div></div>`:''}
+ <div class="section-h" style="margin-top:30px"><h2>Mission board</h2><span class="muted">${S.st.missions} completed</span></div>
+ ${missionsHtml()}
+ <div class="section-h" style="margin-top:30px"><h2>Facilities</h2></div>
+ <div class="actions" style="margin-top:0">${fac.map(([k,l,ar,d])=>r>=ar?`<button class="btn ghost" data-act="go" data-v="${k}">${l}<small>${d}</small></button>`:`<button class="btn ghost" disabled>${l}<small>Opens at rank ${RANKS[ar].n} (${RANKS[ar].at} species)</small></button>`).join('')}</div>
  <div class="section-h" style="margin-top:30px"><h2>Rival collectors</h2><span class="muted">Beat each rival once to win a prized specimen.</span></div>
  <div class="rivals">${RORDER.map(k=>{const Rv=RIV[k],st=S.rivals[k],un=rUnlocked(k);return `<div class="card rv"><div class="rp">${svgRival(k,!un)}</div><h3>${un?Rv.n:'???'}</h3><p class="muted" style="font-size:14px">${un?Rv.title:'Defeat the other four rivals'}</p>
-  ${un?`<p style="font-size:14px;font-weight:700">${st.beat?`Defeated ${st.beat}\u00d7 \u00b7 `:''}At ${esc(S.planets[st.pl].n)} (Lv ${S.planets[st.pl].lvl})</p><button class="btn ghost" data-act="findriv" data-v="${k}" style="min-height:44px;padding:6px 10px;font-size:14px">Show on map</button>`:''}</div>`}).join('')}</div>`;
+  ${un?`<p style="font-size:14px;font-weight:700">${st.beat?`Defeated ${st.beat}\u00d7 \u00b7 `:''}At ${esc(S.planets[st.pl].n)} (Lv ${S.planets[st.pl].lvl})${reach(st.pl)?'':' \u00b7 out of warp range'}</p><button class="btn ghost" data-act="findriv" data-v="${k}" style="min-height:44px;padding:6px 10px;font-size:14px">Show on map</button>`:''}</div>`}).join('')}</div>`;
 }
 function planetSvg(p,i,r=30,big){
  const c=BIO[p.b].c,id='cp'+i+(big?'b':'');
@@ -670,12 +799,13 @@ function vPlanet(){
   <svg viewBox="-80 -80 160 160" style="width:100%;overflow:visible">${planetSvg(p,i,52,true)}</svg>
   <div><h2>${esc(p.n)}</h2><p style="font-size:18px">${BIO[p.b].n} \u00b7 Level ${Math.max(2,p.lvl-2)}\u2013${p.lvl+(p.lvl<=4?0:1)}</p>
    ${p.ev?`<p><span class="event">${EV[p.ev]} in progress!</span></p>`:''}
+   ${p.hz?`<p class="hz"><b>Hazard: ${HZ[p.hz].n}.</b> ${HZ[p.hz].d}</p>`:''}
    ${alive?'':'<p class="speech" style="margin-top:8px"><b>Ship computer</b>Your whole team has fainted. Use a Revive Spark, or fly back to the Outpost repair bay.</p>'}
   </div></div>
  ${rivalsAt(i).map(k=>{const Rv=RIV[k],b=S.rivals[k].beat;return `<div class="card rivalcard" style="margin-top:18px"><div class="rp">${svgRival(k)}</div><div><h3>${Rv.n}</h3><p class="muted">${Rv.title}${b?` \u00b7 defeated ${b}\u00d7`:''}</p><div class="speech" style="margin:8px 0 12px">\u201c${b?'Back for more? This time my team is stronger!':Rv.idle}\u201d</div><button class="btn red" data-act="rival" data-v="${k}" ${alive?'':'disabled'}>${b?'Rematch':'Challenge'} ${Rv.s}<small>${Rv.team.length} specimens \u00b7 ${b?'salvage and XP':'Prize: a rare specimen'}</small></button></div></div>`}).join('')}
  <div class="actions">
   <button class="btn red" data-act="scan" ${alive?'':'disabled'}>Scan for lifeforms<small>Start a wild encounter</small></button>
-  <button class="btn" data-act="search" ${alive&&(S.searched||0)<3?'':'disabled'}>Search for salvage<small>${(S.searched||0)<3?`Finds ${SALV[BIO[p.b].sv].n.toLowerCase()} \u00b7 ${3-(S.searched||0)} searches left here`:'Picked clean. Travel to search again'}</small></button>
+  <button class="btn" data-act="search" ${alive&&(S.searched||0)<S.ship.cargo+2?'':'disabled'}>Search for salvage<small>${(S.searched||0)<S.ship.cargo+2?`Finds ${SALV[BIO[p.b].sv].n.toLowerCase()} \u00b7 ${S.ship.cargo+2-(S.searched||0)} searches left here`:'Picked clean. Travel to search again'}</small></button>
   <button class="btn ghost" data-act="go" data-v="map">Back to star map<small>Travel elsewhere</small></button>
  </div>
  <div class="card" style="margin-top:22px"><h3>Native lifeforms</h3>
@@ -696,10 +826,11 @@ function vMap(){
    ${s==='station'?'<circle class="sel-ring" r="46" fill="none" style="stroke:#ffc43d;stroke-width:4;stroke-dasharray:10 8"/>':''}
    <ellipse rx="40" ry="11" fill="none" style="stroke:#ffc43d;stroke-width:5"/><path d="M-22 2Q-22-28 0-28Q22-28 22 2Z" fill="#2fd6c2" style="stroke:#140a26;stroke-width:3"/><rect x="-26" y="0" width="52" height="9" rx="3" fill="#ff4f3a" style="stroke:#140a26;stroke-width:3"/>
    <text y="40" text-anchor="middle">Outpost</text></g>
-  ${S.planets.map((p,i)=>{const q=P(p);return `<g class="pl" data-act="sel" data-v="${i}" transform="translate(${q.x} ${q.y})">
+  ${S.planets.map((p,i)=>{const q=P(p);return `<g class="pl${reach(i)?'':' far'}" data-act="sel" data-v="${i}" transform="translate(${q.x} ${q.y})">
    <circle r="48" fill="transparent"/>
    ${s===i?'<circle class="sel-ring" r="44" fill="none" style="stroke:#ffc43d;stroke-width:4;stroke-dasharray:10 8"/>':''}
    ${planetSvg(p,i,28)}
+   ${reach(i)?'':'<g transform="translate(-26 -26)"><rect x="-11" y="-6" width="22" height="18" rx="3" fill="#ffc43d" style="stroke:#140a26;stroke-width:3"/><path d="M-6-6v-5a6 6 0 0 1 12 0v5" fill="none" style="stroke:#140a26;stroke-width:3"/></g>'}
    ${rivalsAt(i).length?'<g transform="translate(24 -24)"><circle r="13" fill="#ff4f3a" style="stroke:#140a26;stroke-width:3"/><text y="7" text-anchor="middle" style="font:800 20px Barlow,sans-serif;fill:#fff;stroke:none">!</text></g>':''}
    <text y="54" text-anchor="middle">${esc(p.n)}</text><text y="76" text-anchor="middle" style="font-size:18px;fill:#ffc43d">Lv ${p.lvl}</text></g>`}).join('')}
   <g id="rk" class="rk" transform="translate(${here.x+30} ${here.y-30}) rotate(30)"><path d="M0-22C8-14 9 0 7 12H-7C-9 0-8-14 0-22Z" fill="#ff4f3a"/><circle cy="-6" r="4" fill="#bff5ff"/><path d="M-7 4L-14 16H-7ZM7 4L14 16H7Z" fill="#ffc43d"/></g>
@@ -714,8 +845,8 @@ function mapInfo(){
  const p=S.planets[s],nat=natives(p),got=nat.filter(c=>S.caught[c.id]).length;
  return `<div class="row" style="justify-content:space-between"><div><h3>${esc(p.n)}</h3>
   <p>${BIO[p.b].n} \u00b7 Level ${Math.max(2,p.lvl-2)}\u2013${p.lvl+(p.lvl<=4?0:1)} \u00b7 ${got} of ${nat.length} natives cataloged</p>
-  ${p.ev?`<p><span class="event">${EV[p.ev]} in progress!</span></p>`:''}${rivalsAt(s).map(k=>`<p style="color:#ff8a7a;font-weight:800">Rival here: ${RIV[k].n}</p>`).join('')}</div>
-  ${S.loc===s?'<button class="btn" data-act="go" data-v="here">You are here: land</button>':`<button class="btn red" data-act="jump" data-v="${s}">Jump to ${esc(p.n)}</button>`}</div>`;
+  ${p.ev?`<p><span class="event">${EV[p.ev]} in progress!</span></p>`:''}${p.hz?`<p class="hz"><b>Hazard:</b> ${HZ[p.hz].n}</p>`:''}${rivalsAt(s).map(k=>`<p style="color:#ff8a7a;font-weight:800">Rival here: ${RIV[k].n}</p>`).join('')}</div>
+  ${S.loc===s?'<button class="btn" data-act="go" data-v="here">You are here: land</button>':reach(s)?`<button class="btn red" data-act="jump" data-v="${s}">Jump to ${esc(p.n)}</button>`:`<button class="btn" disabled>Out of range<small>Needs Warp drive Mk ${MK[needMk(s)]}</small></button>`}</div>`;
 }
 function monCard(m,where){
  const c=CRM[m.id],st=stats(m),i=S[where].indexOf(m),atSt=S.loc==='station';
@@ -729,12 +860,13 @@ function monCard(m,where){
   if(hasImp||m.imp)btns.push(`<button class="btn ghost" data-act="impdlg" data-v="${m.u}">${m.imp?'Change implant':'Fit implant'}</button>`);
   if(!m.mut&&m.lvl>=10)btns.push(`<button class="btn red" data-act="mutate" data-v="${m.u}" ${S.items.serum?'':'disabled'}>${S.items.serum?`Mutate (${S.items.serum} serum)`:'Mutate: craft a serum'}</button>`);
  }else if(atSt&&S.team.length<6)btns.push(`<button class="btn" data-act="board" data-v="${m.u}">Add to team</button>`);
- return `<div class="card moncard ${m.hp<=0?'fainted':''}"><div class="art">${svgMon(m.id,0,m.mut)}</div><div>
+ return `<div class="card moncard ${m.hp<=0?'fainted':''}"><div class="art">${svgM(m)}</div><div>
   <div class="row" style="justify-content:space-between;gap:6px"><h3>${mn(m)}</h3><span style="font-weight:800">Lv ${m.lvl}</span></div>
-  <p>${chip(c.t)} <span class="muted" style="font-size:14px">${RAR[c.r].l}</span></p>
+  <p>${chip(c.t)} <span class="muted" style="font-size:14px">${RAR[c.r].l}</span>${m.shiny?' <span class="tag-v">Colour variant</span>':''}</p>
+  <p style="font-size:14px"><b>${TRAIT[tr(m)].n}:</b> <span class="muted">${TRAIT[tr(m)].d}</span></p>
   ${where==='team'?`<div style="font-size:14px;font-weight:700">HP ${Math.max(0,m.hp)}/${st.hp}${m.hp<=0?' \u00b7 fainted':''}</div>${bar(m.hp,st.hp)}<div style="font-size:13px;margin-top:4px" class="muted">XP ${m.xp}/${need(m.lvl)}</div>${bar(m.xp,need(m.lvl),'xp')}`:''}
   <p style="font-size:14px;margin-top:6px">Atk ${st.atk} \u00b7 Def ${st.def} \u00b7 Spd ${st.spd}</p>
-  <p style="font-size:14px" class="muted">${known(m).map(k=>MV[k].n).join(' \u00b7 ')}</p>
+  <p style="font-size:14px" class="muted">${known(m).map(k=>MV[k].n+(k===m.egg?' (spliced)':'')).join(' \u00b7 ')}</p>
   <p style="font-size:14px"><b>Implant:</b> ${m.imp?IMP[m.imp].n+' <span class="muted">('+IMP[m.imp].d.replace(/\.$/,'')+')</span>':'<span class="muted">none</span>'}${!m.mut&&m.lvl<10?' <span class="muted">\u00b7 Can mutate at Lv 10</span>':''}</p>
   ${btns.length?`<div class="mini">${btns.join('')}</div>`:''}</div></div>`;
 }
@@ -744,12 +876,23 @@ function vTeam(){
  <div class="section-h" style="margin-top:32px"><h2>Museum vault</h2><span class="muted">${S.loc==='station'?'Swap creatures in and out here.':'Fly to the Outpost to swap creatures.'}</span></div>
  ${S.vault.length?`<div class="mons">${S.vault.map(m=>monCard(m,'vault')).join('')}</div>`:'<p class="muted">Empty. When your team is full, new captures are beamed here.</p>'}`;
 }
+let catTab='cat';
 function vCatalog(){
- const n=caughtN();
- app.innerHTML=`<div class="section-h"><h2>Specimen catalog</h2><span style="font-weight:800">${n} of ${CR.length} cataloged \u00b7 ${Object.keys(S.mutlog).length} mutated forms recorded</span></div>
- <div class="progress"><i style="width:${n/CR.length*100}%"></i></div>
- <div class="cat">${CR.map((c,i)=>{const st=S.caught[c.id]?2:S.seen[c.id]?1:0;return `<button class="entry" data-act="entry" data-v="${c.id}"><div class="art">${svgMon(c.id,st<2)}</div><div class="no">No. ${String(i+1).padStart(3,'0')}${S.mutlog[c.id]?' \u00b7 <span style="color:var(--teal)">M</span>':''}</div><div>${st?c.n:'???'}</div></button>`}).join('')}</div>`;
+ const n=caughtN(),tabs=[['cat','Specimens'],['notes','Field notes'],['ach',`Achievements ${Object.keys(S.ach).length}/${ACH.length}`]];
+ let body='';
+ if(catTab==='cat')body=`<div class="progress"><i style="width:${n/CR.length*100}%"></i></div><p class="muted" style="margin:-8px 0 14px">${Object.keys(S.mutlog).length} mutated forms and ${Object.keys(S.shinylog).length} colour variants recorded. M marks a mutated form, \u2605 a colour variant.</p>
+ <div class="cat">${CR.map((c,i)=>{const st=S.caught[c.id]?2:S.seen[c.id]?1:0;return `<button class="entry" data-act="entry" data-v="${c.id}"><div class="art">${svgMon(c.id,st<2)}</div><div class="no">No. ${String(i+1).padStart(3,'0')}${S.mutlog[c.id]?' \u00b7 <span style="color:var(--teal)">M</span>':''}${S.shinylog[c.id]?' \u00b7 <span style="color:#fff36b">\u2605</span>':''}</div><div>${st?c.n:'???'}</div></button>`}).join('')}</div>`;
+ if(catTab==='notes'){const ns=Object.entries(S.notes).filter(([id])=>CRM[id]).sort((a,b)=>b[1].t-a[1].t);body=ns.length?`<div class="notes">${ns.map(([id,o])=>`<button class="card note" data-act="entry" data-v="${id}"><div class="art">${svgMon(id)}</div><div><h3>${CRM[id].n}</h3><p>${noteText(o)}</p></div></button>`).join('')}</div>`:'<p class="muted">Your field notes fill in as you catch new species.</p>'}
+ if(catTab==='ach')body=`<div class="achs">${ACH.map(([k,nm,d])=>{const got=S.ach[k];return `<div class="card ach ${got?'got':''}"><div class="medal">${got?'\u2605':'?'}</div><div><h3>${nm}</h3><p class="muted">${d}</p>${got?`<p style="font-size:13px;font-weight:700">Unlocked ${new Date(got).toLocaleDateString()}</p>`:''}</div></div>`}).join('')}</div>`;
+ app.innerHTML=`<div class="section-h"><h2>Specimen catalog</h2><span style="font-weight:800">${n} of ${CR.length} cataloged</span></div>
+ <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${catTab===k}" data-act="ctab" data-v="${k}">${l}</button>`).join('')}</div>${body}`;
 }
+function noteText(o){const d=new Date(o.t).toLocaleDateString();
+ if(o.how==='start')return `Your very first companion, chosen from the Museum nursery on ${d}.`;
+ if(o.how==='riv')return `Won from ${esc(o.by)} on ${d}.`;
+ if(o.how==='trade')return `Received in a trade with ${esc(o.by)} on ${d}.`;
+ if(o.how==='egg')return `Hatched in the gene splicer on ${d}.`;
+ return `First caught on ${esc(o.pl)} (${BIO[o.b]?BIO[o.b].n.toLowerCase():'unknown world'}) at level ${o.lvl}${o.ev?`, during ${o.ev==='meteor'?'a meteor shower':'an eclipse'}`:''}${o.hz?`, in a ${HZ[o.hz].n.toLowerCase()}`:''}. Warp jump ${o.j}, ${d}.`}
 function entryDlg(id){
  const c=CRM[id],st=S.caught[id]?2:S.seen[id]?1:0,i=CR.indexOf(c);
  const lbl=['Health','Attack','Defense','Speed'];
@@ -759,8 +902,11 @@ function entryDlg(id){
   <div class="moncard" style="grid-template-columns:140px minmax(0,1fr);margin-top:8px"><div class="art">${svgMon(id,st<2)}</div><div>
    <h2 style="font-size:30px">${st?c.n:'Unknown'}</h2>
    ${st?`<p>${chip(c.t)} <b>${RAR[c.r].l}</b></p>`:''}
+   ${st===2?`<p style="font-size:15px"><b>${TRAIT[TRT[id]].n}:</b> ${TRAIT[TRT[id]].d}</p>`:''}
    <p class="muted">${st?'Habitat: '+(c.b[0]==='any'?'Any world':c.b.map(b=>BIO[b].n).join(', ')):'Not yet encountered.'}${c.cond&&st?`<br>Appears only during: ${EV[c.cond].toLowerCase()}s`:''}</p></div></div>
   ${S.mutlog[id]?`<div class="row" style="margin-top:12px;background:var(--panel2);border:3px solid var(--line);border-radius:12px;padding:8px"><div style="width:90px">${svgMon(id,0,1)}</div><div><b>Mutated form recorded:</b> ${MUT[c.t].p} ${c.n}<br><span class="muted">Signature move: ${MV[MUT[c.t].mv].n}</span></div></div>`:''}
+  ${S.shinylog[id]?`<div class="row" style="margin-top:12px;background:var(--panel2);border:3px solid var(--line);border-radius:12px;padding:8px"><div style="width:90px">${svgMon(id,0,0,1)}</div><div><b>Colour variant recorded!</b><br><span class="muted">Only about one in 150 wild ${c.n} look like this.</span></div></div>`:''}
+  ${S.notes[id]?`<p style="margin-top:12px;font-size:15px"><b>Field notes:</b> ${noteText(S.notes[id])}</p>`:''}
   ${st===2?`<p style="font-size:17px;margin-top:12px">${c.f}</p><div style="display:grid;gap:6px;margin-top:12px">${c.s.map((v,k)=>`<div class="statrow"><span>${lbl[k]}</span><div class="bar"><i style="width:${v}%;background:${TYPES[c.t].c}"></i></div><span>${v}</span></div>`).join('')}</div>
    <p style="margin-top:12px"><b>Moves:</b> ${c.m.map(([k,l])=>`${MV[k].n} (Lv ${l})`).join(', ')}</p>`:st?'<p style="margin-top:12px">Capture one to complete this catalog entry and unlock its field notes.</p>':'<p style="margin-top:12px">Explore more planets to find this lifeform.</p>'}
  </div>`;
@@ -768,11 +914,11 @@ function entryDlg(id){
 }
 function vLab(){
  const can=r=>Object.entries(r.cost).every(([k,v])=>S.salv[k]>=v);
- app.innerHTML=`<div class="section-h"><h2>Ship lab</h2><span class="muted">Turn salvage into gear. Salvage drops from battles and planet searches.</span></div>
+ app.innerHTML=vShip()+`<div class="section-h" style="margin-top:32px"><h2>Ship lab</h2><span class="muted">Turn salvage into gear. Salvage drops from battles and planet searches.</span></div>
  <div class="salv">${Object.entries(SALV).map(([k,s])=>`<div class="gem"><i style="background:${s.c}"></i>${s.n}<b>${S.salv[k]}</b></div>`).join('')}</div>
- <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h3>Capture Ray Mk ${'I'.repeat(S.ray)}</h3><p class="muted">Odds multiplier \u00d7${RAYM[S.ray]}</p></div>
+ <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between">
   <p style="font-weight:700">Hold: Med Gel ${S.items.gel} \u00b7 Revive Spark ${S.items.spark} \u00b7 Stasis Charge ${S.items.charge} \u00b7 Mutagen Serum ${S.items.serum}${Object.entries(S.implants).filter(e=>e[1]>0).map(([k,n])=>` \u00b7 ${IMP[k].n} ${n}`).join('')}</p></div></div>
- ${['Supplies','Implants','Upgrades'].map(cat=>{const rs=RECIPES.filter(r=>r.cat===cat&&(!r.show||r.show()));return rs.length?`<h3 style="margin-top:24px;color:var(--gold)">${cat}</h3>`+`<div class="recipes" style="margin-top:10px">${rs.map(r=>`<div class="card recipe"><div><h3>${r.n}${S.implants[r.id]?` <span class="muted" style="font:600 14px Barlow">\u00b7 ${S.implants[r.id]} owned</span>`:''}</h3><p>${r.d}</p>
+ ${['Supplies','Implants'].map(cat=>{const rs=RECIPES.filter(r=>r.cat===cat&&(!r.show||r.show()));return rs.length?`<h3 style="margin-top:24px;color:var(--gold)">${cat}</h3>`+`<div class="recipes" style="margin-top:10px">${rs.map(r=>`<div class="card recipe"><div><h3>${r.n}${S.implants[r.id]?` <span class="muted" style="font:600 14px Barlow">\u00b7 ${S.implants[r.id]} owned</span>`:''}</h3><p>${r.d}</p>
   <div class="cost">${Object.entries(r.cost).map(([k,v])=>`<span class="chip" style="background:${SALV[k].c};${S.salv[k]<v?'opacity:.5':''}">${v} ${SALV[k].n}</span>`).join('')}</div></div>
   <button class="btn" data-act="craft" data-v="${r.id}" ${can(r)?'':'disabled'}>Craft</button></div>`).join('')}</div>`:''}).join('')}`;
 }
@@ -787,28 +933,36 @@ const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);skip=()=>{clearTimeout(t
 async function say(t,ms=900){const l=$('#log');if(l)l.textContent=t;await wait(ms)}
 function startBattle(foe,rv){
  const a=S.team.findIndex(m=>m.hp>0);
- B={foe,a,st:{p:fresh(),f:fresh()},mode:'main',busy:true,charge:false,rival:rv||null};
- S.seen[foe.id]=1;
+ B={foe,a,st:{p:fresh(),f:fresh()},mode:'main',busy:true,charge:false,rival:rv||null,holo:!!(rv&&rv.holo)};
+ if(!B.holo)S.seen[foe.id]=1;
  go('battle');sfx('appear');
- if(rv){const Rv=RIV[rv.id];(async()=>{await say(`${Rv.n} challenges you to a specimen duel!`,1200);await say(`\u201c${Rv.intro}\u201d`,2600);await say(`${Rv.n} sends out ${mn(foe)}!`,1000);await say(`Go, ${mn(me())}!`,700);B.busy=false;acts()})();return}
- if(foe.mut)setTimeout(()=>sfx('lvl'),400);
- (async()=>{await say(`${foe.mut?'Whoa! A mutated':'A wild'} ${mn(foe)} appears! Lv ${foe.lvl}`,1100);await say(`Go, ${mn(me())}!`,700);if(!S.tip){S.tip=1;await say('Tip: knock its health down first, then fire the capture ray. Your odds are shown on the button.',2600)}B.busy=false;acts()})();
+ const hz=hzNow();
+ (async()=>{
+  if(rv){const Rv=RIV[rv.id];await say(B.holo?`Holo-duel against ${Rv.n}\u2019s team!`:`${Rv.n} challenges you to a specimen duel!`,1200);await say(`\u201c${Rv.intro}\u201d`,2600);await say(`${Rv.n} sends out ${mn(foe)}!`,1000)}
+  else{if(foe.mut||foe.shiny)setTimeout(()=>sfx('lvl'),400);if(!S.caught[foe.id])mHook('new',{id:foe.id});
+   await say(`${foe.shiny?'Incredible! A colour-variant':foe.mut?'Whoa! A mutated':'A wild'} ${mn(foe)} appears! Lv ${foe.lvl}`,foe.shiny?1700:1100)}
+  if(hz)await say(`${HZ[hz].n}! ${HZ[hz].d}`,2000);
+  await say(`Go, ${mn(me())}!`,700);
+  await enterFx('p');await enterFx('f');
+  if(!rv&&!S.tip){S.tip=1;await say('Tip: knock its health down first, then fire the capture ray. Your odds are shown on the button.',2600)}
+  B.busy=false;acts()})();
 }
+async function enterFx(side){const m=side==='p'?me():B.foe,o=side==='p'?'f':'p';if(tr(m)==='scare'&&B.st[o].atk>-2){B.st[o].atk--;huds();await say(`${nm(side)} is Intimidating! ${nm(o)}\u2019s attack fell.`,1000)}}
 function hudHtml(side){
  const m=side==='p'?me():B.foe,c=CRM[m.id],st=stats(m),s=B.st[side];
- const tags=[];if(m.mut)tags.push('Mutated');if(side==='p'&&m.imp)tags.push(IMP[m.imp].n);if(s.rad)tags.push('Irradiated');if(s.stun)tags.push('Stunned');if(s.atk)tags.push(`Atk ${s.atk>0?'+':''}${s.atk}`);if(s.def)tags.push(`Def ${s.def>0?'+':''}${s.def}`);
+ const tags=[];if(m.shiny)tags.push('Variant');if(m.mut)tags.push('Mutated');if(side==='p'&&m.imp)tags.push(IMP[m.imp].n);if(s.rad)tags.push('Irradiated');if(s.stun)tags.push('Stunned');if(s.atk)tags.push(`Atk ${s.atk>0?'+':''}${s.atk}`);if(s.def)tags.push(`Def ${s.def>0?'+':''}${s.def}`);
  return `<div class="nm"><span>${side==='p'?'':fl()}${mn(m)}</span><span>Lv ${m.lvl}</span></div>
  <div class="tags">${chip(c.t)}${side==='f'&&S.caught[c.id]?'<span class="tag-s">Cataloged</span>':''}${tags.map(t=>`<span class="tag-s">${t}</span>`).join('')}</div>
  ${side==='f'&&B.rival?`<div class="pips">${B.rival.team.map(x=>`<i class="${x.hp<=0?'out':''}"></i>`).join('')}</div>`:''}${bar(m.hp,st.hp)}${side==='p'?`<div style="font-weight:800;text-align:right">${Math.max(0,m.hp)}/${st.hp}</div>${bar(m.xp,need(m.lvl),'xp')}`:''}`;
 }
 function huds(){const f=$('#fh'),p=$('#ph');if(f)f.innerHTML=hudHtml('f');if(p)p.innerHTML=hudHtml('p')}
 function vBattle(){
- const p=cur(),bio=BIO[p.b];
+ const p=cur(),bio=B.holo?{c:['#1b6f8a','#7ff6ff']}:p?BIO[p.b]:{c:['#3a3548','#a06cf0']},hz=hzNow();
  app.innerHTML=`<section>
- <div class="arena" style="--c1:${bio.c[0]};--c2:${bio.c[1]}">
+ <div class="arena${B.holo?' holo':''}" style="--c1:${bio.c[0]};--c2:${bio.c[1]}">${hz?`<div class="hzb">${HZ[hz].n}</div>`:''}
   ${B.rival?`<div class="rport">${svgRival(B.rival.id)}</div>`:'<div class="moon"></div>'}<div class="ground"></div><div class="pad fpad"></div><div class="pad ppad"></div>
-  <div class="spr foe" id="fs">${svgMon(B.foe.id,0,B.foe.mut)}</div>
-  <div class="spr me" id="ps">${svgMon(me().id,0,me().mut)}</div>
+  <div class="spr foe" id="fs">${svgM(B.foe)}</div>
+  <div class="spr me" id="ps">${svgM(me())}</div>
   <div id="beam"></div>
   <div class="hud fh" id="fh"></div><div class="hud ph" id="ph"></div>
  </div>
@@ -816,14 +970,14 @@ function vBattle(){
  <div class="acts" id="acts"></div><p class="muted keys">Keyboard: F fight \u00b7 C capture \u00b7 I items \u00b7 S switch \u00b7 R run \u00b7 1\u20134 pick \u00b7 Esc back \u00b7 Space skip text</p></section>`;
  huds();acts();
 }
-function capOdds(){const f=B.foe,c=CRM[f.id],mx=stats(f).hp,s=B.st.f;const p=(1-.85*f.hp/mx)*RAR[c.r].c*RAYM[S.ray]*((s.stun||s.rad)?1.25:1)*(B.charge?1.5:1)*(f.mut?.8:1);return Math.min(.97,Math.max(.03,p))}
+function capOdds(){const f=B.foe,c=CRM[f.id],mx=stats(f).hp,s=B.st.f;const p=(1-.85*f.hp/mx)*RAR[c.r].c*RAYM[S.ray]*((s.stun||s.rad)?1.25:1)*(B.charge?1.5:1)*(f.mut?.8:1)*(hzNow()==='mag'?.8:1);return Math.min(.97,Math.max(.03,p))}
 function acts(){
  const el=$('#acts');if(!el||!B)return;
  if(B.busy){el.innerHTML='';return}
  const m=me();let h='';
  if(B.mode==='main')h=`<button class="btn red" data-act="bmode" data-v="fight" style="font-size:19px">Fight</button>
   ${B.rival?'<button class="btn teal" disabled>Capture ray<small>Not allowed in a duel</small></button>':`<button class="btn teal" data-act="cap">Capture ray<small>${Math.round(capOdds()*100)}% chance${B.charge?' \u00b7 charged':''}</small></button>`}
-  <button class="btn ghost" data-act="bmode" data-v="items">Items</button>
+  ${B.holo?'<button class="btn ghost" disabled>Items<small>Not allowed in the holo-arena</small></button>':'<button class="btn ghost" data-act="bmode" data-v="items">Items</button>'}
   <button class="btn ghost" data-act="bmode" data-v="switch" ${S.team.filter(x=>x.hp>0).length>1?'':'disabled'}>Switch</button>
   ${B.rival?'<button class="btn ghost wide" disabled>No running from a duel</button>':'<button class="btn ghost wide" data-act="run">Run away</button>'}`;
  else if(B.mode==='fight')h=known(m).map(k=>{const v=MV[k],e=v.p?eff(v.t,CRM[B.foe.id].t):1;return `<button class="btn ghost mv" style="border-left-color:${TYPES[v.t].c}" data-act="move" data-v="${k}">${v.n}<small>${v.t} \u00b7 ${v.p?'Power '+v.p:'Status'}${e>1?' \u00b7 Super effective':e<1?' \u00b7 Weak':''}${v.e&&!v.p?' \u00b7 '+EFX[v.e]:''}</small></button>`}).join('')+`<button class="btn wide" data-act="bmode" data-v="main">Back</button>`;
@@ -849,30 +1003,38 @@ function aiMove(){
  opts.sort((a,b)=>b[1]-a[1]);return opts[0][0];
 }
 async function doMove(side,k){
- const o=side==='p'?'f':'p',A=side==='p'?me():B.foe,D=side==='p'?B.foe:me(),sa=B.st[side],sd=B.st[o],v=MV[k];
+ const o=side==='p'?'f':'p',A=side==='p'?me():B.foe,D=side==='p'?B.foe:me(),sa=B.st[side],sd=B.st[o],v=MV[k],hz=hzNow();
  if(sa.stun){sa.stun=0;sa.imm=2;huds();await say(`${nm(side)} is stunned and can\u2019t move!`);return}
  anim(side==='p'?'ps':'fs',side==='p'?'lunge-me':'lunge-foe');sfx(v.t);
  await say(`${nm(side)} used ${v.n}!`,750);
- if(Math.random()*100>=v.a){sfx('miss');await say('It missed!',700);return}
+ if(tr(A)!=='sure'&&Math.random()*100>=v.a-hzAcc(v,hz)){sfx('miss');await say('It missed!',700);return}
  const as=stats(A),ds=stats(D);
  if(v.p){
   const e=eff(v.t,CRM[D.id].t),stab=v.t===CRM[A.id].t?(A.imp==='amp'?1.5:1.25):1;
   const atk=as.atk*(1+.3*sa.atk),def=ds.def*(1+.3*sd.def);
-  const dmg=Math.max(1,Math.floor(((2*A.lvl/5+2)*v.p*atk/def/30+2)*e*stab*(.85+Math.random()*.15)));
+  let mul=(hz&&HZ[hz].t===v.t?1.3:1)*(tr(A)==='rage'&&A.hp<as.hp/3?1.3:1)*(tr(D)==='hide'?.88:1);
+  const crit=tr(A)==='lucky'&&Math.random()<.125;if(crit)mul*=1.5;
+  let dmg=Math.max(1,Math.floor(((2*A.lvl/5+2)*v.p*atk/def/30+2)*e*stab*mul*(.85+Math.random()*.15)));
+  let hung=false;if(tr(D)==='sturdy'&&D.hp>=ds.hp&&dmg>=D.hp){dmg=D.hp-1;hung=true}
   D.hp=Math.max(0,D.hp-dmg);sfx('hit');anim(side==='p'?'fs':'ps','hit');huds();
+  if(crit)await say('A critical hit!',650);
   if(e>1)await say('It\u2019s super effective!',750);else if(e<1)await say('It\u2019s not very effective\u2026',750);else await wait(350);
+  if(hung)await say(`${nm(o)} is Sturdy and hangs on!`,850);
   if(D.hp>0&&v.e&&Math.random()<(v.ch||1)){
-   if(v.e==='rad'&&!sd.rad){if(D.imp==='lead')await say(`${nm(o)}\u2019s Lead Lining blocks the radiation!`,750);else{sd.rad=3;huds();await say(`${nm(o)} is irradiated!`,750)}}
-   if(v.e==='stun'&&!sd.stun&&!sd.imm){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else{sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}}
+   if(v.e==='rad'&&!sd.rad){if(D.imp==='lead')await say(`${nm(o)}\u2019s Lead Lining blocks the radiation!`,750);else if(tr(D)==='lead')await say(`${nm(o)} is Rad-proof!`,750);else{sd.rad=3;huds();await say(`${nm(o)} is irradiated!`,750)}}
+   if(v.e==='stun'&&!sd.stun&&!sd.imm){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(tr(D)==='calm')await say(`${nm(o)} keeps a Clear mind!`,750);else{sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}}
    if(v.e==='weaken'&&sd.atk>-2){sd.atk--;huds();await say(`${nm(o)}\u2019s attack fell!`,750)}
+  }
+  if(D.hp>0&&A.hp>0){
+   if(tr(D)==='glow'&&!sa.rad&&A.imp!=='lead'&&tr(A)!=='lead'&&Math.random()<.25){sa.rad=3;huds();await say(`${nm(o)} is Radioactive! ${nm(side)} is irradiated.`,900)}
+   if(tr(D)==='static'&&!sa.stun&&!sa.imm&&A.imp!=='damp'&&tr(A)!=='calm'&&Math.random()<.2){sa.stun=1;huds();await say(`${nm(o)}\u2019s Static skin stuns ${nm(side)}!`,900)}
   }
   if(v.e==='recoil'){const r=Math.max(1,Math.floor(dmg/4));A.hp=Math.max(0,A.hp-r);huds();await say(`${nm(side)} is hurt by the blast!`,750)}
  }else{
   if(v.e==='heal'){const h=Math.min(as.hp-A.hp,Math.ceil(as.hp*.4));A.hp+=h;sfx('heal');huds();await say(h?`${nm(side)} recovered health!`:'But it was already healthy!',750)}
   if(v.e==='guard'){if(sa.def<2){sa.def++;huds();await say(`${nm(side)}\u2019s defense rose!`,750)}else await say('It can\u2019t go any higher!',700)}
   if(v.e==='charge'){if(sa.atk<2){sa.atk++;huds();await say(`${nm(side)}\u2019s attack rose!`,750)}else await say('It can\u2019t go any higher!',700)}
-  if(v.e==='stun'){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(!sd.stun&&!sd.imm){sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}else await say('But it had no effect!',700)}
-
+  if(v.e==='stun'){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(tr(D)==='calm')await say(`${nm(o)} keeps a Clear mind!`,750);else if(!sd.stun&&!sd.imm){sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}else await say('But it had no effect!',700)}
   if(v.e==='weaken'){if(sd.atk>-2){sd.atk--;huds();await say(`${nm(o)}\u2019s attack fell!`,750)}else await say('It can\u2019t go any lower!',700)}
  }
 }
@@ -885,9 +1047,12 @@ async function checkFaint(){
  return null;
 }
 async function endTurn(){
+ const hz=hzNow();
  for(const side of ['f','p']){const s=B.st[side],m=side==='p'?me():B.foe;
   if(s.rad&&m.hp>0){const d=Math.max(1,Math.floor(stats(m).hp/10));m.hp=Math.max(0,m.hp-d);s.rad--;anim(side==='p'?'ps':'fs','hit');huds();await say(`${nm(side)} is hurt by radiation!`,750);const r=await checkFaint();if(r)return r}
+  if(hz==='rad'&&m.hp>0&&CRM[m.id].t!=='Atomic'&&m.imp!=='lead'&&tr(m)!=='lead'){const d=Math.max(1,Math.floor(stats(m).hp/16));m.hp=Math.max(0,m.hp-d);huds();await say(`The radiation storm hurts ${nm(side)}.`,700);const r=await checkFaint();if(r)return r}
   if(m.imp==='regen'&&m.hp>0){const mx=stats(m).hp;if(m.hp<mx){m.hp=Math.min(mx,m.hp+Math.ceil(mx/12));huds();await say(`${nm(side)}\u2019s Regen Coil patches it up.`,650)}}
+  const hv=(tr(m)==='hive'?1:0)+(hz==='spore'?1:0);if(hv&&m.hp>0){const mx=stats(m).hp;if(m.hp<mx){m.hp=Math.min(mx,m.hp+Math.ceil(mx*hv/16));huds();await say(`${nm(side)} recovers a little health${tr(m)==='hive'?' (Hive mind)':' in the spore cloud'}.`,650)}}
   if(s.imm)s.imm--}
  huds();return null;
 }
@@ -912,8 +1077,8 @@ async function turn(a){
 async function switchTo(i){
  if(me().hp>0)await say(`Come back, ${mn(me())}!`,600);
  B.a=i;B.st.p=fresh();
- const ps=$('#ps');ps.classList.remove('gone');ps.innerHTML=svgMon(me().id,0,me().mut);huds();sfx('appear');
- await say(`Go, ${mn(me())}!`,700);
+ const ps=$('#ps');ps.classList.remove('gone');ps.innerHTML=svgM(me());huds();sfx('appear');
+ await say(`Go, ${mn(me())}!`,700);await enterFx('p');
 }
 async function battleItem(it){
  S.items[it]--;
@@ -927,12 +1092,14 @@ async function capture(){
  anim('beam','on');sfx('beam');await wait(800);
  if(Math.random()<p){
   $('#fs').classList.add('zip');sfx('caught');
-  const isNew=!S.caught[c.id],newMut=f.mut&&!S.mutlog[c.id];S.caught[c.id]=1;if(f.mut)S.mutlog[c.id]=1;
-  const m={u:uid(),id:c.id,lvl:f.lvl,xp:0,hp:Math.max(1,f.hp)};if(f.mut)m.mut=1;
+  const isNew=!S.caught[c.id],newMut=f.mut&&!S.mutlog[c.id],newVar=f.shiny&&!S.shinylog[c.id];S.caught[c.id]=1;if(f.mut)S.mutlog[c.id]=1;if(f.shiny)S.shinylog[c.id]=1;
+  const pp=cur();noteFirst(c.id,{how:'cap',pl:pp.n,b:pp.b,lvl:f.lvl,ev:pp.ev,hz:pp.hz,j:S.jumps});S.st.caps++;if(pp.ev)S.st.evcaps++;mHook('catch',{t:c.t,b:pp.b,ev:pp.ev});
+  const m={u:uid(),id:c.id,lvl:f.lvl,xp:0,hp:Math.max(1,f.hp)};if(f.mut)m.mut=1;if(f.shiny)m.shiny=1;
   const toTeam=S.team.length<6;(toTeam?S.team:S.vault).push(m);
   await say(`Gotcha! ${name} was captured!`,1200);
   if(isNew)await say(`New catalog entry: ${c.n}!`,1100);
   if(newMut)await say(`Mutated form recorded in the catalog!`,1100);
+  if(newVar)await say(`Colour variant recorded in the catalog!`,1100);
   await say(toTeam?`${name} joins your team.`:`Your team is full, so ${name} was beamed to the Museum vault.`,1100);
   grant();endBattle();return true;
  }
@@ -947,22 +1114,25 @@ async function addXp(m,g,loud){
 }
 async function win(){
  const f=B.foe,c=CRM[f.id];sfx('win');await say(`${nm('f')} fainted!`);
- const g=Math.floor((f.lvl*RAR[c.r].x*6+4)*(f.mut?1.5:1)*(B.rival?1.5:1));
- for(const m of S.team)if(m.hp>0)await addXp(m,m===me()?g:Math.ceil(g/3),m===me());
+ const g=Math.floor((f.lvl*RAR[c.r].x*6+4)*(f.mut?1.5:1)*(B.rival?1.5:1)*(B.holo?.5:1));
+ if(!B.holo)for(const m of S.team)if(m.hp>0)await addXp(m,m===me()?g:Math.ceil(g/3),m===me());
  if(B.rival){
   const rv=B.rival,Rv=RIV[rv.id];
   if(rv.i<rv.team.length-1){
    rv.i++;B.foe=rv.team[rv.i];B.st.f=fresh();S.seen[B.foe.id]=1;
-   const fs=$('#fs');fs.classList.remove('gone');fs.innerHTML=svgMon(B.foe.id,0,B.foe.mut);huds();sfx('appear');
-   await say(`${Rv.n} sends out ${mn(B.foe)}!`,1100);return 'next';
+   const fs=$('#fs');fs.classList.remove('gone');fs.innerHTML=svgM(B.foe);huds();sfx('appear');
+   await say(`${Rv.n} sends out ${mn(B.foe)}!`,1100);await enterFx('f');return 'next';
   }
   await rivalWin();return;
  }
+ const hz=hzNow();if(hz)S.st.hz[hz]=1;mHook('defeat');
  const k=TSV[c.t],n=1+(Math.random()<.4?1:0)+(c.r!=='common'?1:0)+(f.mut?2:0)+(me().imp==='scav'?2:0);S.salv[k]+=n;
  await say(`You salvage ${n} ${SALV[k].n.toLowerCase()}.`,900);
  endBattle();
 }
 async function rivalWin(){
+ if(B.rival.id==='ark')return arkWin();
+ if(B.holo)return holoWin();
  const rv=B.rival,Rv=RIV[rv.id],st=S.rivals[rv.id],first=!st.beat;
  sfx('caught');await say(`You defeated ${Rv.n}!`,1200);
  await say(`${Rv.s}: \u201c${Rv.lose}\u201d`,2600);
@@ -970,33 +1140,259 @@ async function rivalWin(){
  await say(`You win ${bonus} of every kind of salvage.`,1000);
  if(first){
   const pz=Rv.prize,top=Math.max(...rv.team.map(x=>x.lvl)),m={u:uid(),id:pz.id,lvl:top,xp:0,hp:0};if(pz.mut)m.mut=1;m.hp=stats(m).hp;
-  const c=CRM[pz.id],isNew=!S.caught[c.id];S.seen[c.id]=1;S.caught[c.id]=1;if(m.mut)S.mutlog[c.id]=1;
+  const c=CRM[pz.id],isNew=!S.caught[c.id];S.seen[c.id]=1;S.caught[c.id]=1;if(m.mut)S.mutlog[c.id]=1;noteFirst(c.id,{how:'riv',by:Rv.n});
   const toTeam=S.team.length<6;(toTeam?S.team:S.vault).push(m);
   await say(`${Rv.s} hands over a prized specimen: ${mn(m)}!`,1500);
   if(isNew)await say(`New catalog entry: ${c.n}!`,1100);
   if(!toTeam)await say(`Your team is full, so it was beamed to the Museum vault.`,1000);
   grant();
  }
- st.beat++;
- const opts=S.planets.map((_,i)=>i).filter(i=>i!==st.pl);st.pl=opts[rint(0,opts.length-1)];
+ st.beat++;{const hz=hzNow();if(hz)S.st.hz[hz]=1}
+ let opts=S.planets.map((_,i)=>i).filter(i=>i!==st.pl&&reach(i));if(!opts.length)opts=S.planets.map((_,i)=>i).filter(i=>i!==st.pl);st.pl=opts[rint(0,opts.length-1)];
  const unlock=rv.id!=='collector'&&first&&RORDER.slice(0,4).every(x=>S.rivals[x].beat);
  endBattle();
  setTimeout(()=>toast(unlock?`A strange signal\u2026 The Collector is waiting at ${S.planets[S.rivals.collector.pl].n}!`:`${Rv.n} flees to ${S.planets[st.pl].n}. A rematch awaits.`),300);
 }
 async function blackout(){
+ if(B.holo){await say('Your holo-team is out. The simulation ends, and your real creatures are fine.',1600);const f=S.online.fought=S.online.fought||{},r=f[B.rival.opp]=f[B.rival.opp]||{w:0,l:0};r.l++;endBattle();go('holo');pushTeam();return}
  await say('Your whole team is down! The Curio\u2019s autopilot beams you home\u2026',1500);
- let lost=0;for(const k in S.salv){const l=Math.floor(S.salv[k]/4);S.salv[k]-=l;lost+=l}
+ const dv=[0,4,8,0][S.ship.hull];let lost=0;if(dv)for(const k in S.salv){const l=Math.floor(S.salv[k]/dv);S.salv[k]-=l;lost+=l}
  for(const m of S.team)m.hp=stats(m).hp;
  S.loc='station';B=null;save();go('here');toast(lost?`Team healed. You dropped ${lost} salvage in the rush.`:'Team healed at the Outpost.');
 }
-function endBattle(){B=null;save();go('here');if(caughtN()===CR.length&&!S.done){S.done=true;save();doneDlg()}}
-function grant(){const n=caughtN(),due=Math.floor((n-1)/3);if(due>S.grants){S.grants=due;S.salv.scrap+=3;S.salv.isotope+=2;S.salv.goo+=2;S.salv.crystal+=2;S.items.gel++;setTimeout(()=>toast(`Museum grant! ${n} specimens cataloged: salvage and a Med Gel added to your hold.`),400)}}
+function endBattle(){if(B&&B.holo)S.team=B.rival.real;B=null;save();go('here');if(caughtN()===CR.length&&!S.done){S.done=true;save();doneDlg()}}
+function grant(){rankCheck();const n=caughtN(),due=Math.floor((n-1)/3);if(due>S.grants){S.grants=due;S.salv.scrap+=3;S.salv.isotope+=2;S.salv.goo+=2;S.salv.crystal+=2;S.items.gel++;setTimeout(()=>toast(`Museum grant! ${n} specimens cataloged: salvage and a Med Gel added to your hold.`),400)}}
 function doneDlg(){const d=document.createElement('div');d.className='dlg';d.dataset.act='closedlg';d.innerHTML=`<div class="card" role="dialog" aria-modal="true" style="text-align:center"><h2>Catalog complete!</h2><div style="max-width:220px;margin:12px auto">${svgMon('saucerian')}</div><p style="font-size:18px">Every known specimen is safely cataloged. Dr. Quasar is speechless, which has never happened before.</p><button class="btn red" data-act="closedlg" style="margin-top:12px">Take a bow</button></div>`;document.body.appendChild(d);sfx('lvl')}
+
+/* ---------- ranks, ship, missions, splicer, achievements ---------- */
+const myRank=()=>rankOf(caughtN());
+const slv=k=>k==='ray'?S.ray:S.ship[k];
+const reach=i=>i<REACH[S.ship.warp];
+const needMk=i=>i<REACH[1]?1:i<REACH[2]?2:3;
+const scanMul=()=>[1,1,1.5,2][S.ship.scan];
+const ITEMN={gel:'Med Gel',spark:'Revive Spark',charge:'Stasis Charge',serum:'Mutagen Serum'};
+const hasCost=c=>Object.entries(c).every(([k,v])=>S.salv[k]>=v);
+const costChips=c=>`<div class="cost">${Object.entries(c).map(([k,v])=>`<span class="chip" style="background:${SALV[k].c};${S.salv[k]<v?'opacity:.5':''}">${v} ${SALV[k].n}</span>`).join('')}</div>`;
+const arkReady=()=>myRank()>=6&&RORDER.every(k=>S.rivals[k].beat);
+const hzNow=()=>B&&!B.holo&&S.loc!=='station'&&cur()?cur().hz:null;
+const hzAcc=(v,hz)=>hz==='glare'&&v.t!=='Ray'?10:hz==='fog'&&v.t!=='Psychic'?15:hz==='grav'&&v.p>=80?20:0;
+function noteFirst(id,o){if(!S.notes[id])S.notes[id]=Object.assign({t:Date.now()},o)}
+function dlg(html,label){const d=document.createElement('div');d.className='dlg';d.dataset.act='closedlg';d.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="${label}">${html}</div>`;document.body.appendChild(d);const f=d.querySelector('button');if(f)f.focus();return d}
+function rankCheck(){
+ const r=myRank();if(r<=S.rankSeen)return;
+ const got=[];for(let i=S.rankSeen+1;i<=r;i++){const R=RANKS[i];if(R.g)R.g();for(const k in S.salv)S.salv[k]+=3;got.push(R)}
+ S.rankSeen=r;save();
+ setTimeout(()=>{sfx('lvl');dlg(`<h2 style="font-size:28px">Promotion!</h2><p style="font-size:18px">Dr. Quasar pins a shiny new badge on your flight suit. You are now a <b style="color:var(--gold)">${RANKS[r].n}</b>.</p>
+  ${got.map(R=>`<div class="card" style="margin-top:10px;background:var(--panel2)"><h3>${R.n}</h3><p>${R.u}</p><p class="muted">Reward: 3 of every salvage and ${R.gt}.</p></div>`).join('')}
+  <button class="btn red" data-act="closedlg" style="margin-top:14px">Splendid!</button>`,'Promotion')},700);
+}
+/* missions */
+function newMission(){
+ const pick=a=>a[rint(0,a.length-1)],L=S.planets.filter((p,i)=>reach(i)),t=TORD[rint(0,5)];
+ const kinds=['catch','biome','defeat','event','new','level','craft','search'].filter(k=>(k!=='new'||caughtN()<CR.length-3)&&!S.missions.some(m=>m.k===k));
+ const k=pick(kinds);let m={k,n:1};
+ if(k==='catch')m={k,t,n:rint(1,2)};
+ if(k==='biome')m={k,b:pick(L).b,n:2};
+ if(k==='defeat')m={k,pl:S.planets.indexOf(pick(L)),n:3};
+ if(k==='new')m={k,n:2};
+ if(k==='level'){const best=Math.max(0,...[...S.team,...S.vault].filter(x=>CRM[x.id].t===t).map(x=>x.lvl));m={k,t,lv:Math.max(8,best+3),n:1}}
+ if(k==='craft')m={k,n:3};
+ if(k==='search')m={k,b:pick(L).b,n:3};
+ const r=myRank(),sv={},ks=Object.keys(SALV);for(let i=0;i<3+r;i++){const x=pick(ks);sv[x]=(sv[x]||0)+1+Math.floor(r/3)}
+ const roll=Math.random();m.rw={sv};if(roll<.35)m.rw.imp=pick(Object.keys(IMP));else m.rw.it=roll<.55?'serum':roll<.8?'spark':'charge';
+ m.p=0;m.id=uid();return m;
+}
+function fillMissions(){if(myRank()<1)return;let ch=0;while(S.missions.length<3){S.missions.push(newMission());ch=1}if(ch)save()}
+const pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+function mText(m){return{
+ catch:m.n>1?`Catch ${m.n} ${m.t} creatures.`:`Catch ${m.t==='Atomic'?'an':'a'} ${m.t} creature.`,biome:`Catch ${m.n} creatures on any ${BIO[m.b]?.n} planet.`,defeat:`Defeat ${m.n} wild creatures on ${esc(S.planets[m.pl]?.n)}.`,
+ event:'Catch a creature during a meteor shower or an eclipse.',new:`Encounter ${m.n} species that aren\u2019t in your catalog yet.`,
+ level:`Have a ${m.t} creature of level ${m.lv} or higher in your team.`,craft:`Craft ${m.n} items in the ship lab.`,search:`Search for salvage ${m.n} times on any ${BIO[m.b]?.n} planet.`}[m.k]}
+const mDone=m=>m.k==='level'?S.team.some(x=>CRM[x.id].t===m.t&&x.lvl>=m.lv):m.p>=m.n;
+const mProg=m=>m.k==='level'?(mDone(m)?1:0):m.p;
+function rwText(rw){return[...Object.entries(rw.sv).map(([k,v])=>`${v} ${SALV[k].n}`),rw.imp?IMP[rw.imp].n:ITEMN[rw.it]].join(', ')}
+function mHook(k,x={}){
+ if(!S.missions.length)return;let done=0;
+ for(const m of S.missions){if(m.k!==k||mDone(m))continue;let ok=true;
+  if(k==='catch')ok=x.t===m.t;if(k==='biome'||k==='search')ok=x.b===m.b;if(k==='defeat')ok=S.loc===m.pl;if(k==='new'){m.ids=m.ids||[];ok=!m.ids.includes(x.id);if(ok)m.ids.push(x.id)}
+  if(ok){m.p++;if(mDone(m))done++}}
+ if(k==='catch'&&x.ev)mHook('event');if(k==='catch')mHook('biome',x);
+ if(done)setTimeout(()=>toast('Mission complete! Claim your reward at the Outpost.'),1200);
+}
+function missionsHtml(){
+ if(myRank()<1)return `<div class="card"><h3>Mission board</h3><p class="muted">Locked. Catalog ${RANKS[1].at} species to be promoted to ${RANKS[1].n} and the Museum will start sending you missions.</p></div>`;
+ return `<div class="missions">${S.missions.map(m=>{const d=mDone(m);return `<div class="card mission ${d?'done':''}"><p style="font-weight:800;font-size:17px">${mText(m)}</p>
+  ${m.k==='level'?'':`<div class="row" style="gap:8px;flex-wrap:nowrap"><div style="flex:1">${bar(mProg(m),m.n,'xp')}</div><b>${Math.min(m.p,m.n)}/${m.n}</b></div>`}
+  <p class="muted" style="font-size:14px">Reward: ${rwText(m.rw)}</p>
+  ${d?`<button class="btn red" data-act="claim" data-v="${m.id}">Claim reward</button>`:`<button class="btn ghost" data-act="drop" data-v="${m.id}" style="min-height:40px;font-size:13px;padding:4px 10px">Swap for another mission</button>`}</div>`}).join('')}</div>`;
+}
+/* splicer */
+let SP={a:null,b:null,mv:null};
+const eggSvg=t=>`<svg viewBox="0 0 100 100" class="mon" aria-hidden="true"><ellipse class="ns" cx="50" cy="91" rx="22" ry="5" fill="#000" opacity=".28"/><path d="M50 8C70 8 80 44 80 62C80 80 66 90 50 90C34 90 20 80 20 62C20 44 30 8 50 8Z" fill="${TYPES[t].c}"/><circle cx="40" cy="38" r="6" fill="#fff1d6" style="stroke-width:2"/><circle cx="62" cy="56" r="8" fill="#fff1d6" style="stroke-width:2"/><circle cx="40" cy="72" r="4" fill="#fff1d6" style="stroke-width:2"/><path class="ns" d="M32 34Q36 20 44 16" fill="none" style="stroke:#fff;stroke-width:3;opacity:.6"/></svg>`;
+const pickBtn=(m,slot,on)=>`<button class="pick${on?' on':''}" data-act="sp" data-v="${slot}|${m.u}" aria-pressed="${on}">${svgM(m)}<span>${mn(m)}</span><small>Lv ${m.lvl}</small></button>`;
+function vSplice(){
+ const all=[...S.team,...S.vault],A=SP.a&&findMon(SP.a),D=SP.b&&findMon(SP.b);
+ const moves=A&&D?known(D).filter(k=>!CRM[A.id].m.some(x=>x[0]===k)):[];
+ if(SP.mv&&!moves.includes(SP.mv))SP.mv=null;
+ const full=S.eggs.length>=3,can=A&&D&&SP.mv&&!full&&hasCost(SPLICE);
+ app.innerHTML=`<div class="section-h"><h2>Gene splicer</h2><button class="btn ghost" data-act="go" data-v="here">Back to the Outpost</button></div>
+ <div class="speech"><b>Dr. Vela Quasar</b>Choose a creature to set the egg\u2019s species, then a donor to lend it one move it could never learn on its own. Eggs hatch at level 5 after three warp jumps, and spliced eggs are far more likely to be colour variants. Neither parent is harmed, I promise.</div>
+ ${S.eggs.length?`<div class="section-h" style="margin-top:22px"><h3>Incubating (${S.eggs.length} of 3)</h3></div><div class="eggs">${S.eggs.map(e=>`<div class="card egg"><div style="width:70px">${eggSvg(CRM[e.id].t)}</div><div><b>${CRM[e.id].n} egg</b><p class="muted" style="font-size:14px">Knows ${MV[e.mv].n} \u00b7 hatches in ${pl(e.steps,'jump')}</p></div></div>`).join('')}</div>`:''}
+ <h3 style="margin-top:22px">1. Species parent</h3><div class="pickgrid">${all.map(m=>pickBtn(m,'a',SP.a===m.u)).join('')}</div>
+ <h3 style="margin-top:22px">2. Move donor</h3>${A?`<div class="pickgrid">${all.filter(m=>m!==A).map(m=>pickBtn(m,'b',SP.b===m.u)).join('')||'<p class="muted">You need a second creature to act as donor.</p>'}</div>`:'<p class="muted">Pick a species parent first.</p>'}
+ <h3 style="margin-top:22px">3. Move to pass on</h3>${A&&D?(moves.length?`<div class="row">${moves.map(k=>`<button class="btn ${SP.mv===k?'':'ghost'} mv" style="border-left-color:${TYPES[MV[k].t].c}" data-act="sp" data-v="m|${k}" aria-pressed="${SP.mv===k}">${MV[k].n}<small>${MV[k].t} \u00b7 ${MV[k].p?'Power '+MV[k].p:'Status'}</small></button>`).join('')}</div>`:`<p class="muted">${mn(D)} knows nothing that ${CRM[A.id].n} can\u2019t already learn. Try another donor.</p>`):'<p class="muted">Pick both parents first.</p>'}
+ <div class="card recipe" style="margin-top:22px"><div><h3>Splice an egg</h3>${A&&D&&SP.mv?`<p>${CRM[A.id].n} egg that knows ${MV[SP.mv].n}</p>`:'<p class="muted">Finish the three steps above.</p>'}${costChips(SPLICE)}${full?'<p class="muted">The incubator is full. Make a few warp jumps first.</p>':''}</div><button class="btn red" data-act="dosplice" ${can?'':'disabled'}>Splice</button></div>`;
+}
+function hatchEggs(){const out=[];for(const e of S.eggs){e.steps--;if(e.steps<=0){const m=mk(e.id,5);m.egg=e.mv;if(Math.random()<scanMul()/40){m.shiny=1;S.shinylog[e.id]=1}(S.team.length<6?S.team:S.vault).push(m);S.st.hatched++;out.push(m)}}S.eggs=S.eggs.filter(e=>e.steps>0);return out}
+/* ship */
+function vShip(){
+ const r=myRank();
+ return `<div class="section-h"><h2>The Curio</h2><span class="muted">Your starship. Upgrades are permanent. New plans arrive as you rise through the Museum ranks.</span></div>
+ <div class="ship">${Object.entries(SHIP).map(([k,x])=>{const l=slv(k),nx=l+1,mx=l>=3,plans=!mx&&r>=x.rank[l];return `<div class="card module"><div class="row" style="justify-content:space-between"><h3>${x.n}</h3><span class="mk">Mk ${MK[l]}</span></div>
+  <div class="pips2">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>
+  <p>${x.d[l-1]}</p>
+  ${mx?'<p class="muted">Fully upgraded.</p>':`<p class="muted" style="font-size:14px">Mk ${MK[nx]}: ${x.d[l]}</p>${plans?costChips(x.cost[l])+`<button class="btn" data-act="upg" data-v="${k}" ${hasCost(x.cost[l])?'':'disabled'} style="margin-top:8px">Upgrade to Mk ${MK[nx]}</button>`:`<p style="font-weight:700;margin-top:6px">Plans arrive at rank ${RANKS[x.rank[l]].n} (${RANKS[x.rank[l]].at} species).</p>`}`}</div>`}).join('')}</div>`;
+}
+/* achievements */
+const ACH=[
+ ['first','First specimen','Catch a wild creature.',()=>S.st.caps>=1],
+ ['ten','Getting serious','Catalog 10 species.',()=>caughtN()>=10],
+ ['thirty','Halfway there','Catalog 30 species.',()=>caughtN()>=30],
+ ['all','The full collection','Catalog every species.',()=>caughtN()>=CR.length],
+ ['type','Type specialist','Catalog every species of one type.',()=>TORD.some(t=>CR.filter(c=>c.t===t).every(c=>S.caught[c.id]))],
+ ['legend','Legendary!','Catalog a legendary creature.',()=>CR.some(c=>c.r==='legendary'&&S.caught[c.id])],
+ ['mut1','It\u2019s alive!','Mutate a creature.',()=>Object.keys(S.mutlog).length>=1],
+ ['mut6','Mad science','Record 6 mutated forms.',()=>Object.keys(S.mutlog).length>=6],
+ ['var1','Lucky star','Record a colour variant.',()=>Object.keys(S.shinylog).length>=1],
+ ['var3','Variant hunter','Record 3 colour variants.',()=>Object.keys(S.shinylog).length>=3],
+ ['egg','Gene genius','Hatch a spliced egg.',()=>S.st.hatched>=1],
+ ['imp6','Cyborg squad','Field a team of 6 that all wear implants.',()=>S.team.length===6&&S.team.every(m=>m.imp)],
+ ['lv30','Big game','Raise a creature to level 30.',()=>[...S.team,...S.vault].some(m=>m.lvl>=30)],
+ ['riv1','Rival-buster','Beat a rival collector.',()=>RORDER.some(k=>S.rivals[k].beat)],
+ ['riv5','Top of the league','Beat all five rival collectors.',()=>RORDER.every(k=>S.rivals[k].beat)],
+ ['ark','Last stand','Defeat the Collector aboard the Ark.',()=>S.final.beat>=1],
+ ['miss5','Errand runner','Complete 5 Museum missions.',()=>S.st.missions>=5],
+ ['miss20','Museum favourite','Complete 20 Museum missions.',()=>S.st.missions>=20],
+ ['jump50','Star hopper','Make 50 warp jumps.',()=>S.jumps>=50],
+ ['ship','Dream ship','Fully upgrade every ship module.',()=>Object.keys(SHIP).every(k=>slv(k)>=3)],
+ ['event','Storm chaser','Catch a creature during a meteor shower or an eclipse.',()=>S.st.evcaps>=1],
+ ['search20','Scrap collector','Search for salvage 20 times.',()=>S.st.searches>=20],
+ ['hz','Weatherproof','Win a battle in every kind of planet hazard.',()=>HZK.every(h=>S.st.hz[h])],
+ ['holo5','Holo champion','Win 5 holo-arena duels.',()=>S.st.holo>=5],
+ ['trade','Fair trade','Complete a trade with another zoologist.',()=>S.st.trades>=1]
+];
+const achQ=[];let achT=0;
+function achCheck(){if(!S||!S.team||!S.team.length)return;const q=S.achQuiet;delete S.achQuiet;for(const [k,n,,f] of ACH)if(!S.ach[k]){let ok=false;try{ok=f()}catch(e){}if(ok){S.ach[k]=Date.now();if(!q)achQ.push(n)}}if(achQ.length&&!achT)achT=setTimeout(achNext,1500)}
+function achNext(){const n=achQ.shift();if(!n){achT=0;return}toast('Achievement unlocked: '+n);sfx('lvl');achT=setTimeout(achNext,3000)}
+/* final showdown & ending */
+function credits(){
+ const d=dlg(`<div class="credits"><h2 style="font-size:32px">The end?</h2>
+  <div style="max-width:200px;margin:10px auto">${svgMon('fissionix',0,0,1)}</div>
+  <p style="font-size:18px">The Collector\u2019s Ark drifts off into the dark, its cages open and empty. Every specimen aboard is free, and every one of them is in your catalog.</p>
+  <p style="font-size:18px">Dr. Quasar has the Museum band play the anthem. Twice. Off key.</p>
+  <div class="card" style="background:var(--panel2);margin-top:12px;text-align:left"><p><b>Zoologist rank:</b> ${RANKS[myRank()].n}</p><p><b>Species cataloged:</b> ${caughtN()} of ${CR.length}</p><p><b>Mutated forms:</b> ${Object.keys(S.mutlog).length} \u00b7 <b>Colour variants:</b> ${Object.keys(S.shinylog).length}</p><p><b>Warp jumps:</b> ${S.jumps} \u00b7 <b>Missions:</b> ${S.st.missions} \u00b7 <b>Achievements:</b> ${Object.keys(S.ach).length} of ${ACH.length}</p></div>
+  <p class="muted" style="margin-top:12px">The galaxy is still out there. The Ark will be back for rematches, stronger each time.</p>
+  <button class="btn red" data-act="closedlg" style="margin-top:12px">Keep exploring</button></div>`,'The end');
+ d.querySelector('.card').style.textAlign='center';
+}
+async function arkWin(){
+ const rv=B.rival,Rv=RIV.ark,first=!S.final.beat;
+ sfx('caught');await say(`You defeated The Collector!`,1200);
+ await say(`Collector: \u201c${Rv.lose}\u201d`,3000);
+ for(const k in S.salv)S.salv[k]+=6;await say('You win 6 of every kind of salvage.',1000);
+ if(first){const m=mk('fissionix',Math.max(...rv.team.map(x=>x.lvl)));m.shiny=1;S.shinylog.fissionix=1;S.caught.fissionix=1;S.seen.fissionix=1;noteFirst('fissionix',{how:'riv',by:'The Collector'});(S.team.length<6?S.team:S.vault).push(m);await say('The Collector hands over a colour-variant Fissionix!',1600);grant()}
+ S.final.beat++;endBattle();if(first)setTimeout(credits,400);else setTimeout(()=>toast('The Ark retreats into the dark. It will be back, stronger.'),300);
+}
+
+/* ---------- online: holo-arena & trading post ---------- */
+const NET={db:null,uid:null,can:null,teams:null,trades:null,busy:false,err:null,ro:false};
+const LIFE=3*864e5;
+const HOLOART='<rect x="0" y="0" width="100" height="100" fill="#1b6f8a"/><path d="M18 100Q20 74 50 72Q80 74 82 100Z" fill="#7ff6ff" opacity=".85"/><ellipse cx="50" cy="48" rx="20" ry="23" fill="#bff9ff" opacity=".9"/><circle cx="43" cy="46" r="3.5" fill="#1b6f8a"/><circle cx="57" cy="46" r="3.5" fill="#1b6f8a"/><path d="M43 58Q50 63 57 58" fill="none"/><path class="ns" d="M0 20h100M0 40h100M0 60h100M0 80h100" style="stroke:#fff;stroke-width:1.5;opacity:.25"/>';
+const clean=x=>{if(!x||typeof x!=='object'||typeof x.id!=='string'||!CRM[x.id])return null;const m={id:x.id,lvl:Math.max(1,Math.min(50,Math.floor(+x.lvl)||1))};if(x.mut)m.mut=1;if(x.shiny)m.shiny=1;if(typeof x.egg==='string'&&MV[x.egg])m.egg=x.egg;if(typeof x.imp==='string'&&IMP[x.imp])m.imp=x.imp;return m};
+const pub=m=>{const o={id:m.id,lvl:m.lvl};if(m.mut)o.mut=1;if(m.shiny)o.shiny=1;if(m.egg)o.egg=m.egg;return o};
+const csOf=d=>String(d&&d.cs||'').replace(/[<>&"'`]/g,'').trim().slice(0,24)||'Unknown zoologist';
+const live=m=>{const c=clean(m),x={u:uid(),...c,xp:0,hp:0};delete x.imp;x.hp=stats(x).hp;return x};
+function callsign(){if(!S.online.cs){const A=['Captain','Doctor','Professor','Ranger','Agent','Cadet','Navigator'],N=['Nova','Zed','Quark','Comet','Vega','Orbit','Pulsar','Nebula','Flux','Rocket'];S.online.cs=A[rint(0,A.length-1)]+' '+N[rint(0,N.length-1)]+' '+rint(10,99)}return S.online.cs}
+function unequip(m){if(m.imp){S.implants[m.imp]=(S.implants[m.imp]||0)+1;delete m.imp}}
+function receive(m,by){(S.team.length<6?S.team:S.vault).push(m);if(!S.caught[m.id]){S.caught[m.id]=1;S.seen[m.id]=1;noteFirst(m.id,{how:'trade',by})}if(m.shiny)S.shinylog[m.id]=1;if(m.mut)S.mutlog[m.id]=1;S.st.trades++;grant()}
+async function netLoad(){
+ if(!NET.db||NET.busy)return;NET.busy=true;
+ try{const [t,r]=await Promise.all([NET.db.collection('teams').limit(300).get(),NET.db.collection('trades').limit(300).get()]);
+  NET.teams=t.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));NET.trades=r.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));NET.err=null;
+  if(!r.metadata.fromCache)await tradeSync()}
+ catch(e){NET.err=(e&&e.code)||'error'}
+ NET.busy=false;
+}
+async function netWrite(path,data){try{await NET.db.doc(path).set(data);return true}catch(e){if(e&&e.code==='invalid_argument')NET.ro=true;toast(NET.ro?'This copy of the game can only read shared data. Ask the owner for Contributor access.':'Could not reach the shared database. Try again in a moment.');return false}}
+async function pushTeam(){if(!NET.db||(!S.online.reg&&!S.online.fought))return;const tm=S.online.reg?S.team.slice(0,6).map(pub):[];const ok=await netWrite('teams/'+NET.uid,{cs:callsign(),rank:myRank(),n:caughtN(),team:tm,fought:S.online.fought||{},at:Date.now()});if(ok&&NET.teams){const d=NET.teams.find(x=>x.id===NET.uid),me={cs:callsign(),rank:myRank(),n:caughtN(),team:tm,fought:S.online.fought||{},id:NET.uid};if(d)Object.assign(d,me);else NET.teams.push(me)}return ok}
+async function pushTrade(){if(!NET.db)return false;const o=S.online,L=o.list;
+ return netWrite('trades/'+NET.uid,{cs:callsign(),list:L?{lid:L.lid,mon:pub(L.full),want:L.want,at:L.at}:null,
+  deals:Object.fromEntries(Object.entries(o.deals||{}).map(([k,v])=>[k,{lid:v.lid,mon:v.mon}])),
+  offers:Object.fromEntries(Object.entries(o.offers||{}).map(([k,v])=>[k,{lid:v.lid,mon:pub(v.full),at:v.at}])),at:Date.now()})}
+async function tradeSync(){
+ if(!NET.trades||!S||!NET.uid)return;const me=NET.uid,o=S.online,now=Date.now();o.deals=o.deals||{};o.offers=o.offers||{};let ch=false;const msgs=[];
+ const L=o.list;
+ if(L){const offs=NET.trades.filter(d=>d.id!==me&&d.offers&&d.offers[me]&&d.offers[me].lid===L.lid&&clean(d.offers[me].mon)&&(L.want==='any'||CRM[d.offers[me].mon.id].t===L.want)).sort((a,b)=>(+a.offers[me].at||0)-(+b.offers[me].at||0));
+  if(offs.length&&now-L.at<LIFE*.85){const d=offs[0],m=live(d.offers[me].mon);o.deals[d.id]={lid:L.lid,mon:pub(L.full)};o.list=null;receive(m,csOf(d));ch=true;msgs.push(`Trade complete! ${csOf(d)} swapped you ${mn(m)} for your ${mn(L.full)}.`)}
+  else if(now-L.at>LIFE*.85){S.vault.push(L.full);o.list=null;ch=true;msgs.push(`Nobody took your ${mn(L.full)} in time, so it came back to your vault.`)}}
+ for(const acc of Object.keys(o.deals)){const d=NET.trades.find(x=>x.id===acc);if(!d||!d.offers||!d.offers[me]||d.offers[me].lid!==o.deals[acc].lid){delete o.deals[acc];ch=true}}
+ for(const [lu,of] of Object.entries(o.offers)){const d=NET.trades.find(x=>x.id===lu),deal=d&&d.deals&&d.deals[me];
+  if(deal&&deal.lid===of.lid&&clean(deal.mon)){const m=live(deal.mon);delete o.offers[lu];receive(m,csOf(d));ch=true;msgs.push(`Trade complete! ${csOf(d)} accepted: ${mn(m)} is yours.`)}
+  else if(!d||!d.list||d.list.lid!==of.lid||now-(+d.list.at||0)>LIFE){S.vault.push(of.full);delete o.offers[lu];ch=true;msgs.push(`${d?csOf(d):'A zoologist'}\u2019s listing closed, so your ${mn(of.full)} came back to your vault.`)}}
+ if(ch){save();await pushTrade();msgs.forEach((t,i)=>setTimeout(()=>toast(t),i*2800));if(['station','trade','team'].includes(view)||view==='here')go(view)}
+}
+const offlineHtml=w=>`<div class="card"><h3>Offline</h3><p>The ${w} connects zoologists through the shared database of the Claude artifact version of this game. This copy can\u2019t reach it${NET.err?` right now (${esc(NET.err)})`:''}.</p></div>`;
+function vHolo(){
+ const head=`<div class="section-h"><h2>Holo-arena</h2><button class="btn ghost" data-act="go" data-v="here">Back to the Outpost</button></div>
+ <div class="speech"><b>Arena announcer</b>Welcome to the holo-arena! Fight holographic copies of other zoologists\u2019 teams. Arena rules: every creature fights at level 30, no items, and nobody gets hurt for real.</div>`;
+ if(!NET.db){app.innerHTML=head+`<div style="margin-top:16px">${offlineHtml('holo-arena')}</div>`;return}
+ if(!NET.teams){app.innerHTML=head+'<p style="margin-top:16px">Loading the arena roster\u2026</p>';netLoad().then(()=>{if(view==='holo')vHolo()});return}
+ const me=NET.uid,mine=NET.teams.find(d=>d.id===me);let dw=0,dl=0;for(const d of NET.teams){const r=d.fought&&d.fought[me];if(r&&typeof r==='object'){dl+=Math.max(0,+r.w||0);dw+=Math.max(0,+r.l||0)}}
+ const opp=NET.teams.filter(d=>d.id!==me&&Array.isArray(d.team)&&d.team.some(clean)).sort((a,b)=>(+b.at||0)-(+a.at||0)).slice(0,40);
+ app.innerHTML=head+`<div class="card" style="margin-top:18px"><h3>Your holo-team</h3>
+  <div class="row" style="margin-top:8px"><label for="cs" style="font-weight:700">Callsign</label><input id="cs" maxlength="24" value="${esc(callsign())}"><button class="btn ghost" data-act="cs" style="min-height:44px">Save callsign</button></div>
+  <div class="mini-team">${S.team.map(m=>`<div title="${mn(m)}">${svgM(m)}</div>`).join('')}</div>
+  ${S.online.reg?`<p>Registered${mine?'':' (syncing)'} \u00b7 Your team has <b>won ${dw}</b> and <b>lost ${dl}</b> defending against challengers.</p><button class="btn" data-act="reg">Update my holo-team</button>`:`<p class="muted">Register to let other zoologists challenge a hologram of your current team. Your callsign, rank and team are shared with everyone who can open this game.</p><button class="btn red" data-act="reg">Register my team</button>`}</div>
+  <div class="section-h" style="margin-top:26px"><h3>Challengers</h3><button class="btn ghost" data-act="netre" style="min-height:40px;font-size:14px">Refresh</button></div>
+  ${opp.length?`<div class="opps">${opp.map(d=>{const r=(S.online.fought||{})[d.id]||{w:0,l:0},tm=d.team.map(clean).filter(Boolean).slice(0,6);return `<div class="card opp"><div><h3>${esc(csOf(d))}</h3><p class="muted" style="font-size:14px">${RANKS[Math.max(0,Math.min(7,+d.rank||0))].n} \u00b7 ${Math.max(0,Math.min(CR.length,+d.n||0))} species</p>
+   <div class="mini-team">${tm.map(m=>`<div title="${esc(CRM[m.id].n)}">${svgM(m)}</div>`).join('')}</div><p style="font-size:14px">Your record: ${r.w} won, ${r.l} lost</p></div><button class="btn red" data-act="holo" data-v="${esc(d.id)}">Challenge</button></div>`}).join('')}</div>`:'<p class="muted">No other zoologists have registered yet. Share the game with friends and check back!</p>'}`;
+}
+async function holoWin(){
+ const rv=B.rival,Rv=RIV.holo;sfx('caught');await say(`You won the holo-duel against ${Rv.n}!`,1300);
+ const f=S.online.fought=S.online.fought||{},r=f[rv.opp]=f[rv.opp]||{w:0,l:0};r.w++;S.st.holo++;for(const k in S.salv)S.salv[k]+=1;
+ await say('The arena awards you 1 of every kind of salvage.',1000);endBattle();go('holo');pushTeam();
+}
+function vTrade(){
+ const head=`<div class="section-h"><h2>Trading post</h2><button class="btn ghost" data-act="go" data-v="here">Back to the Outpost</button></div>
+ <div class="speech"><b>Quartermaster Gix</b>List one specimen from your vault and say what type you want for it. When another zoologist offers a match, the swap happens the next time you open the game. Implants stay with you, and listings expire after three days.</div>`;
+ if(!NET.db){app.innerHTML=head+`<div style="margin-top:16px">${offlineHtml('trading post')}</div>`;return}
+ if(!NET.trades){app.innerHTML=head+'<p style="margin-top:16px">Loading the market\u2026</p>';netLoad().then(()=>{if(view==='trade')vTrade()});return}
+ const o=S.online,L=o.list,me=NET.uid,now=Date.now();o.offers=o.offers||{};
+ const market=NET.trades.filter(d=>d.id!==me&&d.list&&clean(d.list.mon)&&now-(+d.list.at||0)<LIFE).sort((a,b)=>(+b.list.at||0)-(+a.list.at||0)).slice(0,40);
+ const wants=['any',...TORD];
+ app.innerHTML=head+`<div class="card" style="margin-top:18px"><h3>Your listing</h3>
+  ${L?`<div class="row" style="margin-top:8px"><div style="width:80px">${svgM(L.full)}</div><div style="flex:1"><b>${mn(L.full)}</b> Lv ${L.full.lvl}<p class="muted">Wants: ${L.want==='any'?'any creature':'a '+L.want+' creature'} \u00b7 expires in ${Math.max(1,Math.ceil((L.at+LIFE*.85-now)/36e5))} h</p></div><button class="btn ghost" data-act="unlist">Withdraw</button></div>`
+  :S.vault.length?`<p class="muted">Pick a vault specimen to list:</p><div class="pickgrid">${S.vault.map(m=>pickBtn(m,'t',TS.u===m.u)).join('')}</div>
+   <div class="row" style="margin-top:12px"><label for="want" style="font-weight:700">In exchange for</label><select id="want">${wants.map(w=>`<option value="${w}" ${TS.want===w?'selected':''}>${w==='any'?'Any creature':'A '+w+' creature'}</option>`).join('')}</select><button class="btn red" data-act="list" ${TS.u?'':'disabled'}>List for trade</button></div>`
+   :'<p class="muted">Your vault is empty. Specimens you send to the vault can be listed here.</p>'}</div>
+  ${Object.keys(o.offers).length?`<div class="card" style="margin-top:16px"><h3>Your offers</h3>${Object.entries(o.offers).map(([lu,of])=>`<p>${mn(of.full)} offered to ${esc(csOf(NET.trades.find(d=>d.id===lu)))} \u00b7 <span class="muted">waiting for them to open the game</span></p>`).join('')}</div>`:''}
+  <div class="section-h" style="margin-top:26px"><h3>Market</h3><button class="btn ghost" data-act="netre" style="min-height:40px;font-size:14px">Refresh</button></div>
+  ${market.length?`<div class="opps">${market.map(d=>{const m=clean(d.list.mon),w=TORD.includes(d.list.want)?d.list.want:'any',mine=o.offers[d.id];return `<div class="card opp"><div class="row" style="flex-wrap:nowrap"><div style="width:80px;flex:none">${svgM(m)}</div><div><h3>${CRM[m.id].n}${m.mut?' (mutated)':''}</h3><p class="muted" style="font-size:14px">Lv ${m.lvl}${m.shiny?' \u00b7 colour variant':''} \u00b7 from ${esc(csOf(d))}</p><p style="font-size:14px">Wants: ${w==='any'?'any creature':'a '+w+' creature'}</p></div></div>
+   ${mine?`<button class="btn" disabled>Offer sent</button>`:`<button class="btn red" data-act="offer" data-v="${esc(d.id)}">Make an offer</button>`}</div>`}).join('')}</div>`:'<p class="muted">Nothing on the market yet. Be the first to list something!</p>'}`;
+}
+let TS={u:null,want:'any'};
+function offerDlg(lu){
+ const d=NET.trades.find(x=>x.id===lu);if(!d||!d.list)return;const w=TORD.includes(d.list.want)?d.list.want:'any';
+ const ok=[...S.vault,...(S.team.length>1?S.team:[])].filter(m=>w==='any'||CRM[m.id].t===w);
+ dlg(`<div class="row" style="justify-content:space-between"><h2 style="font-size:26px">Make an offer</h2><button class="icon-btn" data-act="closedlg" aria-label="Close">\u2715</button></div>
+  <p>${esc(csOf(d))} wants ${w==='any'?'any creature':'a '+w+' creature'} for their ${CRM[d.list.mon.id].n}. Your specimen is held in escrow until they accept. If someone else gets there first, it comes straight back.</p>
+  ${ok.length?`<div class="pickgrid">${ok.map(m=>`<button class="pick" data-act="dooffer" data-v="${esc(lu)}|${m.u}">${svgM(m)}<span>${mn(m)}</span><small>Lv ${m.lvl}</small></button>`).join('')}</div>`:'<p class="muted">You don\u2019t have a matching specimen to spare.</p>'}`,'Make an offer');
+}
 
 /* ---------- actions ---------- */
 function travel(dest){
  const rk=$('#rk'),svg=$('#map');
- const done=()=>{S.loc=dest;S.jumps++;S.searched=0;weather();selPl=null;save();go('here');toast(dest==='station'?'Docked at the Museum Outpost.':`Arrived at ${S.planets[dest].n}.`)};
+ const done=()=>{S.loc=dest;S.jumps++;S.searched=0;weather();selPl=null;const h=hatchEggs();save();go('here');toast((dest==='station'?'Docked at the Museum Outpost.':`Arrived at ${S.planets[dest].n}.`)+h.map(m=>` An egg hatched: ${mn(m)}${m.shiny?', a colour variant!':'!'}`).join(''))};
  if(!rk||!svg||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
  const tall=svg.viewBox.baseVal.width<700,P=o=>tall?{x:o.y,y:o.x}:o;
  const a=S.loc==='station'?P({x:500,y:310}):P(S.planets[S.loc]),b=dest==='station'?P({x:500,y:310}):P(S.planets[dest]);
@@ -1018,35 +1414,53 @@ function mutateDlg(u){
  const m=findMon(u);if(!m||m.mut||m.lvl<10||!S.items.serum)return;
  const c=CRM[m.id],old=mn(m),d=document.createElement('div');d.className='dlg';
  d.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Mutation chamber" style="text-align:center"><h2 style="font-size:28px">Mutation chamber</h2>
-  <div class="mutbox" id="mutart">${svgMon(m.id)}</div><p id="muttxt" style="font-size:18px;font-weight:700">${old} drinks the Mutagen Serum\u2026</p><div id="mutbtn"></div></div>`;
+  <div class="mutbox" id="mutart">${svgM(m)}</div><p id="muttxt" style="font-size:18px;font-weight:700">${old} drinks the Mutagen Serum\u2026</p><div id="mutbtn"></div></div>`;
  document.body.appendChild(d);
  S.items.serum--;const b=stats(m).hp;m.mut=1;m.hp=Math.max(1,m.hp+stats(m).hp-b);S.mutlog[c.id]=1;save();
  for(let i=0;i<8;i++)tone(200+i*90,.18,'sawtooth',.04,120,i*.13);
  const art=d.querySelector('#mutart');art.classList.add('mutating');
- setTimeout(()=>{art.innerHTML=svgMon(m.id,0,1);art.classList.remove('mutating');sfx('caught');
+ setTimeout(()=>{art.innerHTML=svgMon(m.id,0,1,m.shiny);art.classList.remove('mutating');sfx('caught');
   d.querySelector('#muttxt').innerHTML=`${old} mutated into <span style="color:var(--gold)">${mn(m)}</span>!<br>Every stat rose 15% and it learned ${MV[MUT[c.t].mv].n}.`;
   d.querySelector('#mutbtn').innerHTML='<button class="btn red" data-act="closedlg" style="margin-top:10px">Astounding!</button>';d.querySelector('#mutbtn button').focus()},1600);
  vTeam();
 }
 function findMon(u){return S.team.find(m=>m.u===u)||S.vault.find(m=>m.u===u)}
 const ACT={
- go:v=>{if(v==='starter'){go('starter');return}go(v)},
+ go:v=>{if(v==='starter'){go('starter');return}if((v==='holo'||v==='trade')&&NET.db&&!NET.busy){NET.teams=null;NET.trades=null}go(v)},
  continue:()=>go('here'),
  erase:()=>{if(!eraseArm){eraseArm=true;vTitle();setTimeout(()=>{eraseArm=false;if(view==='title')vTitle()},4000);return}eraseArm=false;go('starter')},
  pick:v=>{newGame(v);sfx('caught');go('here');toast(`${CRM[v].n} is your first specimen!`)},
  heal:()=>{for(const m of S.team)m.hp=stats(m).hp;sfx('heal');save();vStation();toast('Your team is good as new.')},
  sel:v=>{selPl=v==='station'?'station':+v;sfx('click');vMap()},
- jump:v=>travel(v==='station'?'station':+v),
- scan:()=>{const p=cur(),pool=natives(p).filter(c=>!c.cond||c.cond===p.ev);let tot=0;const w=pool.map(c=>{const x=RAR[c.r].w*(c.cond?3:1);tot+=x;return x});let r=Math.random()*tot,pick=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){pick=pool[i];break}}const w0=mk(pick.id,Math.max(2,p.lvl+rint(-2,p.lvl<=4?0:1)));if(Math.random()<(p.ev?.12:.04)){w0.mut=1;w0.hp=stats(w0).hp}startBattle(w0)},
- search:()=>{const p=cur();if((S.searched||0)>=3){toast('You\u2019ve picked this area clean. Travel somewhere else to search again.');return}S.searched=(S.searched||0)+1;if(Math.random()<.3){toast('Something stirs in the undergrowth\u2026');setTimeout(()=>ACT.scan(),700);return}const k=BIO[p.b].sv,n=rint(1,3),x=Object.keys(SALV)[rint(0,3)];S.salv[k]+=n;let msg=`Found ${n} ${SALV[k].n.toLowerCase()}`;if(Math.random()<.3){S.salv[x]++;msg+=` and 1 ${SALV[x].n.toLowerCase()}`}sfx('win');save();vPlanet();toast(msg+'.')},
+ jump:v=>{const d=v==='station'?'station':+v;if(d!=='station'&&!reach(d))return;travel(d)},
+ scan:()=>{const p=cur(),pool=natives(p).filter(c=>!c.cond||c.cond===p.ev);let tot=0;const w=pool.map(c=>{const x=RAR[c.r].w*(c.cond?3:1)*(c.r==='rare'||c.r==='legendary'?scanMul():1);tot+=x;return x});let r=Math.random()*tot,pick=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){pick=pool[i];break}}const w0=mk(pick.id,Math.max(2,p.lvl+rint(-2,p.lvl<=4?0:1)));if(Math.random()<(p.ev?.12:.04)){w0.mut=1;w0.hp=stats(w0).hp}if(Math.random()<scanMul()/150)w0.shiny=1;startBattle(w0)},
+ search:()=>{const p=cur();if((S.searched||0)>=S.ship.cargo+2){toast('You\u2019ve picked this area clean. Travel somewhere else to search again.');return}S.searched=(S.searched||0)+1;S.st.searches++;mHook('search',{b:p.b});if(Math.random()<.3){toast('Something stirs in the undergrowth\u2026');setTimeout(()=>ACT.scan(),700);return}const k=BIO[p.b].sv,n=rint(1,3),x=Object.keys(SALV)[rint(0,3)];S.salv[k]+=n;let msg=`Found ${n} ${SALV[k].n.toLowerCase()}`;if(Math.random()<.3){S.salv[x]++;msg+=` and 1 ${SALV[x].n.toLowerCase()}`}sfx('win');save();vPlanet();toast(msg+'.')},
  entry:v=>{sfx('click');entryDlg(v)},
- closedlg:(v,el,e)=>{if(e.target===el||el.tagName==='BUTTON')document.querySelector('.dlg')?.remove()},
+ closedlg:(v,el,e)=>{if(e.target===el||el.tagName==='BUTTON')el.closest('.dlg')?.remove()},
+ ctab:v=>{catTab=v;sfx('click');vCatalog()},
+ upg:k=>{const x=SHIP[k],l=slv(k);if(l>=3||myRank()<x.rank[l]||!hasCost(x.cost[l]))return;for(const[q,n]of Object.entries(x.cost[l]))S.salv[q]-=n;if(k==='ray')S.ray++;else S.ship[k]++;sfx('lvl');save();vLab();toast(`${x.n} upgraded to Mk ${MK[l+1]}!`)},
+ claim:id=>{const m=S.missions.find(x=>x.id===id);if(!m||!mDone(m))return;for(const[k,n]of Object.entries(m.rw.sv))S.salv[k]+=n;if(m.rw.imp)S.implants[m.rw.imp]=(S.implants[m.rw.imp]||0)+1;else S.items[m.rw.it]++;S.missions.splice(S.missions.indexOf(m),1);S.st.missions++;fillMissions();sfx('caught');save();vStation();toast(`Reward claimed: ${rwText(m.rw)}.`)},
+ drop:id=>{const i=S.missions.findIndex(x=>x.id===id);if(i<0)return;S.missions.splice(i,1,newMission());sfx('click');save();vStation()},
+ cs:()=>{const v=($('#cs').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,24);if(!v)return;S.online.cs=v;save();if(S.online.reg)pushTeam();if(S.online.list||Object.keys(S.online.offers||{}).length)pushTrade();toast('Callsign saved.')},
+ reg:async()=>{S.online.reg=1;callsign();save();if(await pushTeam())toast('Your holo-team is registered!');if(view==='holo')vHolo()},
+ netre:()=>{if(NET.busy)return;NET.teams=null;NET.trades=null;go(view)},
+ holo:u=>{const d=(NET.teams||[]).find(x=>x.id===u);if(!d)return;const team=(d.team||[]).map(clean).filter(Boolean).slice(0,6).map(x=>{const m={u:uid(),...x,lvl:30,xp:0,hp:0};m.hp=stats(m).hp;return m});if(!team.length)return;
+  RIV.holo={n:csOf(d),s:csOf(d),title:'Holo-duel',intro:'Arena rules: everything fights at level 30. Let\u2019s see whose collection is finer!',win:'Good game! My holo-team takes this round.',lose:'Well played! Your collection is the real deal.',art:HOLOART};
+  const real=S.team;S.team=real.map(m=>{const c={...m,u:uid(),lvl:30,xp:0};c.hp=stats(c).hp;return c});
+  startBattle(team[0],{id:'holo',holo:true,team,i:0,opp:u,real})},
+ list:()=>{const m=S.vault.find(x=>x.u===TS.u);if(!m||S.online.list)return;const want=$('#want').value;S.vault.splice(S.vault.indexOf(m),1);unequip(m);S.online.list={lid:uid(),full:m,want:TORD.includes(want)?want:'any',at:Date.now()};TS={u:null,want:'any'};save();pushTrade();sfx('caught');vTrade();toast('Listed! Check back later to see if anyone bites.')},
+ unlist:()=>{const L=S.online.list;if(!L)return;S.vault.push(L.full);S.online.list=null;save();pushTrade();vTrade();toast(`${mn(L.full)} is back in your vault.`)},
+ offer:lu=>offerDlg(lu),
+ dooffer:v=>{const [lu,u]=v.split('|'),d=(NET.trades||[]).find(x=>x.id===lu),m=findMon(u);S.online.offers=S.online.offers||{};if(!d||!d.list||!m||S.online.offers[lu])return;const inTeam=S.team.includes(m);if(inTeam&&S.team.length<2)return;const arr=inTeam?S.team:S.vault;arr.splice(arr.indexOf(m),1);unequip(m);S.online.offers[lu]={lid:d.list.lid,full:m,at:Date.now()};save();pushTrade();document.querySelector('.dlg')?.remove();sfx('caught');vTrade();toast('Offer sent! The swap happens when they next open the game.')},
+ ark:()=>{if(!arkReady())return;const team=rivalTeam('ark');startBattle(team[0],{id:'ark',team,i:0})},
+ sp:v=>{const [k,x]=v.split('|');if(k==='t'){TS.u=TS.u===x?null:x;TS.want=$('#want')?.value||TS.want;const y=scrollY;vTrade();scrollTo(0,y);return}if(k==='a'){SP.a=SP.a===x?null:x;if(SP.b===x)SP.b=null}if(k==='b')SP.b=SP.b===x?null:x;if(k==='m')SP.mv=x;sfx('click');const y=scrollY;vSplice();scrollTo(0,y)},
+ dosplice:()=>{const A=findMon(SP.a);if(!A||!SP.mv||S.eggs.length>=3||!hasCost(SPLICE))return;for(const[k,n]of Object.entries(SPLICE))S.salv[k]-=n;S.eggs.push({u:uid(),id:A.id,mv:SP.mv,steps:3});SP={a:null,b:null,mv:null};sfx('caught');save();vSplice();toast('Egg spliced! It hatches after three warp jumps.')},
  lead:u=>{const m=findMon(u);S.team.splice(S.team.indexOf(m),1);S.team.unshift(m);save();vTeam()},
  gel:u=>{const m=findMon(u),st=stats(m);m.hp=Math.min(st.hp,m.hp+Math.ceil(st.hp/2));S.items.gel--;sfx('heal');save();vTeam()},
  spark:u=>{const m=findMon(u);m.hp=Math.ceil(stats(m).hp/2);S.items.spark--;sfx('heal');save();vTeam()},
  stow:u=>{const m=findMon(u);S.team.splice(S.team.indexOf(m),1);m.hp=stats(m).hp;S.vault.push(m);save();vTeam()},
  board:u=>{const m=findMon(u);S.vault.splice(S.vault.indexOf(m),1);m.hp=stats(m).hp;S.team.push(m);save();vTeam()},
- craft:v=>{const r=RECIPES.find(x=>x.id===v);if(!Object.entries(r.cost).every(([k,n])=>S.salv[k]>=n))return;for(const[k,n]of Object.entries(r.cost))S.salv[k]-=n;r.give();sfx('lvl');save();vLab();toast(`Crafted ${r.n}!`)},
+ craft:v=>{const r=RECIPES.find(x=>x.id===v);if(!Object.entries(r.cost).every(([k,n])=>S.salv[k]>=n))return;for(const[k,n]of Object.entries(r.cost))S.salv[k]-=n;r.give();mHook('craft');sfx('lvl');save();vLab();toast(`Crafted ${r.n}!`)},
  impdlg:u=>impDlg(u),
  rival:k=>{const team=rivalTeam(k);startBattle(team[0],{id:k,team,i:0})},
  findriv:k=>{selPl=S.rivals[k].pl;go('map')},
@@ -1066,7 +1480,7 @@ document.addEventListener('click',e=>{
  const f=ACT[el.dataset.act];if(f)f(el.dataset.v,el,e);
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(document.querySelector('.dlg')){document.querySelector('.dlg').remove();return}if(B&&!B.busy&&B.mode!=='main'&&B.mode!=='force'){B.mode='main';acts()}return}
+ if(e.key==='Escape'){if(document.querySelector('.dlg')){[...document.querySelectorAll('.dlg')].pop().remove();return}if(B&&!B.busy&&B.mode!=='main'&&B.mode!=='force'){B.mode='main';acts()}return}
  if(!B||B.busy||document.querySelector('.dlg')||e.target.matches('input,textarea'))return;
  const k=e.key.toLowerCase(),click=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){b.click();e.preventDefault()}};
  if(B.mode==='main'){if(k==='f')click('[data-act=bmode][data-v=fight]');if(k==='c')click('[data-act=cap]');if(k==='i')click('[data-act=bmode][data-v=items]');if(k==='s')click('[data-act=bmode][data-v=switch]');if(k==='r')click('[data-act=run]')}
@@ -1074,7 +1488,8 @@ document.addEventListener('keydown',e=>{
  if(k===' '||k==='enter'){if(skip){skip();e.preventDefault()}}
 });
 $('#mute').addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('as-mute',muted?'1':'0')}catch(e){}paintMute();if(!muted)sfx('click')});
-paintMute();
+paintMute();paintMusic();
+$('#music').addEventListener('click',()=>{musicOn=!musicOn;try{localStorage.setItem('as-music',musicOn?'1':'0')}catch(e){}paintMusic();ac();music(MUS.mode||'explore')});
 let lastW=innerWidth;addEventListener('resize',()=>{if(view==='map'&&Math.abs(innerWidth-lastW)>40){lastW=innerWidth;vMap()}});
 
 /* ---------- boot ---------- */
@@ -1091,12 +1506,13 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
  const c=window.claude;if(!c||!c.use)return;
  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
  const id=await user.id();if(!id)return;
- dbDoc=db.doc('data/users/'+id+'/save');
+ dbDoc=db.doc('data/users/'+id+'/save');NET.db=db;NET.uid=id;try{if(await user.can('data.write')===false)NET.ro=true}catch(e){}
  const snap=await dbDoc.get();
  if(snap.exists){const d=snap.data();dbRead=true;
   if(d&&d.state&&(d.savedAt||0)>((S&&S.savedAt)||0)){const ns=JSON.parse(d.state);if(ns&&ns.v===1){S=norm(ns);try{localStorage.setItem(KEY,d.state)}catch(e){}if(!B&&view!=='starter'){go(S.team.length?'here':'title');toast('Loaded your cloud save.')}}}
   else if(S)pushDb();
  }else if(!(snap.metadata&&snap.metadata.fromCache)){dbRead=true;if(S)pushDb()}
+ if(S&&dbRead)netLoad();
 }catch(e){console.warn('cloud save unavailable',e)}})();
 }
 </script>
