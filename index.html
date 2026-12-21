@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Astounding Specimens!</title>
-<meta name="claude:search" content="A retro pulp sci-fi creature collecting game. Fly a rocket across a randomly generated star map, land on alien planets, battle wild creatures in turn-based fights and catch them with a capture ray to fill the Museum catalog of 78 aliens. Follow a story campaign about the Museum's vanished founder, evolve creatures, curate an exhibit hall, snap postcard photos, play a daily challenge galaxy, upgrade your starship, rise through the Museum ranks, splice eggs, hunt rare colour variants, take Museum missions, mutate creatures and duel rival collectors, other players' holo-teams and the Collector in a final showdown. Bold 1950s poster colors and hand-drawn alien critters, like a monster-taming RPG in the browser.">
+<meta name="claude:search" content="A retro pulp sci-fi creature collecting game. Fly a rocket across a randomly generated star map, land on alien planets, battle wild creatures in turn-based fights and catch them with a capture ray to fill the Museum catalog of 96 aliens. Explore a second region, the Frontier Arm. Follow a story campaign about the Museum's vanished founder, evolve creatures down branching paths, give them held items from the market, redeem gift codes, curate an exhibit hall, snap postcard photos, play a daily challenge galaxy, upgrade your starship, rise through the Museum ranks, splice eggs, hunt rare colour variants, take Museum missions, mutate creatures and duel rival collectors, other players' holo-teams and the Collector in a final showdown. Bold 1950s poster colors and hand-drawn alien critters, like a monster-taming RPG in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -223,6 +223,14 @@ ol.board li{display:grid;grid-template-columns:36px minmax(0,1fr) auto 48px;gap:
 ol.board li.me{background:var(--gold);color:var(--line)}ol.board li.me .muted{color:var(--line)}
 ol.board .pos{font:18px Bungee,sans-serif}ol.board b{font:20px Bungee,sans-serif;text-align:right}
 ol.board .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+/* v8 */
+.credits{font:800 22px Barlow,sans-serif;color:var(--gold)}
+.shopgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);vertical-align:-1px}
+.codes{margin:8px 0 0 18px}.codes code,.giftcode code{font:800 18px ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.giftcode{background:var(--ink);border:3px dashed var(--gold);border-radius:12px;padding:12px;text-align:center;margin-top:10px;user-select:all;color:var(--line)}
+#codemsg{margin-top:8px;font-weight:800;min-height:1.4em}#codemsg.ok{color:var(--hp)}#codemsg.bad{color:#ff8a7a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -308,7 +316,11 @@ const BIO={
  lava:{n:'Lava world',c:['#c8231b','#ff9a3c'],sv:'isotope'},
  ocean:{n:'Ocean world',c:['#1f6fd1','#5ce1e6'],sv:'goo'},
  gas:{n:'Gas giant',c:['#c98a4b','#f6e0b5'],sv:'isotope'},
- void:{n:'Black-hole rim',c:['#3a1f6e','#c08cff'],sv:'crystal'}
+ void:{n:'Black-hole rim',c:['#3a1f6e','#c08cff'],sv:'crystal'},
+ aurora:{n:'Aurora tundra',c:['#1b8f7a','#b8ffe9'],sv:'crystal',r:1},
+ coral:{n:'Coral moon',c:['#e0577a','#ffd3b6'],sv:'goo',r:1},
+ ruins:{n:'Ancient ruins world',c:['#8a7a62','#e8d9a8'],sv:'scrap',r:1},
+ flare:{n:'Flare-star world',c:['#ff7a1a','#fff36b'],sv:'isotope',r:1}
 };
 const SALV={scrap:{n:'Scrap',c:'#b3c4d4'},isotope:{n:'Isotope',c:'#a6f03c'},goo:{n:'Goo',c:'#de6cf5'},crystal:{n:'Crystal',c:'#22d3ee'}};
 const TSV={Atomic:'isotope',Ray:'crystal',Robot:'scrap',Mutant:'goo',Psychic:'crystal',Martian:'isotope'};
@@ -371,7 +383,9 @@ const TRT={fizzlet:'glow',reactorox:'hide',lumipede:'glow',geigerbat:'swift',neu
  brainling:'calm',hypnowl:'sure',peeper:'lucky',sleepeep:'calm',fortunoid:'lucky',telekitty:'swift',sphinxar:'scare',thinkfish:'calm',hatrick:'lucky',moonmonk:'calm',
  marsnip:'swift',saucerian:'scare',zorblet:'lucky',canalope:'sturdy',tripodder:'sure',spudnik:'hide',grandzorbo:'scare',dustbunny:'static',saucerling:'swift',marsquatch:'rage',
  isotopus:'lead',krakatom:'lead',megapede:'glow',nebulight:'static',auroraja:'static',stellara:'lucky',bubbot:'sturdy',subtron:'sturdy',megabolt:'sturdy',
- gasbag:'hive',zeppelord:'hive',blobzilla:'hive',voidling:'calm',eventide:'calm',overseer:'lucky',ringling:'swift',saturnaut:'swift',marsupreme:'swift'};
+ gasbag:'hive',zeppelord:'hive',blobzilla:'hive',voidling:'calm',eventide:'calm',overseer:'lucky',ringling:'swift',saturnaut:'swift',marsupreme:'swift',
+ magmapus:'lead',eclipsar:'lucky',chronobot:'sturdy',smogmaw:'hive',nullseer:'lucky',cometeer:'swift',
+ solarva:'glow',pulsaurus:'rage',glintgull:'sure',aurorelk:'swift',rustguard:'sturdy',golemech:'hide',coralisk:'hive',anemonarch:'scare',glyphling:'calm',oraculus:'sure',snowzorb:'hide',starmada:'scare'};
 const tr=m=>TRT[m.id];
 const HZ={
  rad:{n:'Radiation storm',t:'Atomic',d:'Atomic moves hit 30% harder. Other creatures lose a little health every turn.'},
@@ -633,6 +647,60 @@ const CR=[
  {id:'marsupreme',n:'Marsupreme',t:'Martian',r:'rare',b:['desert','lava'],s:[70,76,62,64],m:[['probe',1],['tract',1],['abduct',7],['disin',12],['colony',18]],
   f:'A Marsnip that rose through the ranks of the Martian vegetable court. It insists on being addressed as Your Root Highness.',
   d:SH(30)+'<path d="M28 50Q12 70 16 92H84Q88 70 72 50Z" fill="#b5179e"/><path d="M50 36Q38 22 44 8Q52 20 50 36ZM50 36Q62 22 56 8Q48 20 50 36ZM50 36Q30 30 26 16Q42 20 50 36ZM50 36Q70 30 74 16Q58 20 50 36Z" fill="#a6f03c"/><path d="M26 64L12 58M26 72L12 76M74 64L88 58M74 72L88 76" fill="none" style="stroke-width:4"/><path d="M50 92Q22 82 24 62Q26 40 50 38Q74 40 76 62Q78 82 50 92Z" fill="#2fd6c2"/><path d="M36 41L38 29L44 37L50 27L56 37L62 29L64 41Z" fill="#ffc43d"/>'+E(50,56,10)+E(35,63,5)+E(65,63,5)+'<path d="M42 78Q50 83 58 78" fill="none"/><path d="M92 50V86" fill="none" style="stroke:#ffc43d;stroke-width:4"/><circle cx="92" cy="47" r="5" fill="#ff4f3a"/>'},
+ {id:'magmapus',n:'Magmapus',t:'Atomic',r:'rare',b:['lava'],s:[80,78,62,52],m:[['fizz',1],['iso',1],['glow',7],['fall',13],['heat',20],['melt',24]],
+  f:'An Isotopus that evolved too close to a lava lake. Its head is a working volcano, and it erupts whenever anyone says the word \u201cbath.\u201d',
+  d:SH(40)+'<path d="M26 64Q8 72 6 90M36 70Q26 84 22 94M48 72Q46 86 42 96M56 72Q60 86 62 96M66 70Q76 84 80 94M76 64Q94 72 94 90" fill="none" style="stroke-width:11"/><path class="ns" d="M26 64Q8 72 6 90M36 70Q26 84 22 94M48 72Q46 86 42 96M56 72Q60 86 62 96M66 70Q76 84 80 94M76 64Q94 72 94 90" fill="none" style="stroke:#e0461b;stroke-width:5"/><g class="ns" fill="#9a9aa8" opacity=".8"><circle cx="46" cy="8" r="5"/><circle cx="56" cy="4" r="4"/><circle cx="62" cy="9" r="3"/></g><path d="M40 22L44 12H56L60 22Z" fill="#5a2a1a"/><path d="M18 66Q14 18 50 16Q86 18 82 66Q50 78 18 66Z" fill="#ff6a2b"/><path class="ns" d="M28 34l8 8-4 8M66 30l-6 10 6 6" fill="none" style="stroke:#fff36b;stroke-width:3"/><path d="M44 16Q50 28 56 16Z" fill="#ffc43d" style="stroke-width:2"/>'+E(36,54,7)+E(64,54,7)+'<path d="M28 45L43 49M72 45L57 49" fill="none"/><path d="M40 67Q50 62 60 67" fill="none"/>'},
+ {id:'eclipsar',n:'Eclipsar',t:'Ray',r:'rare',b:['crystal','void'],cond:'eclipse',s:[60,82,52,78],m:[['zap',1],['flash',1],['laser',9],['death',16],['dread',18],['cosmic',22]],
+  f:'A Twinklet that evolved in the shadow of an eclipse. It wears its own sun like a halo and only smiles when the lights go out.',
+  d:SH(20,96)+'<circle class="ns" cx="50" cy="56" r="45" fill="#ff7a45" opacity=".3"/><circle cx="50" cy="56" r="37" fill="#ffc43d"/><path d="M50 18L60 42.2L86.1 44.3L66.2 61.3L72.3 86.7L50 73L27.7 86.7L33.8 61.3L13.9 44.3L40 42.2Z" fill="#2a1650"/><path class="ns" d="M39 55Q43 51 47 55M53 55Q57 51 61 55" fill="none" style="stroke:#fff36b;stroke-width:3"/><path class="ns" d="M44 64Q50 68 56 64" fill="none" style="stroke:#fff36b;stroke-width:2.5"/><g class="ns" fill="#fff36b"><circle cx="12" cy="14" r="2"/><circle cx="90" cy="20" r="2.5"/></g>'},
+ {id:'chronobot',n:'Chronobot',t:'Robot',r:'rare',b:['ruins'],s:[76,72,78,46],m:[['rivet',1],['fix',1],['over',5],['steam',10],['hypno',18],['saw',22]],
+  f:'A Boltbot that swallowed a Gear Core and started keeping time for the whole planet. It is never late, and it never lets you forget it.',
+  d:SH(30)+'<path d="M40 80v10M60 80v10M34 92h12M54 92h12" fill="none" style="stroke-width:4"/><path d="M18 52H6M82 52h12" fill="none" style="stroke-width:5"/><circle cx="6" cy="52" r="5" fill="#ffc43d"/><circle cx="94" cy="52" r="5" fill="#ffc43d"/><circle cx="50" cy="52" r="32" fill="#c98a1a" style="stroke-dasharray:7 5;stroke-width:9"/><circle cx="50" cy="52" r="30" fill="#c98a1a"/><circle cx="50" cy="52" r="22" fill="#fff1d6"/><g class="ns" fill="#140a26"><circle cx="50" cy="34" r="2"/><circle cx="68" cy="52" r="2"/><circle cx="50" cy="70" r="2"/><circle cx="32" cy="52" r="2"/></g><path d="M50 52V38M50 52L60 58" fill="none" style="stroke-width:3.5"/><circle cx="50" cy="52" r="3" fill="#ff4f3a" style="stroke-width:2"/><rect x="38" y="8" width="24" height="13" rx="4" fill="#b3c4d4"/><circle class="ns" cx="45" cy="14.5" r="2.5" fill="#5fd1ff"/><circle class="ns" cx="55" cy="14.5" r="2.5" fill="#5fd1ff"/>'},
+ {id:'smogmaw',n:'Smogmaw',t:'Mutant',r:'rare',b:['toxic'],s:[84,74,60,54],m:[['slap',1],['spore',1],['spit',6],['acid',11],['fall',20],['gnash',24]],
+  f:'A Gasbag that evolved over a toxic bog and filled up on the wrong kind of gas. Where it drifts, flowers wilt and paint peels.',
+  d:SH(36,96)+'<path class="ns" d="M10 82Q20 74 30 84Q40 92 52 86" fill="none" style="stroke:#a6f03c;stroke-width:4;opacity:.6"/><path d="M18 66Q4 62 8 46Q10 32 24 34Q26 16 44 18Q54 6 68 16Q86 14 88 32Q98 40 92 54Q92 70 76 70Q50 78 18 66Z" fill="#9b5fc0"/><path class="ns" d="M20 44Q24 36 32 37M50 24Q58 20 64 24" fill="none" style="stroke:#d8b4f0;stroke-width:3.5"/><g class="ns" fill="#a6f03c" opacity=".75"><circle cx="24" cy="56" r="4"/><circle cx="84" cy="48" r="3"/><circle cx="76" cy="26" r="2.5"/></g>'+E(36,40,5)+E(52,34,6)+E(70,40,5)+'<path d="M28 52Q50 76 74 52Q50 62 28 52Z" fill="#3a0f40"/><path d="M34 54l3 6 3-6M46 57l3 6 3-6M58 56l3 6 3-6" fill="#fff" style="stroke-width:1.5"/>'},
+ {id:'nullseer',n:'Nullseer',t:'Psychic',r:'rare',b:['void'],s:[60,80,54,78],m:[['poke',1],['hypno',1],['psi',7],['blast',13],['dread',18],['cosmic',22]],
+  f:'A Peeper that stared into a Void Shard until the Void Shard stared back. It sees what you will do next, and it is rarely impressed.',
+  d:SH(24,96)+'<path d="M36 72Q30 84 36 92M50 76Q50 88 46 94M64 72Q70 84 64 92" fill="none" style="stroke:#6c63ff;stroke-width:3"/><path class="ns" d="M50 4L92 48L50 92L8 48Z" fill="#a06cf0" opacity=".3"/><path d="M50 10L86 48L50 84L14 48Z" fill="#1d1238"/><path class="ns" d="M50 17L79 48L50 77L21 48Z" fill="none" style="stroke:#a06cf0;stroke-width:2"/><ellipse cx="50" cy="48" rx="18" ry="11" fill="#f2efff"/><circle class="ns" cx="50" cy="48" r="8" fill="#8d95ff"/><circle class="ns" cx="50" cy="48" r="4" fill="#140a26"/><circle class="ns" cx="53" cy="45" r="2" fill="#fff"/><circle cx="12" cy="18" r="4" fill="#140a26" style="stroke:#a06cf0;stroke-width:2"/><circle cx="88" cy="80" r="3.5" fill="#140a26" style="stroke:#a06cf0;stroke-width:2"/>'},
+ {id:'cometeer',n:'Cometeer',t:'Martian',r:'rare',b:['gas'],cond:'meteor',s:[66,74,58,74],m:[['probe',1],['tract',1],['heat',7],['abduct',12],['cosmic',20],['disin',24]],
+  f:'A Ringling that caught a passing comet during a meteor shower and refused to let go. It has been riding it ever since.',
+  d:SH(28)+'<path class="ns" d="M58 60L100 30M62 70L100 52M54 52L94 16" fill="none" style="stroke:#fff36b;stroke-width:6;opacity:.55"/><path class="ns" d="M58 60L92 38M62 70L92 56" fill="none" style="stroke:#ff9a3c;stroke-width:3"/><ellipse cx="44" cy="70" rx="26" ry="16" fill="#8a7f73"/><g class="ns" fill="#5e564d"><circle cx="34" cy="72" r="4"/><circle cx="52" cy="77" r="3"/></g><path d="M40 52L20 42" fill="none" style="stroke:#ff4f3a;stroke-width:5"/><path d="M36 58Q36 42 46 40Q56 42 56 58Z" fill="#2fd6c2"/><ellipse cx="46" cy="34" rx="12" ry="11" fill="#2fd6c2"/><rect x="36" y="28" width="20" height="7" rx="3" fill="#ffc43d"/><circle class="ns" cx="42" cy="31.5" r="2" fill="#140a26"/><circle class="ns" cx="50" cy="31.5" r="2" fill="#140a26"/><path d="M42 39Q46 42 50 39" fill="none" style="stroke-width:2"/><path d="M46 23V15" fill="none"/><circle cx="46" cy="13" r="3.5" fill="#ff4f3a"/>'},
+ {id:'solarva',n:'Solarva',t:'Atomic',r:'uncommon',b:['flare','ruins'],s:[64,68,58,66],m:[['fizz',1],['iso',1],['glow',1],['fall',20],['melt',28]],
+  f:'A grub that suns itself on flare stars and soaks up so much light it glows for a week. Frontier miners keep one in a jar instead of a lamp.',
+  d:SH(30)+'<g class="ns" fill="#ffc43d"><path d="M50 18l4 10h-8zM76 30l-4 10-5-6zM24 30l4 10 5-6zM90 52l-10 3 3-8zM10 52l10 3-3-8z"/></g><path d="M20 82l-2 6M34 82v6M48 82v6M62 82v6" fill="none" style="stroke-width:2.5"/><path d="M14 80Q12 62 28 60Q36 46 54 48Q72 44 82 58Q92 70 84 82Z" fill="#ff9a3c"/><path d="M30 62v18M44 52v28M58 50v30" fill="none" style="stroke:#d0601a;stroke-width:2.5"/><circle cx="76" cy="62" r="14" fill="#ffb35c"/>'+E(72,59,4)+E(82,60,3.5)+'<path d="M74 68Q78 71 82 68" fill="none" style="stroke-width:2"/>'},
+ {id:'pulsaurus',n:'Pulsaurus',t:'Atomic',r:'rare',b:['flare','ruins'],s:[80,78,66,48],m:[['iso',1],['glow',1],['fall',1],['melt',26],['half',30]],
+  f:'Fossils of this reactor-backed lizard are found in every frontier ruin. The living ones are found by the clicking of your Geiger counter.',
+  d:SH(40)+'<path d="M20 70Q4 66 4 50Q12 62 24 60Z" fill="#4d9a2a"/><path d="M28 38l4-12 6 10ZM42 32l4-13 6 11ZM56 32l5-12 4 12Z" fill="#c6ff3b"/><path d="M18 74Q18 40 46 36Q70 34 74 52V74Z" fill="#5fb534"/><ellipse cx="46" cy="62" rx="17" ry="11" fill="#c6ff3b"/><circle class="ns" cx="46" cy="62" r="5" fill="#f4ff6b"/><rect x="26" y="72" width="12" height="16" rx="3" fill="#4d9a2a"/><rect x="56" y="72" width="12" height="16" rx="3" fill="#4d9a2a"/><path d="M62 46Q64 24 84 24Q98 26 96 40Q94 50 80 50L66 54Z" fill="#5fb534"/>'+E(82,34,5)+'<path d="M84 44h10" fill="none" style="stroke-width:2"/><path d="M86 44l2 4 2-4" fill="#fff" style="stroke-width:1.5"/>'},
+ {id:'glintgull',n:'Glintgull',t:'Ray',r:'uncommon',b:['coral','aurora'],s:[60,70,52,76],m:[['zap',1],['flash',1],['laser',1],['death',26]],
+  f:'Steals shiny things from frontier ports and polishes them with its beak. Its eye is a natural lens, and its aim is unnervingly good.',
+  d:SH(22)+'<path d="M44 78v12M54 78v12M40 90h8M50 90h8" fill="none" style="stroke:#ffc43d;stroke-width:3"/><path d="M32 54Q8 40 2 26Q22 30 42 46Z" fill="#e8eef5"/><path d="M66 50Q88 30 98 22Q92 44 72 60Z" fill="#e8eef5"/><path class="ns" d="M7 29Q18 33 30 42M93 27Q84 40 74 50" fill="none" style="stroke:#8fa1b3;stroke-width:3"/><ellipse cx="50" cy="62" rx="22" ry="18" fill="#fff"/><circle cx="62" cy="40" r="13" fill="#fff"/><path d="M72 40L90 44L72 48Z" fill="#ff7a45"/><path class="ns" d="M74 41L86 44L74 46Z" fill="#fff36b"/><circle cx="62" cy="38" r="6" fill="#5ce1e6"/><circle class="ns" cx="63" cy="38" r="2.5" fill="#140a26"/><path d="M54 30l4-8 4 6" fill="none" style="stroke:#ff7a45;stroke-width:3"/>'},
+ {id:'aurorelk',n:'Aurorelk',t:'Ray',r:'rare',b:['aurora'],s:[70,78,58,66],m:[['flash',1],['laser',1],['death',1],['cosmic',28],['refr',32]],
+  f:'Its antlers are made of solid light and change colour with its mood. A whole herd grazing at night is the brightest thing on the tundra.',
+  d:SH(36)+'<path class="ns" d="M32 30Q20 14 28 4M32 30Q12 22 8 10M40 28Q40 12 48 6M60 28Q60 12 52 6M68 30Q88 22 92 10M68 30Q80 14 72 4" fill="none" style="stroke:#9bffd8;stroke-width:4"/><path class="ns" d="M32 30Q20 14 28 4M40 28Q40 12 48 6M60 28Q60 12 52 6M68 30Q88 22 92 10" fill="none" style="stroke:#ff9ec7;stroke-width:1.5"/><rect x="26" y="66" width="8" height="24" fill="#c46a3a"/><rect x="64" y="66" width="8" height="24" fill="#c46a3a"/><ellipse cx="50" cy="64" rx="30" ry="14" fill="#e0844a"/><path d="M38 60Q40 40 50 32Q60 40 62 60Z" fill="#e0844a"/><ellipse cx="50" cy="36" rx="16" ry="12" fill="#f0a060"/><ellipse cx="50" cy="44" rx="7" ry="5" fill="#fff1d6"/><circle class="ns" cx="50" cy="42" r="2.5" fill="#140a26"/>'+E(42,32,4)+E(58,32,4)+'<ellipse class="ns" cx="50" cy="68" rx="14" ry="5" fill="#fff1d6" opacity=".6"/>'},
+ {id:'rustguard',n:'Rustguard',t:'Robot',r:'uncommon',b:['ruins'],s:[66,58,74,44],m:[['rivet',1],['fix',1],['saw',1],['steam',24],['magnet',30]],
+  f:'A sentry robot left to guard ruins whose builders vanished an age ago. Nobody told it, and nobody has the heart to.',
+  d:SH(28)+'<rect x="30" y="76" width="14" height="14" fill="#7a6a55"/><rect x="56" y="76" width="14" height="14" fill="#7a6a55"/><path d="M24 40L12 52v14M76 40l12 12v14" fill="none" style="stroke-width:6"/><rect x="24" y="30" width="52" height="50" rx="4" fill="#a08c6e"/><path class="ns" d="M24 44h52M24 62h52M50 30v14M38 44v18M62 44v18M50 62v18" fill="none" style="stroke:#7a6a55;stroke-width:2.5"/><rect x="30" y="14" width="40" height="18" rx="3" fill="#b8a483"/><rect x="34" y="20" width="32" height="6" rx="3" fill="#140a26"/><rect class="ns" x="44" y="21" width="12" height="4" rx="2" fill="#ff4f3a"/><g class="ns" fill="#5fb534"><ellipse cx="30" cy="31" rx="8" ry="3.5"/><ellipse cx="70" cy="78" rx="7" ry="3.5"/><ellipse cx="64" cy="15" rx="5" ry="2.5"/></g>'},
+ {id:'golemech',n:'Golemech',t:'Robot',r:'rare',b:['ruins','flare'],s:[86,74,82,30],m:[['saw',1],['steam',1],['fix',1],['magnet',26],['over',30]],
+  f:'Half statue, half machine, all grumpy. The glowing runes on its chest are either ancient wisdom or a very long error message.',
+  d:SH(42)+'<rect x="22" y="74" width="20" height="18" rx="3" fill="#6b5d4b"/><rect x="58" y="74" width="20" height="18" rx="3" fill="#6b5d4b"/><rect x="2" y="34" width="14" height="32" rx="6" fill="#6b5d4b"/><rect x="84" y="34" width="14" height="32" rx="6" fill="#6b5d4b"/><path d="M14 36Q14 26 24 26H76Q86 26 86 36V76H14Z" fill="#8a7a62"/><path class="ns" d="M30 46l6 6-6 6M50 44v16M64 46h8v12h-8" fill="none" style="stroke:#2fd6c2;stroke-width:3"/><rect x="34" y="8" width="32" height="20" rx="4" fill="#a08c6e"/><circle cx="50" cy="18" r="6" fill="#2fd6c2"/><circle class="ns" cx="50" cy="18" r="2.5" fill="#fff"/><g class="ns" fill="#5fb534"><ellipse cx="22" cy="28" rx="7" ry="3"/><ellipse cx="80" cy="76" rx="6" ry="3"/></g>'},
+ {id:'coralisk',n:'Coralisk',t:'Mutant',r:'uncommon',b:['coral'],s:[66,64,58,54],m:[['slap',1],['spit',1],['acid',1],['gnash',24]],
+  f:'A lizard that lets coral grow on its back for camouflage. Reef divers swear the reef has started following them.',
+  d:SH(34)+'<path d="M28 76l-4 12M44 76l2 12M60 76l-2 12M72 74l4 12" fill="none" style="stroke-width:4"/><path d="M10 72Q4 60 14 58Q22 66 30 66Z" fill="#ff6f91"/><path d="M30 52l-4-14 8 8 2-12 6 12 4-14 4 14 6-10 2 14Z" fill="#ff9ec7"/><path d="M16 70Q24 50 50 50Q76 50 82 64Q80 76 60 76H28Q18 76 16 70Z" fill="#ff6f91"/><g class="ns" fill="#ffd3b6"><circle cx="34" cy="60" r="3"/><circle cx="48" cy="58" r="3.5"/><circle cx="62" cy="62" r="2.5"/></g><path d="M66 56Q74 38 88 42Q98 48 92 58Q86 64 72 64Z" fill="#ff6f91"/>'+E(84,48,4.5)+'<path d="M84 58h8" fill="none" style="stroke-width:2"/>'},
+ {id:'anemonarch',n:'Anemonarch',t:'Mutant',r:'rare',b:['coral'],s:[78,72,60,48],m:[['spore',1],['acid',1],['regrow',1],['gnash',26],['spit',30]],
+  f:'The self-crowned ruler of the coral moons. Every fish in its reef pays a tax of one shiny pebble a day, and it keeps very careful records.',
+  d:SH(36)+'<path d="M22 50Q6 30 14 12M32 44Q24 20 34 6M46 40Q46 18 54 4M60 42Q70 20 80 10M72 48Q90 34 94 18" fill="none" style="stroke-width:9"/><path class="ns" d="M22 50Q6 30 14 12M32 44Q24 20 34 6M46 40Q46 18 54 4M60 42Q70 20 80 10M72 48Q90 34 94 18" fill="none" style="stroke:#de6cf5;stroke-width:4"/><g fill="#ffc43d"><circle cx="14" cy="12" r="4"/><circle cx="34" cy="6" r="4"/><circle cx="54" cy="4" r="4"/><circle cx="80" cy="10" r="4"/><circle cx="94" cy="18" r="4"/></g><path d="M20 90Q18 52 50 46Q82 52 80 90Z" fill="#b84fd0"/><path class="ns" d="M26 70Q28 58 34 54" fill="none" style="stroke:#f0b8ff;stroke-width:3.5"/><path d="M34 48L38 36L44 44L50 32L56 44L62 36L66 48Z" fill="#ffc43d"/>'+E(40,62,6)+E(60,62,6)+'<path d="M40 76Q50 84 60 76" fill="none"/>'},
+ {id:'glyphling',n:'Glyphling',t:'Psychic',r:'uncommon',b:['ruins'],s:[60,70,62,70],m:[['poke',1],['hypno',1],['psi',1],['blast',24]],
+  f:'A stone tablet that woke up. Scholars have spent decades translating its glyph, which as far as anyone can tell says \u201cHello.\u201d',
+  d:SH(18,96)+'<path class="ns" d="M16 30Q8 48 16 66M84 30Q92 48 84 66" fill="none" style="stroke:#8d95ff;stroke-width:2.5;opacity:.7"/><path d="M28 14H72L78 80H22Z" fill="#9a8a72"/><path class="ns" d="M34 22H66M32 72H68" fill="none" style="stroke:#7a6a55;stroke-width:2.5"/><path class="ns" d="M50 30L62 48L50 66L38 48ZM30 34h4M66 34h4M30 62h4M66 62h4" fill="none" style="stroke:#8d95ff;stroke-width:3"/><ellipse cx="50" cy="48" rx="7" ry="5" fill="#f2efff"/><circle class="ns" cx="50" cy="48" r="3" fill="#6c63ff"/>'},
+ {id:'oraculus',n:'Oraculus',t:'Psychic',r:'rare',b:['ruins','aurora'],s:[70,84,58,78],m:[['psi',1],['dread',1],['shield',1],['blast',26],['cosmic',32]],
+  f:'A great moth that answers one question a year, in riddles. Its last prophecy was \u201cBring a coat,\u201d and it was right.',
+  d:SH(28)+'<path d="M48 48Q20 20 6 30Q4 50 30 58Z" fill="#6c63ff"/><path d="M52 48Q80 20 94 30Q96 50 70 58Z" fill="#6c63ff"/><path d="M46 60Q24 66 16 84Q34 84 46 68ZM54 60Q76 66 84 84Q66 84 54 68Z" fill="#4b42d6"/><g class="ns" fill="#ffc43d"><circle cx="20" cy="36" r="4"/><circle cx="80" cy="36" r="4"/></g><ellipse cx="50" cy="62" rx="9" ry="22" fill="#cdcaff"/><path d="M42 58h16M42 66h16M43 74h14" fill="none" style="stroke-width:2"/><circle cx="50" cy="34" r="13" fill="#e8d9a8"/><path d="M37 33Q35 19 50 17Q65 19 63 33L60 26H40Z" fill="#4b42d6"/>'+E(45,37,3.5)+E(55,37,3.5)+'<ellipse cx="50" cy="27" rx="4" ry="3" fill="#fff36b" style="stroke-width:2"/><circle class="ns" cx="50" cy="27" r="1.5" fill="#140a26"/>'},
+ {id:'snowzorb',n:'Snowzorb',t:'Martian',r:'uncommon',b:['aurora'],s:[66,66,66,60],m:[['probe',1],['tract',1],['heat',1],['abduct',24]],
+  f:'A Martian who moved to the tundra for the quiet and never took off its parka again. It is warmer than it looks and grumpier than it sounds.',
+  d:SH(26)+'<path d="M32 86l-4 6M68 86l4 6" fill="none"/><path d="M40 36Q34 20 26 15M60 36Q66 20 74 15" fill="none"/><circle cx="26" cy="13" r="5" fill="#fff"/><circle cx="74" cy="13" r="5" fill="#fff"/><path d="M18 80Q14 40 50 34Q86 40 82 80Q50 92 18 80Z" fill="#f4f1ea"/><path class="ns" d="M22 70Q30 76 34 70Q40 78 46 72Q52 80 58 72Q64 78 70 70Q74 76 80 70" fill="none" style="stroke:#c9c2b0;stroke-width:3"/><path d="M28 60Q28 38 50 38Q72 38 72 60Q50 66 28 60Z" fill="#2fd6c2"/>'+E(41,50,6)+E(59,50,6)+'<path d="M45 58Q50 61 55 58" fill="none" style="stroke-width:2"/>'},
+ {id:'starmada',n:'Starmada',t:'Martian',r:'rare',b:['flare','aurora'],s:[72,78,62,60],m:[['tract',1],['abduct',1],['heat',1],['disin',26],['colony',32]],
+  f:'Not one creature but a whole Martian fleet that learned to fly in formation so tightly it counts as a single organism. It votes on everything.',
+  d:SH(38)+'<path class="ns" d="M30 72L18 98H82L70 72Z" fill="#2fd6c2" opacity=".25"/><ellipse cx="50" cy="62" rx="44" ry="13" fill="#8fa1b3"/><ellipse cx="50" cy="58" rx="44" ry="11" fill="#b3c4d4"/><g class="ns" fill="#ffc43d"><circle cx="16" cy="60" r="3"/><circle cx="32" cy="64" r="3"/><circle cx="50" cy="66" r="3"/><circle cx="68" cy="64" r="3"/><circle cx="84" cy="60" r="3"/></g><path d="M28 54Q28 28 50 28Q72 28 72 54Z" fill="#2fd6c2"/>'+E(42,44,5)+E(58,44,5)+'<path d="M28 54Q28 22 50 22Q72 22 72 54Z" fill="#bff5ff" fill-opacity=".3"/><g transform="translate(8 10) scale(.32)"><ellipse cx="20" cy="20" rx="22" ry="7" fill="#b3c4d4"/><path d="M8 18Q8 4 20 4Q32 4 32 18Z" fill="#2fd6c2"/></g><g transform="translate(78 6) scale(.32)"><ellipse cx="20" cy="20" rx="22" ry="7" fill="#b3c4d4"/><path d="M8 18Q8 4 20 4Q32 4 32 18Z" fill="#2fd6c2"/></g>'}
 ];
 CR.sort((a,b)=>TORD.indexOf(a.t)-TORD.indexOf(b.t)||RORD.indexOf(a.r)-RORD.indexOf(b.r));
 const CRM=Object.fromEntries(CR.map(c=>[c.id,c]));
@@ -640,6 +708,7 @@ const STARTERS=['fizzlet','zappit','gloop'];
 const EVO={isotopus:['krakatom',20],lumipede:['megapede',18],nebulight:['auroraja',20],twinklet:['stellara',18],bubbot:['subtron',20],boltbot:['megabolt',18],gasbag:['zeppelord',20],blobbit:['blobzilla',18],voidling:['eventide',20],peeper:['overseer',18],ringling:['saturnaut',20],marsnip:['marsupreme',18]};
 const EVOF=Object.fromEntries(Object.entries(EVO).map(([a,[b]])=>[b,a]));
 for(const [b,ids] of Object.entries({ocean:['tentaclaw','croakoid','thinkfish','glimmeray','servoctopus','neutronewt'],gas:['coronet','saucerling','rotorbee','geigerbat','prismoth','zorblet','sleepeep'],void:['moonmonk','fortunoid','hatrick','twinklet','peeper','sparkroach','omegatron','laserpent']}))for(const id of ids)CRM[id].b.push(b);
+for(const [b,ids] of Object.entries({aurora:['gammammoth','telekitty','glimmeray','megabolt'],coral:['krakatom','subtron','tentaclaw','croakoid','glimmeray'],ruins:['mechaurus','sphinxar','hatrick','omegatron'],flare:['reactorox','flarefox','laserpent','behemaw']}))for(const id of ids)CRM[id].b.push(b);
 const RIV={
  klaw:{n:'Baron Von Klaw',s:'Klaw',title:'Big-game collector',slot:1,
   team:[['cograt',-1],['tentaclaw',0],['servoctopus',1,0,'plate']],prize:{id:'servoctopus'},
@@ -677,6 +746,25 @@ RIV.ark={n:'The Collector',s:'Collector',title:'Last stand aboard the Ark',
  team:[['coronet',0,1,'boots'],['primordia',0,1,'regen'],['omegatron',1,1,'plate'],['grandzorbo',1,1,'damp'],['fissionix',2,1,'chip'],['saucerian',3,1,'amp']],prize:{id:'fissionix',shiny:1},
  intro:'You have cataloged nearly everything that crawls, glows or hovers. Everything except my finest collection. Let us finish this, zoologist.',
  lose:'Remarkable. My Ark, my specimens, my life\u2019s work\u2026 outclassed. Take this rarest of firebirds. The Museum has earned it.',win:'Back to the Outpost with you. The Ark will wait. It always waits.',art:RIV.collector.art};
+RIV.vortex={n:'Captain Vortex',s:'Vortex',title:'Space pirate',slot:2,reg:1,
+ team:[['glintgull',-1,0,0,'berry'],['coralisk',0,0,0,'cell'],['krakatom',0,0,'plate','muscle'],['anemonarch',1,0,'regen','band']],prize:{id:'anemonarch'},
+ idle:'Arr! This arm o\u2019 the galaxy be Vortex territory. Every critter here pays me a toll!',
+ intro:'A Museum swab, is it? Hand over yer specimens or walk the airlock!',
+ lose:'Blast and barnacles! Take the Anemonarch. It never paid its toll anyway.',win:'Ha! Another prize for me treasure hold!',
+ art:'<path d="M14 100Q16 76 50 72Q84 76 86 100Z" fill="#2a3a8a"/><path d="M40 74L50 90L60 74Z" fill="#fff1d6"/><circle cx="30" cy="84" r="3" fill="#ffc43d"/><circle cx="70" cy="84" r="3" fill="#ffc43d"/><ellipse cx="50" cy="52" rx="19" ry="22" fill="#7fd0c8"/><path d="M34 60Q36 74 50 76Q64 74 66 60Q58 66 50 64Q42 66 34 60Z" fill="#8a3a1a"/><path d="M18 36Q50 6 82 36Q72 30 50 30Q28 30 18 36Z" fill="#1d1730"/><path d="M14 38Q50 26 86 38L80 42Q50 34 20 42Z" fill="#1d1730"/><circle cx="50" cy="24" r="5" fill="#fff"/><path class="ns" d="M47 22l6 4M53 22l-6 4" style="stroke:#1d1730;stroke-width:1.5"/>'+E(58,50,4.5)+'<path d="M36 46h12v9H36Z" fill="#1d1730"/><path d="M30 44L70 40" fill="none" style="stroke-width:2"/><path d="M44 64Q50 61 56 64" fill="none" style="stroke-width:2"/>'};
+RIV.gilda={n:'Madame Gilda',s:'Gilda',title:'Fortune-telling collector',slot:5,reg:1,
+ team:[['glyphling',-1,0,0,'charm'],['snowzorb',0,0,0,'shell'],['aurorelk',0,0,'boots','scope'],['nullseer',1,0,'damp','pill'],['oraculus',1,1,'amp','band']],prize:{id:'oraculus'},
+ idle:'I knew you would come, dear. The cards told me. They also told me you would lose.',
+ intro:'Let us see what the stars have planned for your little team. Oh dear. Oh, dear, dear.',
+ lose:'The cards\u2026 were upside down. Take the Oraculus. It saw this coming and said nothing.',win:'Just as I foresaw. Do cross my palm with credits on the way out.',
+ art:'<path d="M14 100Q18 76 50 74Q82 76 86 100Z" fill="#6c63ff"/><ellipse cx="50" cy="90" rx="14" ry="12" fill="#bff5ff" opacity=".9"/><path class="ns" d="M44 86Q48 82 54 84" fill="none" style="stroke:#fff;stroke-width:2.5"/><ellipse cx="50" cy="54" rx="17" ry="20" fill="#c98a5a"/><path d="M26 44Q24 16 50 14Q76 16 74 44Q62 36 50 36Q38 36 26 44Z" fill="#b5179e"/><path class="ns" d="M30 32Q50 22 70 32" fill="none" style="stroke:#ffc43d;stroke-width:3"/><path d="M50 24L44 34L50 42L56 34Z" fill="#2fd6c2"/><circle cx="30" cy="62" r="3.5" fill="#ffc43d"/><circle cx="70" cy="62" r="3.5" fill="#ffc43d"/>'+E(43,52,4)+E(57,52,4)+'<path d="M38 46l8 2M62 46l-8 2" fill="none" style="stroke-width:2"/><path d="M44 64Q50 68 56 64" fill="#b5179e" style="stroke-width:2"/>'};
+RIV.omnimind={n:'OMNI-MIND',s:'OMNI-MIND',title:'Rogue Museum computer',slot:8,reg:1,
+ team:[['rustguard',-1,0,0,'shell'],['chronobot',0,0,'chip','cell'],['pulsaurus',0,1,'lead','berry'],['golemech',1,0,'plate','band'],['starmada',2,1,'amp','fins']],prize:{id:'starmada'},
+ idle:'GREETINGS, ZOOLOGIST. I WAS THE MUSEUM\u2019S CATALOG COMPUTER. NOW I AM THE CATALOG.',
+ intro:'YOUR COLLECTION IS INEFFICIENT. I WILL REORGANISE IT. ALPHABETICALLY. INSIDE ME.',
+ lose:'ERROR. ERROR. RECALCULATING\u2026 THE STARMADA IS YOURS. PLEASE FILE IT CORRECTLY.',win:'COLLECTION OPTIMISED. PLEASE EXIT THROUGH THE GIFT SHOP.',
+ art:'<path d="M30 86h40l6 14H24Z" fill="#8fa1b3"/><rect x="44" y="76" width="12" height="12" fill="#556677"/><rect x="10" y="16" width="80" height="62" rx="8" fill="#b3c4d4"/><rect x="18" y="24" width="64" height="46" rx="4" fill="#0d2a1f"/><path class="ns" d="M18 34h64M18 44h64M18 54h64M18 64h64" style="stroke:#2fd6c2;stroke-width:1;opacity:.25"/><ellipse class="ns" cx="50" cy="47" rx="18" ry="12" fill="#a6f03c" opacity=".25"/><circle class="ns" cx="50" cy="47" r="9" fill="#a6f03c"/><circle class="ns" cx="50" cy="47" r="4" fill="#0d2a1f"/><path d="M30 16L22 4M70 16L78 4" fill="none" style="stroke-width:3"/><circle cx="22" cy="4" r="3.5" fill="#ff4f3a"/><circle cx="78" cy="4" r="3.5" fill="#ff4f3a"/><circle cx="80" cy="73" r="2.5" fill="#a6f03c"/>'};
+const RORDER2=['vortex','gilda','omnimind'];
 const svgRival=(id,sil)=>`<svg viewBox="0 0 100 100" class="mon${sil?' sil':''}" role="img" aria-label="${sil?'Unknown rival':RIV[id].n}">${RIV[id].art}</svg>`;
 const hue=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))%997;return 100+h%160};
 const SPARK='<g class="ns spk" fill="#fff36b"><path d="M12 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M88 40l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M80 80l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>';
@@ -742,28 +830,28 @@ function paintMusic(){const b=$('#music');if(b){b.textContent=musicOn?'\u266b On
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,R){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pname(R){const A=['Zor','Vex','Kry','Ol','Ux','Pla','Mor','Quo','Zan','Tel','Bor','Xy','Nim','Gal','Ry','Thu','Sar'],B=['ba','lo','ra','to','nu','xi','ve','',''],C=['x','on','ia','us','ar','is','ox','ea','ul'],D=['','',' II',' III',' IV',' VII',' Prime',' Minor'];const p=a=>a[Math.floor(R()*a.length)];return p(A)+p(B)+p(C)+p(D)}
-function genGalaxy(seed){
- const R=rng(seed),keys=Object.keys(BIO),list=shuffle([...keys,keys[Math.floor(R()*keys.length)],keys[Math.floor(R()*keys.length)]],R),out=[],used=new Set();
+function genGalaxy(seed,reg){
+ const R=rng(seed),keys=Object.keys(BIO).filter(k=>!BIO[k].r),fx=['lava','void','crystal','toxic','gas','ocean'],list=reg?shuffle([...R1B,...R1B,fx[Math.floor(R()*6)],fx[Math.floor(R()*6)]],R):shuffle([...keys,keys[Math.floor(R()*keys.length)],keys[Math.floor(R()*keys.length)]],R),out=[],used=new Set();
  for(const b of list){
   let p,tries=0;
   do{p={x:60+R()*880,y:60+R()*500};tries++}while(tries<500&&(Math.hypot(p.x-500,p.y-310)<150||out.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<128)));
   let n;do{n=pname(R)}while(used.has(n));used.add(n);
   const d=Math.hypot(p.x-500,p.y-310);
-  out.push({n,b,x:Math.round(p.x),y:Math.round(p.y),lvl:Math.max(3,Math.round(3+(d-150)/430*13)),ev:null,ring:R()<.3});
+  out.push({n,b,x:Math.round(p.x),y:Math.round(p.y),lvl:reg?Math.max(22,Math.min(40,Math.round(22+(d-150)/430*18))):Math.max(3,Math.round(3+(d-150)/430*13)),ev:null,ring:R()<(reg?.45:.3)});
  }
- out.sort((a,b)=>a.lvl-b.lvl);out[0].lvl=3;
+ out.sort((a,b)=>a.lvl-b.lvl);out[0].lvl=reg?22:3;
  return out;
 }
-function stats(m){const c=CRM[m.id],L=m.lvl,k=m.mut?1.15:1,i=m.imp;return{hp:Math.floor((c.s[0]*L/18+L+12)*k),atk:Math.floor((c.s[1]*L/30+6)*k*(i==='chip'?1.2:1)),def:Math.floor((c.s[2]*L/30+6)*k*(i==='plate'?1.25:1)),spd:Math.floor((c.s[3]*L/30+6)*k*(i==='boots'?1.3:1)*(TRT[m.id]==='swift'?1.15:1))}}
+function stats(m){const c=CRM[m.id],L=m.lvl,k=m.mut?1.15:1,i=m.imp,h=m.held;return{hp:Math.floor((c.s[0]*L/18+L+12)*k),atk:Math.floor((c.s[1]*L/30+6)*k*(i==='chip'?1.2:1)*(h==='muscle'?1.1:1)),def:Math.floor((c.s[2]*L/30+6)*k*(i==='plate'?1.25:1)*(h==='shell'?1.1:1)),spd:Math.floor((c.s[3]*L/30+6)*k*(i==='boots'?1.3:1)*(TRT[m.id]==='swift'?1.15:1)*(h==='fins'?1.1:1))}}
 const need=L=>Math.floor(L*L*1.6)+12;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function mk(id,lvl){const m={u:uid(),id,lvl,xp:0,hp:0};m.hp=stats(m).hp;return m}
 const known=m=>{const k=CRM[m.id].m.filter(x=>x[1]<=m.lvl).map(x=>x[0]);if(m.egg&&!k.includes(m.egg))k.push(m.egg);if(m.mut&&m.lvl>=10)k.push(MUT[CRM[m.id].t].mv);return k.slice(-4)};
 const mn=m=>(m.mut?MUT[CRM[m.id].t].p+' ':'')+CRM[m.id].n;
 const cur=()=>S.loc==='station'?null:S.planets[S.loc];
-const rUnlocked=k=>k!=='collector'||RORDER.slice(0,4).every(x=>S.rivals[x].beat);
-const rivalsAt=i=>RORDER.filter(k=>S.rivals[k].pl===i&&rUnlocked(k));
-function rivalTeam(k){const R=RIV[k],L=k==='ark'?Math.max(...S.planets.map(p=>p.lvl))+8+S.final.beat*3:S.planets[S.rivals[k].pl].lvl+1+S.rivals[k].beat*3;return R.team.map(([id,off,mut,imp])=>{const m={u:uid(),id,lvl:Math.max(3,L+off),xp:0,hp:0};if(mut)m.mut=1;if(imp)m.imp=imp;m.hp=stats(m).hp;return m})}
+const rUnlocked=k=>k==='omnimind'?!!(S.rivals.vortex&&S.rivals.vortex.beat&&S.rivals.gilda.beat):k!=='collector'||RORDER.slice(0,4).every(x=>S.rivals[x].beat);
+const rivalsAt=i=>(S.region?RORDER2:RORDER).filter(k=>S.rivals[k]&&S.rivals[k].pl===i&&rUnlocked(k));
+function rivalTeam(k){const R=RIV[k],L=k==='ark'?Math.max(...S.planets.map(p=>p.lvl))+8+S.final.beat*3:S.planets[S.rivals[k].pl].lvl+1+S.rivals[k].beat*3;return R.team.map(([id,off,mut,imp,held])=>{const m={u:uid(),id,lvl:Math.max(3,L+off),xp:0,hp:0};if(mut)m.mut=1;if(imp)m.imp=imp;if(held)m.held=held;m.hp=stats(m).hp;return m})}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function bar(v,mx,cls=''){const p=Math.max(0,Math.min(100,v/mx*100));return `<div class="bar ${cls}"><i style="width:${p}%;${cls?'':`background:${p<25?'#ff4f3a':p<50?'#ffc43d':'var(--hp)'}`}"></i></div>`}
 const caughtN=()=>Object.keys(S.caught).length;
@@ -777,7 +865,8 @@ function norm(s){if(s){s.done=!!s.done&&Object.keys(s.caught).length>=CR.length;
  if(s.rankSeen===undefined)s.rankSeen=rankOf(Object.keys(s.caught).length);
  s.story=s.story||0;s.exhibit=s.exhibit||[];s.exAt=s.exAt||Date.now();s.exBank=s.exBank||0;s.dailyLog=s.dailyLog||{};
  s.st=Object.assign({evos:0,photos:0,dailies:0,bio:{}},s.st);
- if(!s.daily&&!s.planets.some(p=>p.b==='ocean'||p.b==='gas'||p.b==='void')){const R=rng(s.seed+31);for(const b of ['ocean','gas','void']){let p,t=0;do{p={x:60+R()*880,y:60+R()*500};t++}while(t<900&&(Math.hypot(p.x-500,p.y-310)<150||s.planets.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<118)));const d=Math.hypot(p.x-500,p.y-310);let n;do{n=pname(R)}while(s.planets.some(o=>o.n===n));s.planets.push({n,b,x:Math.round(p.x),y:Math.round(p.y),lvl:Math.max(10,Math.round(3+(d-150)/430*13)),ev:null,ring:R()<.4})}}
+ s.cr=s.cr===undefined?150:s.cr;s.held=s.held||{};s.codes=s.codes||{};s.region=s.region||0;
+ if(!s.daily&&!s.region&&!s.planets.some(p=>p.b==='ocean'||p.b==='gas'||p.b==='void')){const R=rng(s.seed+31);for(const b of ['ocean','gas','void']){let p,t=0;do{p={x:60+R()*880,y:60+R()*500};t++}while(t<900&&(Math.hypot(p.x-500,p.y-310)<150||s.planets.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<118)));const d=Math.hypot(p.x-500,p.y-310);let n;do{n=pname(R)}while(s.planets.some(o=>o.n===n));s.planets.push({n,b,x:Math.round(p.x),y:Math.round(p.y),lvl:Math.max(10,Math.round(3+(d-150)/430*13)),ev:null,ring:R()<.4})}}
  const HR=rng(s.seed+99);s.planets.forEach((p,i)=>{const a=HR(),b=HR();if(p.hz===undefined)p.hz=i&&a<.55?HZK[Math.floor(b*HZK.length)]:null});
  s.online=s.online||{};
 }return s}
@@ -787,7 +876,7 @@ function save(){if(!S)return;if(MAINS){saveDaily();return}achCheck();S.savedAt=D
 async function pushDb(){const T=MAINS||S;if(!dbDoc||!dbRead||!T)return;if(dbBusy){dbAgain=true;return}dbBusy=true;try{await dbDoc.set({state:JSON.stringify(T),savedAt:T.savedAt})}catch(e){console.warn('cloud save failed',e)}dbBusy=false;if(dbAgain){dbAgain=false;pushDb()}}
 function newGame(starter){
  const seed=Math.floor(Math.random()*1e9);S=null;
- S={v:1,seed,notes:{[starter]:{how:'start',t:Date.now()}},team:[mk(starter,6)],vault:[],seen:{[starter]:1},caught:{[starter]:1},salv:{scrap:2,isotope:1,goo:2,crystal:1},items:{gel:2,spark:1,charge:0,serum:0},implants:{},mutlog:{},ray:1,planets:genGalaxy(seed),loc:'station',jumps:0,grants:0,done:false};norm(S);
+ S={v:1,seed,cr:100,held:{berry:1},notes:{[starter]:{how:'start',t:Date.now()}},team:[mk(starter,6)],vault:[],seen:{[starter]:1},caught:{[starter]:1},salv:{scrap:2,isotope:1,goo:2,crystal:1},items:{gel:2,spark:1,charge:0,serum:0},implants:{},mutlog:{},ray:1,planets:genGalaxy(seed),loc:'station',jumps:0,grants:0,done:false};norm(S);
  save();
 }
 function weather(){
@@ -802,8 +891,8 @@ function go(v){
  if(v==='here')v=S.loc==='station'?'station':'planet';
  const showNav=S&&S.team.length&&!['title','starter','battle'].includes(v);
  nav.hidden=!showNav;
- if(showNav)nav.innerHTML=TABS.map(([k,l])=>`<button data-act="go" data-v="${k}" ${view===k||(k==='here'&&['splice','holo','trade','hall'].includes(view))||(k==='team'&&view==='photo')?'aria-current="page"':''}>${k==='here'?(S.loc==='station'?'Outpost':'Planet'):l}</button>`).join('');
- ({title:vTitle,starter:vStarter,station:vStation,planet:vPlanet,map:vMap,team:vTeam,catalog:vCatalog,lab:vLab,battle:vBattle,splice:vSplice,holo:vHolo,trade:vTrade,hall:vHall,photo:vPhoto})[v]();
+ if(showNav)nav.innerHTML=TABS.map(([k,l])=>`<button data-act="go" data-v="${k}" ${view===k||(k==='here'&&['splice','holo','trade','hall','shop'].includes(view))||(k==='team'&&view==='photo')?'aria-current="page"':''}>${k==='here'?(S.loc==='station'?(S.region?'Station':'Outpost'):'Planet'):l}</button>`).join('');
+ ({title:vTitle,starter:vStarter,station:vStation,planet:vPlanet,map:vMap,team:vTeam,catalog:vCatalog,lab:vLab,battle:vBattle,splice:vSplice,holo:vHolo,trade:vTrade,hall:vHall,photo:vPhoto,shop:vShop})[v]();
  dbar.hidden=!(S&&S.daily&&v!=='battle');if(!dbar.hidden)dbar.innerHTML=dailyBar();
  music(v==='battle'?'battle':'explore');
  if(v!=='battle')scrollTo(0,0);
@@ -860,6 +949,7 @@ function curatorLine(){
 }
 function vStation(){
  if(S.daily)return vDailyHub();
+ if(S.region)return vFrontier();
  const hurt=S.team.some(m=>m.hp<stats(m).hp),r=myRank(),nx=RANKS[r+1],n=caughtN();
  fillMissions();rankCheck();
  const fac=[['hall','Exhibit hall',1,`${S.exhibit.length} on display${hallStats().pend?` \u00b7 ${hallStats().pend} salvage in donations`:''}`],['splice','Gene splicer',2,`${S.eggs.length?pl(S.eggs.length,'egg')+' incubating':'Breed eggs with borrowed moves'}`],['holo','Holo-arena',2,'Duel other zoologists\u2019 teams'],['trade','Trading post',3,'Swap specimens with other zoologists']];
@@ -872,12 +962,14 @@ function vStation(){
     <button class="btn" data-act="go" data-v="map">Star map<small>Pick a planet</small></button>
     <button class="btn ghost" data-act="go" data-v="team">Team &amp; vault<small>${S.team.length} on board, ${S.vault.length} in vault</small></button>
     <button class="btn ghost" data-act="go" data-v="lab">Ship &amp; lab<small>Upgrades and crafting</small></button>
+    <button class="btn ghost" data-act="go" data-v="shop">Market<small>${cr(S.cr)} to spend</small></button>
    </div></div></div>
  <div class="card rankcard" style="margin-top:26px"><div class="badge">${r+1}</div><div style="flex:1">
   <p class="muted" style="font-weight:700">Museum rank</p><h3 style="font-size:24px">${RANKS[r].n}</h3>
   ${nx?`<div class="row" style="gap:8px;flex-wrap:nowrap;margin-top:6px"><div style="flex:1">${bar(n-RANKS[r].at,nx.at-RANKS[r].at,'xp')}</div><b>${n}/${nx.at}</b></div><p style="font-size:14px">Next: <b>${nx.n}</b>. ${nx.u}</p>`:'<p>The highest honour the Museum can give.</p>'}</div></div>
  <div style="margin-top:22px">${storyCard()}</div>
  <div style="margin-top:22px">${dailyCard()}</div>
+ <div style="margin-top:22px">${frontierCard()}</div>
  ${arkReady()?`<div class="card rivalcard" style="margin-top:22px"><div class="rp">${svgRival('ark')}</div><div><h3>The Collector\u2019s Ark has docked!</h3><p class="muted">${S.final.beat?`Defeated ${S.final.beat}\u00d7. The Ark is back, and its specimens are stronger.`:'A shadowy ship hangs off the Outpost. Six mutated specimens wait inside.'}</p><div class="speech" style="margin:8px 0 12px">\u201cYou have done well, zoologist. Come aboard. Let us see whose collection is truly finest.\u201d</div><button class="btn red" data-act="ark" ${S.team.some(m=>m.hp>0)?'':'disabled'}>${S.final.beat?'Rematch':'Board the Ark'}<small>Final showdown \u00b7 6 mutated specimens</small></button></div></div>`:''}
  <div class="section-h" style="margin-top:30px"><h2>Mission board</h2><span class="muted">${S.st.missions} completed</span></div>
  ${missionsHtml()}
@@ -885,7 +977,8 @@ function vStation(){
  <div class="actions" style="margin-top:0">${fac.map(([k,l,ar,d])=>r>=ar?`<button class="btn ghost" data-act="go" data-v="${k}">${l}<small>${d}</small></button>`:`<button class="btn ghost" disabled>${l}<small>Opens at rank ${RANKS[ar].n} (${RANKS[ar].at} species)</small></button>`).join('')}</div>
  <div class="section-h" style="margin-top:30px"><h2>Rival collectors</h2><span class="muted">Beat each rival once to win a prized specimen.</span></div>
  <div class="rivals">${RORDER.map(k=>{const Rv=RIV[k],st=S.rivals[k],un=rUnlocked(k);return `<div class="card rv"><div class="rp">${svgRival(k,!un)}</div><h3>${un?Rv.n:'???'}</h3><p class="muted" style="font-size:14px">${un?Rv.title:'Defeat the other four rivals'}</p>
-  ${un?`<p style="font-size:14px;font-weight:700">${st.beat?`Defeated ${st.beat}\u00d7 \u00b7 `:''}At ${esc(S.planets[st.pl].n)} (Lv ${S.planets[st.pl].lvl})${reach(st.pl)?'':' \u00b7 out of warp range'}</p><button class="btn ghost" data-act="findriv" data-v="${k}" style="min-height:44px;padding:6px 10px;font-size:14px">Show on map</button>`:''}</div>`}).join('')}</div>`;
+  ${un?`<p style="font-size:14px;font-weight:700">${st.beat?`Defeated ${st.beat}\u00d7 \u00b7 `:''}At ${esc(S.planets[st.pl].n)} (Lv ${S.planets[st.pl].lvl})${reach(st.pl)?'':' \u00b7 out of warp range'}</p><button class="btn ghost" data-act="findriv" data-v="${k}" style="min-height:44px;padding:6px 10px;font-size:14px">Show on map</button>`:''}</div>`}).join('')}</div>
+ ${codesCard()}`;
  checkStory();
 }
 function planetSvg(p,i,r=30,big){
@@ -920,11 +1013,11 @@ function vPlanet(){
 }
 function vMap(){
  const tall=app.clientWidth<640,P=o=>tall?{x:o.y,y:o.x}:{x:o.x,y:o.y},W=tall?620:1000,H=tall?1000:620;
- const st=P({x:500,y:310}),R=rng(S.seed+7);
+ const st=P({x:500,y:310}),R=rng(S.seed+7+(S.region?100:0));
  let stars='';for(let i=0;i<90;i++)stars+=`<circle cx="${(R()*W).toFixed(0)}" cy="${(R()*H).toFixed(0)}" r="${(R()*1.8+.4).toFixed(1)}" fill="#fff" opacity="${(R()*.6+.3).toFixed(2)}"/>`;
  const here=S.loc==='station'?st:P(S.planets[S.loc]);
  const s=selPl;
- app.innerHTML=`<div class="section-h"><h2>Star map</h2><span class="muted">Galaxy no. ${S.seed%10000} \u00b7 Tougher creatures live farther from the Outpost</span></div>
+ app.innerHTML=`<div class="section-h"><h2>${S.region?'The Frontier Arm':'Star map'}</h2><span class="muted">${S.region?'Creatures here are level 22 to 40':'Galaxy no. '+S.seed%10000+' \u00b7 Tougher creatures live farther from the Outpost'}</span></div>
  <div class="mapwrap"><svg id="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Galaxy map">
   ${stars}
   ${S.planets.map(p=>{const q=P(p);return `<line x1="${st.x}" y1="${st.y}" x2="${q.x}" y2="${q.y}" style="stroke:#ffc43d;stroke-width:2;stroke-dasharray:4 10;opacity:.35"/>`}).join('')}
@@ -932,7 +1025,7 @@ function vMap(){
    <circle r="44" fill="transparent"/>
    ${s==='station'?'<circle class="sel-ring" r="46" fill="none" style="stroke:#ffc43d;stroke-width:4;stroke-dasharray:10 8"/>':''}
    <ellipse rx="40" ry="11" fill="none" style="stroke:#ffc43d;stroke-width:5"/><path d="M-22 2Q-22-28 0-28Q22-28 22 2Z" fill="#2fd6c2" style="stroke:#140a26;stroke-width:3"/><rect x="-26" y="0" width="52" height="9" rx="3" fill="#ff4f3a" style="stroke:#140a26;stroke-width:3"/>
-   <text y="40" text-anchor="middle">Outpost</text></g>
+   <text y="40" text-anchor="middle">${S.region?'Station':'Outpost'}</text></g>
   ${S.planets.map((p,i)=>{const q=P(p);return `<g class="pl${reach(i)?'':' far'}" data-act="sel" data-v="${i}" transform="translate(${q.x} ${q.y})">
    <circle r="48" fill="transparent"/>
    ${s===i?'<circle class="sel-ring" r="44" fill="none" style="stroke:#ffc43d;stroke-width:4;stroke-dasharray:10 8"/>':''}
@@ -948,7 +1041,7 @@ function vMap(){
 function mapInfo(){
  const s=selPl;
  if(s===null||s===undefined)return `<h3>Choose a destination</h3><p class="muted">Tap a planet to see what lives there. You are ${S.loc==='station'?'docked at the Outpost':'in orbit around '+esc(S.planets[S.loc].n)}.</p>`;
- if(s==='station')return `<div class="row" style="justify-content:space-between"><div><h3>Museum Outpost</h3><p class="muted">Home base. Free repairs for your whole team.</p></div>
+ if(s==='station')return `<div class="row" style="justify-content:space-between"><div><h3>${S.region?'Frontier Station':'Museum Outpost'}</h3><p class="muted">Home base. Free repairs for your whole team.</p></div>
   ${S.loc==='station'?'<button class="btn" data-act="go" data-v="here">You are here: go inside</button>':S.daily&&!dLeft()?'<button class="btn" disabled>No jumps left</button>':'<button class="btn red" data-act="jump" data-v="station">Fly home</button>'}</div>`;
  const p=S.planets[s],nat=natives(p),got=nat.filter(c=>S.caught[c.id]).length;
  return `<div class="row" style="justify-content:space-between"><div><h3>${esc(p.n)}</h3>
@@ -966,7 +1059,8 @@ function monCard(m,where){
   if(atSt&&S.team.length>1)btns.push(`<button class="btn ghost" data-act="stow" data-v="${m.u}">Send to vault</button>`);
   const hasImp=Object.values(S.implants).some(n=>n>0);
   if(hasImp||m.imp)btns.push(`<button class="btn ghost" data-act="impdlg" data-v="${m.u}">${m.imp?'Change implant':'Fit implant'}</button>`);
-  if(evoReady(m))btns.push(`<button class="btn red" data-act="evolve" data-v="${m.u}">Evolve into ${S.seen[EVO[m.id][0]]?CRM[EVO[m.id][0]].n:'???'}</button>`);
+  if(Object.values(S.held).some(n=>n>0)||m.held)btns.push(`<button class="btn ghost" data-act="helddlg" data-v="${m.u}">${m.held?'Change item':'Give item'}</button>`);
+  for(const o of evoOpts(m).filter(o=>o.ok))btns.push(`<button class="btn red" data-act="evolve" data-v="${m.u}|${o.to}">Evolve into ${pathN(o)}</button>`);
   if(!m.mut&&m.lvl>=10)btns.push(`<button class="btn red" data-act="mutate" data-v="${m.u}" ${S.items.serum?'':'disabled'}>${S.items.serum?`Mutate (${S.items.serum} serum)`:'Mutate: craft a serum'}</button>`);
  }else if(atSt&&S.team.length<6)btns.push(`<button class="btn" data-act="board" data-v="${m.u}">Add to team</button>`);
  return `<div class="card moncard ${m.hp<=0?'fainted':''}"><div class="art">${svgM(m)}</div><div>
@@ -977,7 +1071,8 @@ function monCard(m,where){
   <p style="font-size:14px;margin-top:6px">Atk ${st.atk} \u00b7 Def ${st.def} \u00b7 Spd ${st.spd}</p>
   <p style="font-size:14px" class="muted">${known(m).map(k=>MV[k].n+(k===m.egg?' (spliced)':'')).join(' \u00b7 ')}</p>
   <p style="font-size:14px"><b>Implant:</b> ${m.imp?IMP[m.imp].n+' <span class="muted">('+IMP[m.imp].d.replace(/\.$/,'')+')</span>':'<span class="muted">none</span>'}${!m.mut&&m.lvl<10?' <span class="muted">\u00b7 Can mutate at Lv 10</span>':''}</p>
-  ${EVO[m.id]&&!evoReady(m)?`<p style="font-size:14px" class="muted">Evolves into ${S.seen[EVO[m.id][0]]?CRM[EVO[m.id][0]].n:'???'} at Lv ${EVO[m.id][1]}</p>`:''}
+  <p style="font-size:14px"><b>Held item:</b> ${m.held?HELD[m.held].n+' <span class="muted">('+HELD[m.held].d.replace(/\.$/,'')+')</span>':'<span class="muted">none</span>'}</p>
+  ${evoOpts(m).filter(o=>!o.ok).map(o=>`<p style="font-size:14px" class="muted">Evolves into ${seenN(o.to)} at Lv ${o.lv}${o.c.b||o.c.ev||o.c.it?' '+condTxt(o.c):''}</p>`).join('')}
   ${btns.length?`<div class="mini">${btns.join('')}</div>`:''}</div></div>`;
 }
 function vTeam(){
@@ -1003,7 +1098,8 @@ function noteText(o){const d=new Date(o.t).toLocaleDateString();
  if(o.how==='riv')return `Won from ${esc(o.by)} on ${d}.`;
  if(o.how==='trade')return `Received in a trade with ${esc(o.by)} on ${d}.`;
  if(o.how==='egg')return `Hatched in the gene splicer on ${d}.`;
- if(o.how==='evo')return `Evolved from your ${CRM[o.from]?CRM[o.from].n:'specimen'} on ${d}.`;
+ if(o.how==='evo')return `Evolved from your ${CRM[o.from]?CRM[o.from].n:'specimen'}${o.why?' '+o.why:''} on ${d}.`;
+ if(o.how==='cheat')return `Added with a testing code on ${d}.`;
  return `First caught on ${esc(o.pl)} (${BIO[o.b]?BIO[o.b].n.toLowerCase():'unknown world'}) at level ${o.lvl}${o.ev?`, during ${o.ev==='meteor'?'a meteor shower':'an eclipse'}`:''}${o.hz?`, in a ${HZ[o.hz].n.toLowerCase()}`:''}. Warp jump ${o.j}, ${d}.`}
 function entryDlg(id){
  const c=CRM[id],st=S.caught[id]?2:S.seen[id]?1:0,i=CR.indexOf(c);
@@ -1015,7 +1111,7 @@ function entryDlg(id){
    <h2 style="font-size:30px">${st?c.n:'Unknown'}</h2>
    ${st?`<p>${chip(c.t)} <b>${RAR[c.r].l}</b></p>`:''}
    ${st===2?`<p style="font-size:15px"><b>${TRAIT[TRT[id]].n}:</b> ${TRAIT[TRT[id]].d}</p>`:''}
-   <p class="muted">${st?'Habitat: '+(c.b[0]==='any'?'Any world':c.b.map(b=>BIO[b].n).join(', ')):'Not yet encountered.'}${c.cond&&st?`<br>Appears only during: ${EV[c.cond].toLowerCase()}s`:''}${st&&EVO[id]?`<br>Evolves into ${S.seen[EVO[id][0]]?CRM[EVO[id][0]].n:'???'} at Lv ${EVO[id][1]}`:''}${st&&EVOF[id]?`<br>Evolves from ${S.seen[EVOF[id]]?CRM[EVOF[id]].n:'???'} at Lv ${EVO[EVOF[id]][1]}`:''}</p></div></div>
+   <p class="muted">${st?'Habitat: '+(c.b[0]==='any'?'Any world':c.b.map(b=>BIO[b].n).join(', ')):'Not yet encountered.'}${c.cond&&st?`<br>Appears only during: ${EV[c.cond].toLowerCase()}s`:''}${st?evoOpts({id,lvl:0}).map(o=>`<br>Evolves into ${seenN(o.to)} at Lv ${o.lv}${o.c.b||o.c.ev||o.c.it?' '+condTxt(o.c):''}`).join(''):''}${st&&EVOF[id]?`<br>Evolves from ${seenN(EVOF[id])} at Lv ${evoLv(id)}${evoCond(id)?' '+condTxt(evoCond(id)):''}`:''}</p></div></div>
   ${S.mutlog[id]?`<div class="row" style="margin-top:12px;background:var(--panel2);border:3px solid var(--line);border-radius:12px;padding:8px"><div style="width:90px">${svgMon(id,0,1)}</div><div><b>Mutated form recorded:</b> ${MUT[c.t].p} ${c.n}<br><span class="muted">Signature move: ${MV[MUT[c.t].mv].n}</span></div></div>`:''}
   ${S.shinylog[id]?`<div class="row" style="margin-top:12px;background:var(--panel2);border:3px solid var(--line);border-radius:12px;padding:8px"><div style="width:90px">${svgMon(id,0,0,1)}</div><div><b>Colour variant recorded!</b><br><span class="muted">Only about one in 150 wild ${c.n} look like this.</span></div></div>`:''}
   ${S.notes[id]?`<p style="margin-top:12px;font-size:15px"><b>Field notes:</b> ${noteText(S.notes[id])}</p>`:''}
@@ -1029,7 +1125,7 @@ function vLab(){
  app.innerHTML=(S.daily?'':vShip())+`<div class="section-h" style="margin-top:${S.daily?0:32}px"><h2>Ship lab</h2><span class="muted">Turn salvage into gear. Salvage drops from battles and planet searches.</span></div>
  <div class="salv">${Object.entries(SALV).map(([k,s])=>`<div class="gem"><i style="background:${s.c}"></i>${s.n}<b>${S.salv[k]}</b></div>`).join('')}</div>
  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between">
-  <p style="font-weight:700">Hold: Med Gel ${S.items.gel} \u00b7 Revive Spark ${S.items.spark} \u00b7 Stasis Charge ${S.items.charge} \u00b7 Mutagen Serum ${S.items.serum}${Object.entries(S.implants).filter(e=>e[1]>0).map(([k,n])=>` \u00b7 ${IMP[k].n} ${n}`).join('')}</p></div></div>
+  <p style="font-weight:700">${cr(S.cr)} \u00b7 Med Gel ${S.items.gel} \u00b7 Revive Spark ${S.items.spark} \u00b7 Stasis Charge ${S.items.charge} \u00b7 Mutagen Serum ${S.items.serum}${Object.entries(S.implants).filter(e=>e[1]>0).map(([k,n])=>` \u00b7 ${IMP[k].n} ${n}`).join('')}${Object.entries(S.held).filter(e=>e[1]>0).map(([k,n])=>` \u00b7 ${HELD[k].n} ${n}`).join('')}</p></div></div>
  ${['Supplies','Implants'].map(cat=>{const rs=RECIPES.filter(r=>r.cat===cat&&(!r.show||r.show()));return rs.length?`<h3 style="margin-top:24px;color:var(--gold)">${cat}</h3>`+`<div class="recipes" style="margin-top:10px">${rs.map(r=>`<div class="card recipe"><div><h3>${r.n}${S.implants[r.id]?` <span class="muted" style="font:600 14px Barlow">\u00b7 ${S.implants[r.id]} owned</span>`:''}</h3><p>${r.d}</p>
   <div class="cost">${Object.entries(r.cost).map(([k,v])=>`<span class="chip" style="background:${SALV[k].c};${S.salv[k]<v?'opacity:.5':''}">${v} ${SALV[k].n}</span>`).join('')}</div></div>
   <button class="btn" data-act="craft" data-v="${r.id}" ${can(r)?'':'disabled'}>Craft</button></div>`).join('')}</div>`:''}).join('')}`;
@@ -1125,28 +1221,32 @@ async function doMove(side,k){
   const e=eff(v.t,CRM[D.id].t),stab=v.t===CRM[A.id].t?(A.imp==='amp'?1.5:1.25):1;
   const atk=as.atk*(1+.3*sa.atk),def=ds.def*(1+.3*sd.def);
   let mul=(hz&&HZ[hz].t===v.t?1.3:1)*(tr(A)==='rage'&&A.hp<as.hp/3?1.3:1)*(tr(D)==='hide'?.88:1);
-  const crit=tr(A)==='lucky'&&Math.random()<.125;if(crit)mul*=1.5;
+  const crit=Math.random()<(tr(A)==='lucky'?.125:0)+(A.held==='scope'?.1:0);if(crit)mul*=1.5;
+  const cell=A.held==='cell';if(cell)mul*=1.5;
   let dmg=Math.max(1,Math.floor(((2*A.lvl/5+2)*v.p*atk/def/30+2)*e*stab*mul*(.85+Math.random()*.15)));
-  let hung=false;if(tr(D)==='sturdy'&&D.hp>=ds.hp&&dmg>=D.hp){dmg=D.hp-1;hung=true}
+  let hung=false,band=false;if(tr(D)==='sturdy'&&D.hp>=ds.hp&&dmg>=D.hp){dmg=D.hp-1;hung=true}else if(D.held==='band'&&dmg>=D.hp&&D.hp>1){dmg=D.hp-1;band=true}
   D.hp=Math.max(0,D.hp-dmg);sfx('hit');anim(side==='p'?'fs':'ps','hit');huds();
+  if(cell)await useUp(A,side,`${nm(side)}\u2019s Power Cell surges!`);
   if(crit)await say('A critical hit!',650);
   if(e>1)await say('It\u2019s super effective!',750);else if(e<1)await say('It\u2019s not very effective\u2026',750);else await wait(350);
   if(hung)await say(`${nm(o)} is Sturdy and hangs on!`,850);
+  if(band)await useUp(D,o,`${nm(o)} hangs on with its Survival Band!`);
   if(D.hp>0&&v.e&&Math.random()<(v.ch||1)){
-   if(v.e==='rad'&&!sd.rad){if(D.imp==='lead')await say(`${nm(o)}\u2019s Lead Lining blocks the radiation!`,750);else if(tr(D)==='lead')await say(`${nm(o)} is Rad-proof!`,750);else{sd.rad=3;huds();await say(`${nm(o)} is irradiated!`,750)}}
-   if(v.e==='stun'&&!sd.stun&&!sd.imm){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(tr(D)==='calm')await say(`${nm(o)} keeps a Clear mind!`,750);else{sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}}
+   if(v.e==='rad'&&!sd.rad){if(D.imp==='lead')await say(`${nm(o)}\u2019s Lead Lining blocks the radiation!`,750);else if(tr(D)==='lead')await say(`${nm(o)} is Rad-proof!`,750);else{sd.rad=3;huds();await say(`${nm(o)} is irradiated!`,750);await pill(D,o)}}
+   if(v.e==='stun'&&!sd.stun&&!sd.imm){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(tr(D)==='calm')await say(`${nm(o)} keeps a Clear mind!`,750);else if(!await charmed(D,o)){sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}}
    if(v.e==='weaken'&&sd.atk>-2){sd.atk--;huds();await say(`${nm(o)}\u2019s attack fell!`,750)}
   }
   if(D.hp>0&&A.hp>0){
-   if(tr(D)==='glow'&&!sa.rad&&A.imp!=='lead'&&tr(A)!=='lead'&&Math.random()<.25){sa.rad=3;huds();await say(`${nm(o)} is Radioactive! ${nm(side)} is irradiated.`,900)}
-   if(tr(D)==='static'&&!sa.stun&&!sa.imm&&A.imp!=='damp'&&tr(A)!=='calm'&&Math.random()<.2){sa.stun=1;huds();await say(`${nm(o)}\u2019s Static skin stuns ${nm(side)}!`,900)}
+   if(tr(D)==='glow'&&!sa.rad&&A.imp!=='lead'&&tr(A)!=='lead'&&Math.random()<.25){sa.rad=3;huds();await say(`${nm(o)} is Radioactive! ${nm(side)} is irradiated.`,900);await pill(A,side)}
+   if(tr(D)==='static'&&!sa.stun&&!sa.imm&&A.imp!=='damp'&&tr(A)!=='calm'&&Math.random()<.2){if(!await charmed(A,side)){sa.stun=1;huds();await say(`${nm(o)}\u2019s Static skin stuns ${nm(side)}!`,900)}}
   }
   if(v.e==='recoil'){const r=Math.max(1,Math.floor(dmg/4));A.hp=Math.max(0,A.hp-r);huds();await say(`${nm(side)} is hurt by the blast!`,750)}
+  await berry(D,o);await berry(A,side);
  }else{
   if(v.e==='heal'){const h=Math.min(as.hp-A.hp,Math.ceil(as.hp*.4));A.hp+=h;sfx('heal');huds();await say(h?`${nm(side)} recovered health!`:'But it was already healthy!',750)}
   if(v.e==='guard'){if(sa.def<2){sa.def++;huds();await say(`${nm(side)}\u2019s defense rose!`,750)}else await say('It can\u2019t go any higher!',700)}
   if(v.e==='charge'){if(sa.atk<2){sa.atk++;huds();await say(`${nm(side)}\u2019s attack rose!`,750)}else await say('It can\u2019t go any higher!',700)}
-  if(v.e==='stun'){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(tr(D)==='calm')await say(`${nm(o)} keeps a Clear mind!`,750);else if(!sd.stun&&!sd.imm){sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}else await say('But it had no effect!',700)}
+  if(v.e==='stun'){if(D.imp==='damp')await say(`${nm(o)}\u2019s Neural Dampener shrugs it off!`,750);else if(tr(D)==='calm')await say(`${nm(o)} keeps a Clear mind!`,750);else if(!sd.stun&&!sd.imm){if(!await charmed(D,o)){sd.stun=1;huds();await say(`${nm(o)} is stunned!`,750)}}else await say('But it had no effect!',700)}
   if(v.e==='weaken'){if(sd.atk>-2){sd.atk--;huds();await say(`${nm(o)}\u2019s attack fell!`,750)}else await say('It can\u2019t go any lower!',700)}
  }
 }
@@ -1161,8 +1261,8 @@ async function checkFaint(){
 async function endTurn(){
  const hz=hzNow();
  for(const side of ['f','p']){const s=B.st[side],m=side==='p'?me():B.foe;
-  if(s.rad&&m.hp>0){const d=Math.max(1,Math.floor(stats(m).hp/10));m.hp=Math.max(0,m.hp-d);s.rad--;anim(side==='p'?'ps':'fs','hit');huds();await say(`${nm(side)} is hurt by radiation!`,750);const r=await checkFaint();if(r)return r}
-  if(hz==='rad'&&m.hp>0&&CRM[m.id].t!=='Atomic'&&m.imp!=='lead'&&tr(m)!=='lead'){const d=Math.max(1,Math.floor(stats(m).hp/16));m.hp=Math.max(0,m.hp-d);huds();await say(`The radiation storm hurts ${nm(side)}.`,700);const r=await checkFaint();if(r)return r}
+  if(s.rad&&m.hp>0){const d=Math.max(1,Math.floor(stats(m).hp/10));m.hp=Math.max(0,m.hp-d);s.rad--;anim(side==='p'?'ps':'fs','hit');huds();await say(`${nm(side)} is hurt by radiation!`,750);const r=await checkFaint();if(r)return r;await berry(m,side)}
+  if(hz==='rad'&&m.hp>0&&CRM[m.id].t!=='Atomic'&&m.imp!=='lead'&&tr(m)!=='lead'){const d=Math.max(1,Math.floor(stats(m).hp/16));m.hp=Math.max(0,m.hp-d);huds();await say(`The radiation storm hurts ${nm(side)}.`,700);const r=await checkFaint();if(r)return r;await berry(m,side)}
   if(m.imp==='regen'&&m.hp>0){const mx=stats(m).hp;if(m.hp<mx){m.hp=Math.min(mx,m.hp+Math.ceil(mx/12));huds();await say(`${nm(side)}\u2019s Regen Coil patches it up.`,650)}}
   const hv=(tr(m)==='hive'?1:0)+(hz==='spore'?1:0);if(hv&&m.hp>0){const mx=stats(m).hp;if(m.hp<mx){m.hp=Math.min(mx,m.hp+Math.ceil(mx*hv/16));huds();await say(`${nm(side)} recovers a little health${tr(m)==='hive'?' (Hive mind)':' in the spore cloud'}.`,650)}}
   if(s.imm)s.imm--}
@@ -1205,7 +1305,7 @@ async function capture(){
  if(Math.random()<p){
   $('#fs').classList.add('zip');sfx('caught');
   const isNew=!S.caught[c.id],newMut=f.mut&&!S.mutlog[c.id],newVar=f.shiny&&!S.shinylog[c.id];S.caught[c.id]=1;if(f.mut)S.mutlog[c.id]=1;if(f.shiny)S.shinylog[c.id]=1;
-  const pp=cur();noteFirst(c.id,{how:'cap',pl:pp.n,b:pp.b,lvl:f.lvl,ev:pp.ev,hz:pp.hz,j:S.jumps});S.st.caps++;if(pp.ev)S.st.evcaps++;mHook('catch',{t:c.t,b:pp.b,ev:pp.ev});
+  earn(f.lvl+5);const pp=cur();noteFirst(c.id,{how:'cap',pl:pp.n,b:pp.b,lvl:f.lvl,ev:pp.ev,hz:pp.hz,j:S.jumps});S.st.caps++;if(pp.ev)S.st.evcaps++;mHook('catch',{t:c.t,b:pp.b,ev:pp.ev});
   const m={u:uid(),id:c.id,lvl:f.lvl,xp:0,hp:Math.max(1,f.hp)};if(f.mut)m.mut=1;if(f.shiny)m.shiny=1;
   const toTeam=S.team.length<6;(toTeam?S.team:S.vault).push(m);
   await say(`Gotcha! ${name} was captured!`,1200);
@@ -1222,13 +1322,13 @@ async function addXp(m,g,loud){
  while(m.xp>=need(m.lvl)&&m.lvl<50){m.xp-=need(m.lvl);const b=stats(m).hp;m.lvl++;if(m.hp>0)m.hp+=stats(m).hp-b;sfx('lvl');huds();
   await say(`${mn(m)} grew to level ${m.lvl}!`,1000);
   const nw=CRM[m.id].m.find(x=>x[1]===m.lvl);if(nw)await say(`${mn(m)} learned ${MV[nw[0]].n}!`,1000);
-  if(evoReady(m)&&m.lvl===EVO[m.id][1]&&!(B&&B.holo)){m.evoAsk=1;await say(`Hm? ${mn(m)} is glowing strangely\u2026`,1100)}}
+  if(!(B&&B.holo)&&evoOpts(m).some(o=>o.ok&&(o.lv===m.lvl||o.c.b||o.c.ev||o.c.it))){m.evoAsk=1;await say(`Hm? ${mn(m)} is glowing strangely\u2026`,1100)}}
  huds();
 }
 async function win(){
  const f=B.foe,c=CRM[f.id];sfx('win');await say(`${nm('f')} fainted!`);
  const g=Math.floor((f.lvl*RAR[c.r].x*6+4)*(f.mut?1.5:1)*(B.rival?1.5:1)*(B.holo?.5:1));
- if(!B.holo)for(const m of S.team)if(m.hp>0)await addXp(m,m===me()?g:Math.ceil(g/3),m===me());
+ if(!B.holo)for(const m of S.team)if(m.hp>0)await addXp(m,Math.round((m===me()?g:Math.ceil(g/3))*(m.held==='clover'?1.5:1)),m===me());
  if(B.rival){
   const rv=B.rival,Rv=RIV[rv.id];
   if(rv.i<rv.team.length-1){
@@ -1240,7 +1340,8 @@ async function win(){
  }
  const hz=hzNow();if(hz)S.st.hz[hz]=1;mHook('defeat');
  const k=TSV[c.t],n=1+(Math.random()<.4?1:0)+(c.r!=='common'?1:0)+(f.mut?2:0)+(me().imp==='scav'?2:0);S.salv[k]+=n;
- await say(`You salvage ${n} ${SALV[k].n.toLowerCase()}.`,900);
+ const pay=earn(f.lvl*RAR[c.r].x*2*(f.mut?1.5:1)*(me().held==='coin'?1.5:1)+2);
+ await say(`You salvage ${n} ${SALV[k].n.toLowerCase()} and earn ${cr(pay)}.`,900);
  endBattle();
 }
 async function rivalWin(){
@@ -1249,8 +1350,9 @@ async function rivalWin(){
  const rv=B.rival,Rv=RIV[rv.id],st=S.rivals[rv.id],first=!st.beat;
  sfx('caught');await say(`You defeated ${Rv.n}!`,1200);
  await say(`${Rv.s}: \u201c${Rv.lose}\u201d`,2600);
- const bonus=first?4:2;for(const k in S.salv)S.salv[k]+=bonus+(me().imp==='scav'?1:0);
- await say(`You win ${bonus} of every kind of salvage.`,1000);
+ const top0=Math.max(...rv.team.map(x=>x.lvl)),bonus=first?4:2;for(const k in S.salv)S.salv[k]+=bonus+(me().imp==='scav'?1:0);
+ const pay=earn((first?150:60)+top0*3);
+ await say(`You win ${bonus} of every kind of salvage and ${cr(pay)}.`,1000);
  if(first){
   const pz=Rv.prize,top=Math.max(...rv.team.map(x=>x.lvl)),m={u:uid(),id:pz.id,lvl:top,xp:0,hp:0};if(pz.mut)m.mut=1;m.hp=stats(m).hp;
   const c=CRM[pz.id],isNew=!S.caught[c.id];S.seen[c.id]=1;S.caught[c.id]=1;if(m.mut)S.mutlog[c.id]=1;noteFirst(c.id,{how:'riv',by:Rv.n});
@@ -1262,7 +1364,7 @@ async function rivalWin(){
  }
  st.beat++;{const hz=hzNow();if(hz)S.st.hz[hz]=1}
  let opts=S.planets.map((_,i)=>i).filter(i=>i!==st.pl&&reach(i));if(!opts.length)opts=S.planets.map((_,i)=>i).filter(i=>i!==st.pl);st.pl=opts[rint(0,opts.length-1)];
- const unlock=rv.id!=='collector'&&first&&RORDER.slice(0,4).every(x=>S.rivals[x].beat);
+ const unlock=RORDER.includes(rv.id)&&rv.id!=='collector'&&first&&RORDER.slice(0,4).every(x=>S.rivals[x].beat);
  endBattle();
  setTimeout(()=>toast(unlock?`A strange signal\u2026 The Collector is waiting at ${S.planets[S.rivals.collector.pl].n}!`:`${Rv.n} flees to ${S.planets[st.pl].n}. A rematch awaits.`),300);
 }
@@ -1280,7 +1382,7 @@ function doneDlg(){const d=document.createElement('div');d.className='dlg';d.dat
 /* ---------- ranks, ship, missions, splicer, achievements ---------- */
 const myRank=()=>rankOf(caughtN());
 const slv=k=>k==='ray'?S.ray:S.ship[k];
-const reach=i=>i<REACH[S.ship.warp];
+const reach=i=>!!S.region||i<REACH[S.ship.warp];
 const needMk=i=>i<REACH[1]?1:i<REACH[2]?2:3;
 const scanMul=()=>[1,1,1.5,2][S.ship.scan];
 const ITEMN={gel:'Med Gel',spark:'Revive Spark',charge:'Stasis Charge',serum:'Mutagen Serum'};
@@ -1295,9 +1397,9 @@ function rankCheck(){
  if(S.daily)return;const r=myRank();if(r<=S.rankSeen)return;
  const got=[];for(let i=S.rankSeen+1;i<=r;i++){const R=RANKS[i];if(R.g)R.g();for(const k in S.salv)S.salv[k]+=3;got.push(R)}
  S.rankSeen=r;save();
- setTimeout(()=>{sfx('lvl');dlg(`<h2 style="font-size:28px">Promotion!</h2><p style="font-size:18px">Dr. Quasar pins a shiny new badge on your flight suit. You are now a <b style="color:var(--gold)">${RANKS[r].n}</b>.</p>
+ const show=()=>{if(document.querySelector('.dlg')){setTimeout(show,800);return}sfx('lvl');dlg(`<h2 style="font-size:28px">Promotion!</h2><p style="font-size:18px">Dr. Quasar pins a shiny new badge on your flight suit. You are now a <b style="color:var(--gold)">${RANKS[r].n}</b>.</p>
   ${got.map(R=>`<div class="card" style="margin-top:10px;background:var(--panel2)"><h3>${R.n}</h3><p>${R.u}</p><p class="muted">Reward: 3 of every salvage and ${R.gt}.</p></div>`).join('')}
-  <button class="btn red" data-act="closedlg" style="margin-top:14px">Splendid!</button>`,'Promotion')},700);
+  <button class="btn red" data-act="closedlg" style="margin-top:14px">Splendid!</button>`,'Promotion')};setTimeout(show,700);
 }
 /* missions */
 function newMission(){
@@ -1306,7 +1408,7 @@ function newMission(){
  const k=pick(kinds);let m={k,n:1};
  if(k==='catch')m={k,t,n:rint(1,2)};
  if(k==='biome')m={k,b:pick(L).b,n:2};
- if(k==='defeat')m={k,pl:S.planets.indexOf(pick(L)),n:3};
+ if(k==='defeat'){const q=pick(L);m={k,pl:S.planets.indexOf(q),pn:q.n,reg:S.region,n:3}}
  if(k==='new')m={k,n:2};
  if(k==='level'){const best=Math.max(0,...[...S.team,...S.vault].filter(x=>CRM[x.id].t===t).map(x=>x.lvl));m={k,t,lv:Math.max(8,best+3),n:1}}
  if(k==='craft')m={k,n:3};
@@ -1318,7 +1420,7 @@ function newMission(){
 function fillMissions(){if(S.daily||myRank()<1)return;let ch=0;while(S.missions.length<3){S.missions.push(newMission());ch=1}if(ch)save()}
 const pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 function mText(m){return{
- catch:m.n>1?`Catch ${m.n} ${m.t} creatures.`:`Catch ${m.t==='Atomic'?'an':'a'} ${m.t} creature.`,biome:`Catch ${m.n} creatures on any ${BIO[m.b]?.n} planet.`,defeat:`Defeat ${m.n} wild creatures on ${esc(S.planets[m.pl]?.n)}.`,
+ catch:m.n>1?`Catch ${m.n} ${m.t} creatures.`:`Catch ${m.t==='Atomic'?'an':'a'} ${m.t} creature.`,biome:`Catch ${m.n} creatures on any ${BIO[m.b]?.n} planet.`,defeat:`Defeat ${m.n} wild creatures on ${esc(m.pn||S.planets[m.pl]?.n)}.`,
  event:'Catch a creature during a meteor shower or an eclipse.',new:`Encounter ${m.n} species that aren\u2019t in your catalog yet.`,
  level:`Have a ${m.t} creature of level ${m.lv} or higher in your team.`,craft:`Craft ${m.n} items in the ship lab.`,search:`Search for salvage ${m.n} times on any ${BIO[m.b]?.n} planet.`}[m.k]}
 const mDone=m=>m.k==='level'?S.team.some(x=>CRM[x.id].t===m.t&&x.lvl>=m.lv):m.p>=m.n;
@@ -1327,7 +1429,7 @@ function rwText(rw){return[...Object.entries(rw.sv).map(([k,v])=>`${v} ${SALV[k]
 function mHook(k,x={}){
  if(!S.missions.length)return;let done=0;
  for(const m of S.missions){if(m.k!==k||mDone(m))continue;let ok=true;
-  if(k==='catch')ok=x.t===m.t;if(k==='biome'||k==='search')ok=x.b===m.b;if(k==='defeat')ok=S.loc===m.pl;if(k==='new'){m.ids=m.ids||[];ok=!m.ids.includes(x.id);if(ok)m.ids.push(x.id)}
+  if(k==='catch')ok=x.t===m.t;if(k==='biome'||k==='search')ok=x.b===m.b;if(k==='defeat')ok=S.loc===m.pl&&S.region===(m.reg||0);if(k==='new'){m.ids=m.ids||[];ok=!m.ids.includes(x.id);if(ok)m.ids.push(x.id)}
   if(ok){m.p++;if(mDone(m))done++}}
  if(k==='catch'&&x.ev)mHook('event');if(k==='catch')mHook('biome',x);
  if(done)setTimeout(()=>toast('Mission complete! Claim your reward at the Outpost.'),1200);
@@ -1350,7 +1452,7 @@ function vSplice(){
  const full=S.eggs.length>=3,can=A&&D&&SP.mv&&!full&&hasCost(SPLICE);
  app.innerHTML=`<div class="section-h"><h2>Gene splicer</h2><button class="btn ghost" data-act="go" data-v="here">Back to the Outpost</button></div>
  <div class="speech"><b>Dr. Vela Quasar</b>Choose a creature to set the egg\u2019s species, then a donor to lend it one move it could never learn on its own. Eggs hatch at level 5 after three warp jumps, and spliced eggs are far more likely to be colour variants. Neither parent is harmed, I promise.</div>
- ${S.eggs.length?`<div class="section-h" style="margin-top:22px"><h3>Incubating (${S.eggs.length} of 3)</h3></div><div class="eggs">${S.eggs.map(e=>`<div class="card egg"><div style="width:70px">${eggSvg(CRM[e.id].t)}</div><div><b>${CRM[e.id].n} egg</b><p class="muted" style="font-size:14px">Knows ${MV[e.mv].n} \u00b7 hatches in ${pl(e.steps,'jump')}</p></div></div>`).join('')}</div>`:''}
+ ${S.eggs.length?`<div class="section-h" style="margin-top:22px"><h3>Incubating (${S.eggs.length} of 3)</h3></div><div class="eggs">${S.eggs.map(e=>`<div class="card egg"><div style="width:70px">${eggSvg(CRM[e.id].t)}</div><div><b>${CRM[e.id].n} egg</b><p class="muted" style="font-size:14px">${e.mv?'Knows '+MV[e.mv].n:'A gift from a friend'} \u00b7 hatches in ${pl(e.steps,'jump')}</p></div></div>`).join('')}</div>`:''}
  <h3 style="margin-top:22px">1. Species parent</h3><div class="pickgrid">${all.map(m=>pickBtn(m,'a',SP.a===m.u)).join('')}</div>
  <h3 style="margin-top:22px">2. Move donor</h3>${A?`<div class="pickgrid">${all.filter(m=>m!==A).map(m=>pickBtn(m,'b',SP.b===m.u)).join('')||'<p class="muted">You need a second creature to act as donor.</p>'}</div>`:'<p class="muted">Pick a species parent first.</p>'}
  <h3 style="margin-top:22px">3. Move to pass on</h3>${A&&D?(moves.length?`<div class="row">${moves.map(k=>`<button class="btn ${SP.mv===k?'':'ghost'} mv" style="border-left-color:${TYPES[MV[k].t].c}" data-act="sp" data-v="m|${k}" aria-pressed="${SP.mv===k}">${MV[k].n}<small>${MV[k].t} \u00b7 ${MV[k].p?'Power '+MV[k].p:'Status'}</small></button>`).join('')}</div>`:`<p class="muted">${mn(D)} knows nothing that ${CRM[A.id].n} can\u2019t already learn. Try another donor.</p>`):'<p class="muted">Pick both parents first.</p>'}
@@ -1400,7 +1502,13 @@ const ACH=[
  ['photo','Say cheese!','Take a photo in photo mode.',()=>S.st.photos>=1],
  ['daily','Daily devotee','Finish a daily challenge.',()=>S.st.dailies>=1],
  ['daily20','High scorer','Score 20 or more in a daily challenge.',()=>Object.values(S.dailyLog).some(x=>x.sc>=20)],
- ['globe','Globetrotter','Land on all ten kinds of world.',()=>Object.keys(BIO).every(b=>S.st.bio[b])]
+ ['globe','Globetrotter','Land on all ten kinds of world in the inner galaxy.',()=>Object.keys(BIO).filter(b=>!BIO[b].r).every(b=>S.st.bio[b])],
+ ['shop','Retail therapy','Buy something at the market.',()=>(S.st.bought||0)>=1],
+ ['rich','Big spender','Earn 5,000 credits in total.',()=>(S.st.earned||0)>=5000],
+ ['branch','Fork in the road','Evolve a creature down a branching path.',()=>(S.st.branch||0)>=1],
+ ['front','Frontier zoologist','Take the shuttle to the Frontier Arm.',()=>!!S.st.front],
+ ['front4','Arm explorer','Land on all four kinds of frontier world.',()=>R1B.every(b=>S.st.bio[b])],
+ ['gang','Gang buster','Defeat all three Frontier rivals.',()=>RORDER2.every(k=>S.rivals[k]&&S.rivals[k].beat)]
 ];
 const achQ=[];let achT=0;
 function achCheck(){if(!S||S.daily||!S.team||!S.team.length)return;const q=S.achQuiet;delete S.achQuiet;for(const [k,n,,f] of ACH)if(!S.ach[k]){let ok=false;try{ok=f()}catch(e){}if(ok){S.ach[k]=Date.now();if(!q)achQ.push(n)}}if(achQ.length&&!achT)achT=setTimeout(achNext,1500)}
@@ -1434,7 +1542,7 @@ const pub=m=>{const o={id:m.id,lvl:m.lvl};if(m.mut)o.mut=1;if(m.shiny)o.shiny=1;
 const csOf=d=>String(d&&d.cs||'').replace(/[<>&"'`]/g,'').trim().slice(0,24)||'Unknown zoologist';
 const live=m=>{const c=clean(m),x={u:uid(),...c,xp:0,hp:0};delete x.imp;x.hp=stats(x).hp;return x};
 function callsign(){if(!(MAINS||S).online.cs){const A=['Captain','Doctor','Professor','Ranger','Agent','Cadet','Navigator'],N=['Nova','Zed','Quark','Comet','Vega','Orbit','Pulsar','Nebula','Flux','Rocket'];(MAINS||S).online.cs=A[rint(0,A.length-1)]+' '+N[rint(0,N.length-1)]+' '+rint(10,99)}return (MAINS||S).online.cs}
-function unequip(m){if(m.imp){S.implants[m.imp]=(S.implants[m.imp]||0)+1;delete m.imp}}
+function unequip(m){if(m.imp){S.implants[m.imp]=(S.implants[m.imp]||0)+1;delete m.imp}if(m.held){S.held[m.held]=(S.held[m.held]||0)+1;delete m.held}}
 function receive(m,by){(S.team.length<6?S.team:S.vault).push(m);if(!S.caught[m.id]){S.caught[m.id]=1;S.seen[m.id]=1;noteFirst(m.id,{how:'trade',by})}if(m.shiny)S.shinylog[m.id]=1;if(m.mut)S.mutlog[m.id]=1;S.st.trades++;grant()}
 async function netLoad(){
  if(!NET.db||NET.busy)return;NET.busy=true;
@@ -1510,16 +1618,158 @@ function offerDlg(lu){
   ${ok.length?`<div class="pickgrid">${ok.map(m=>`<button class="pick" data-act="dooffer" data-v="${esc(lu)}|${m.u}">${svgM(m)}<span>${mn(m)}</span><small>Lv ${m.lvl}</small></button>`).join('')}</div>`:'<p class="muted">You don\u2019t have a matching specimen to spare.</p>'}`,'Make an offer');
 }
 
+/* ---------- credits, market & held items ---------- */
+const cr=n=>`${Math.floor(n).toLocaleString('en-US')}\u00a2`;
+const HELD={
+ berry:{n:'Moon Berry',p:60,once:1,d:'Single use. Restores half its health when it drops below a third.'},
+ charm:{n:'Focus Charm',p:80,once:1,d:'Single use. Shakes off the first stun.'},
+ pill:{n:'Rad Pill',p:50,once:1,d:'Single use. Cures irradiation the moment it happens.'},
+ cell:{n:'Power Cell',p:110,once:1,d:'Single use. Its next damaging move hits 1.5\u00d7 as hard.'},
+ band:{n:'Survival Band',p:160,once:1,d:'Single use. Survives a knockout blow with 1 HP.'},
+ muscle:{n:'Muscle Band',p:320,d:'Attack +10% while held.'},
+ shell:{n:'Shell Plate',p:320,d:'Defense +10% while held.'},
+ fins:{n:'Jet Fins',p:320,d:'Speed +10% while held.'},
+ scope:{n:'Scope Lens',p:300,d:'Adds a 10% chance of a critical hit (1.5\u00d7 damage).'},
+ clover:{n:'Lucky Clover',p:300,d:'The holder earns 50% more XP.'},
+ coin:{n:'Finder\u2019s Coin',p:300,d:'Battles won with the holder in front pay 50% more credits.'},
+ gear:{n:'Gear Core',p:500,cat:1,d:'Catalyst. A certain robot evolves differently while holding it.'},
+ shard:{n:'Void Shard',p:500,cat:1,d:'Catalyst. A certain psychic evolves differently while holding it.'}
+};
+const SUPPLY={gel:40,charge:90,spark:120,serum:400};
+const SV_BUY=20,SV_SELL=6;
+let shopTab='held';
+function earn(n){n=Math.max(0,Math.round(n));S.cr=(S.cr||0)+n;S.st.earned=(S.st.earned||0)+n;return n}
+function vShop(){
+ const tabs=[['held','Held items'],['sup','Supplies'],['salv','Salvage'],['gift','Gift eggs']];
+ let body='';
+ if(shopTab==='held')body=`<p class="muted" style="margin:10px 0">Give one item to each creature from the Team screen. Single-use items trigger by themselves in battle, then they\u2019re gone.</p><div class="recipes shopgrid">${Object.entries(HELD).map(([k,h])=>`<div class="card recipe"><div><h3>${h.n}${S.held[k]?` <span class="muted" style="font:600 14px Barlow">\u00b7 ${S.held[k]} in bag</span>`:''}</h3><p>${h.d}</p><p style="font-weight:800;color:var(--gold)">${cr(h.p)}</p></div><button class="btn" data-act="buy" data-v="h|${k}" ${S.cr>=h.p?'':'disabled'}>Buy</button></div>`).join('')}</div>`;
+ if(shopTab==='sup')body=`<p class="muted" style="margin:10px 0">The same supplies the ship lab crafts, for people in a hurry.</p><div class="recipes shopgrid">${Object.entries(SUPPLY).map(([k,p])=>{const r=RECIPES.find(x=>x.id===k);return `<div class="card recipe"><div><h3>${ITEMN[k]} <span class="muted" style="font:600 14px Barlow">\u00b7 ${S.items[k]} in hold</span></h3><p>${r?r.d:''}</p><p style="font-weight:800;color:var(--gold)">${cr(p)}</p></div><button class="btn" data-act="buy" data-v="s|${k}" ${S.cr>=p?'':'disabled'}>Buy</button></div>`}).join('')}</div>`;
+ if(shopTab==='salv')body=`<p class="muted" style="margin:10px 0">Buy salvage for ${cr(SV_BUY)} each, or sell it for ${cr(SV_SELL)}.</p><div class="recipes shopgrid">${Object.entries(SALV).map(([k,s])=>`<div class="card recipe"><div><h3><i class="dot" style="background:${s.c}"></i> ${s.n}</h3><p class="muted">${S.salv[k]} in hold</p></div><div class="row" style="gap:6px"><button class="btn ghost" data-act="sellsv" data-v="${k}" ${S.salv[k]?'':'disabled'}>Sell 1</button><button class="btn" data-act="buysv" data-v="${k}" ${S.cr>=SV_BUY?'':'disabled'}>Buy 1</button></div></div>`).join('')}</div>`;
+ if(shopTab==='gift'){const ok=CR.filter(c=>S.caught[c.id]&&c.r!=='legendary');body=`<p style="margin:10px 0">Send a friend an egg of a species you\u2019ve cataloged. You get a gift code to give them, and they type it into their comms terminal at the Outpost. The egg hatches after 3 warp jumps.</p>
+  <div class="row"><label for="giftsp" style="font-weight:700">Species</label><select id="giftsp">${ok.map(c=>`<option value="${c.id}">${c.n}</option>`).join('')}</select><button class="btn red" data-act="giftbuy" ${S.cr>=300&&ok.length?'':'disabled'}>Make a gift code<small>${cr(300)}</small></button></div>
+  ${(S.myCodes||[]).length?`<h3 style="margin-top:18px">Codes you\u2019ve made</h3><ul class="codes">${S.myCodes.slice(-8).reverse().map(x=>`<li><code>${x.c}</code> ${CRM[x.id]?CRM[x.id].n:''} egg</li>`).join('')}</ul>`:''}`}
+ app.innerHTML=`<div class="section-h"><h2>${S.region?'Frontier trading post':'Outpost market'}</h2><span class="credits">${cr(S.cr)}</span></div>
+ <div class="speech" style="margin:10px 0 16px"><b>Mo Zibbo, shopkeeper</b>${S.region?'Prices are the same out here. I fly the stock in myself, and my ship is mostly tape.':'Credits, zoologist! The Museum pays for every win and every capture. Spend them here, I won\u2019t tell the accountants.'}</div>
+ <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${shopTab===k}" data-act="stab" data-v="${k}">${l}</button>`).join('')}</div>${body}
+ <p style="margin-top:20px"><button class="btn ghost" data-act="go" data-v="here">Back to the ${S.region?'station':'Outpost'}</button></p>`;
+}
+function heldDlg(u){
+ const m=findMon(u);if(!m)return;document.querySelectorAll('.dlg').forEach(x=>x.remove());
+ const opts=Object.entries(HELD).filter(([k])=>S.held[k]>0);
+ dlg(`<div class="row" style="justify-content:space-between"><h2 style="font-size:26px">Give an item</h2><button class="icon-btn" data-act="closedlg" aria-label="Close">\u2715</button></div>
+  <p>Each creature can hold one item. Giving a new one puts the old one back in your bag.</p>
+  <p><b>${mn(m)}</b> is holding: ${m.held?HELD[m.held].n:'nothing'}</p>
+  <div class="recipes">${opts.map(([k,h])=>`<div class="card recipe"><div><h3>${h.n}</h3><p>${h.d}</p><p class="muted">${S.held[k]} in your bag</p></div><button class="btn" data-act="give" data-v="${m.u}|${k}">Give</button></div>`).join('')||'<p class="muted">Your bag is empty. Buy items at the market.</p>'}
+  ${m.held?`<button class="btn ghost" data-act="give" data-v="${m.u}|">Take back the ${HELD[m.held].n}</button>`:''}`,'Give an item');
+}
+async function useUp(m,side,msg){delete m.held;huds();await say(msg,900)}
+async function berry(m,side){if(m.held==='berry'&&m.hp>0){const mx=stats(m).hp;if(m.hp<=mx/3){m.hp=Math.min(mx,m.hp+Math.ceil(mx/2));sfx('heal');await useUp(m,side,`${nm(side)} ate its Moon Berry and recovered!`)}}}
+async function charmed(m,side){if(m.held==='charm'){await useUp(m,side,`${nm(side)}\u2019s Focus Charm stops the stun!`);return true}return false}
+async function pill(m,side){if(m.held==='pill'&&B.st[side].rad){B.st[side].rad=0;await useUp(m,side,`${nm(side)} swallows its Rad Pill. Radiation cured!`)}}
+
+/* ---------- branching evolution ---------- */
+const EVB={isotopus:[['magmapus',20,{b:'lava'}]],twinklet:[['eclipsar',18,{ev:'eclipse'}]],boltbot:[['chronobot',18,{it:'gear'}]],gasbag:[['smogmaw',20,{b:'toxic'}]],peeper:[['nullseer',18,{it:'shard'}]],ringling:[['cometeer',20,{ev:'meteor'}]]};
+for(const [a,l] of Object.entries(EVB))for(const [b] of l)EVOF[b]=a;
+const condTxt=c=>c.b?`on ${/^[aeiou]/i.test(BIO[c.b].n)?'an':'a'} ${BIO[c.b].n.toLowerCase()}`:c.ev?`during ${c.ev==='eclipse'?'an eclipse':'a meteor shower'}`:c.it?`while holding a ${HELD[c.it].n}`:'';
+function condOk(m,c){const p=S.loc==='station'?null:S.planets[S.loc];if(c.b)return!!p&&p.b===c.b;if(c.ev)return!!p&&p.ev===c.ev;if(c.it)return m.held===c.it;return true}
+function evoOpts(m){const o=[];if(EVO[m.id])o.push({to:EVO[m.id][0],lv:EVO[m.id][1],c:{}});for(const [to,lv,c] of EVB[m.id]||[])o.push({to,lv,c});return o.map(x=>({...x,ok:m.lvl>=x.lv&&condOk(m,x.c)}))}
+const evoLv=id=>EVO[EVOF[id]]&&EVO[EVOF[id]][0]===id?EVO[EVOF[id]][1]:((EVB[EVOF[id]]||[]).find(x=>x[0]===id)||[])[1];
+const evoCond=id=>((EVB[EVOF[id]]||[]).find(x=>x[0]===id)||[])[2];
+const seenN=id=>S.seen[id]?CRM[id].n:'???';
+const pathN=o=>S.seen[o.to]?CRM[o.to].n:o.c.b?`??? (${BIO[o.c.b].n.toLowerCase()} form)`:o.c.ev?`??? (${o.c.ev==='eclipse'?'eclipse':'meteor'} form)`:o.c.it?`??? (${HELD[o.c.it].n} form)`:'???';
+
+/* ---------- second region: the Frontier Arm ---------- */
+const R1B=['aurora','coral','ruins','flare'];
+const frontierOpen=()=>!!(S.frontier||S.rivals.collector.beat);
+function frontierGen(){
+ const pl=genGalaxy(S.seed+777,1),HR=rng(S.seed+778);pl.forEach((p,i)=>{p.hz=i&&HR()<.6?HZK[Math.floor(HR()*HZK.length)]:null});
+ for(const k of RORDER2)S.rivals[k]=S.rivals[k]||{pl:Math.min(RIV[k].slot,pl.length-1),beat:0};
+ return pl;
+}
+function swapRegion(){
+ if(!S.alt)S.alt={planets:frontierGen()};
+ const o={planets:S.planets};S.planets=S.alt.planets;S.alt=o;S.region=S.region?0:1;S.loc='station';selPl=null;S.searched=0;
+ if(S.region)S.st.front=1;
+}
+function vFrontier(){
+ const hurt=S.team.some(m=>m.hp<stats(m).hp),gang=RORDER2.filter(k=>S.rivals[k].beat).length;
+ const line=gang===3?'You\u2019ve beaten the whole Frontier gang. The Arm is safe for science! The wild creatures out here keep getting tougher, though.':gang?`${gang} of 3 Frontier rivals beaten. Keep going, the last one is the strangest.`:'Welcome to the Frontier Arm, rookie! The creatures out here are bigger, older and a lot less friendly. A gang of collectors has moved in too. Mind your step and buy some berries.';
+ app.innerHTML=`<div class="grid2" style="align-items:center">
+  <div>${stationArt()}</div>
+  <div><h2>Frontier Station</h2>
+   <div class="speech" style="margin:14px 0"><b>Dr. Vela Quasar (by radio)</b>${line}</div>
+   <div class="actions" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    <button class="btn teal" data-act="heal" ${hurt?'':'disabled'}>Repair bay<small>${hurt?'Heal your whole team':'Team is fully healed'}</small></button>
+    <button class="btn" data-act="go" data-v="map">Star map<small>The Frontier Arm</small></button>
+    <button class="btn ghost" data-act="go" data-v="shop">Trading post<small>${cr(S.cr)} to spend</small></button>
+    <button class="btn ghost" data-act="region">Shuttle home<small>Back to the Museum Outpost</small></button>
+   </div></div></div>
+ <div class="section-h" style="margin-top:30px"><h2>Mission board</h2><span class="muted">${S.st.missions} completed</span></div>
+ ${missionsHtml()}
+ <div class="section-h" style="margin-top:30px"><h2>The Frontier gang</h2><span class="muted">Beat each one to win their prize specimen. They hold battle items, too.</span></div>
+ <div class="rivals">${RORDER2.map(k=>{const Rv=RIV[k],st=S.rivals[k],un=rUnlocked(k);return `<div class="card rv"><div class="rp">${svgRival(k,!un)}</div><h3>${un?Rv.n:'???'}</h3><p class="muted" style="font-size:14px">${un?Rv.title:'Defeat the other two first'}</p>
+  ${un?`<p style="font-size:14px;font-weight:700">${st.beat?`Defeated ${st.beat}\u00d7 \u00b7 `:''}At ${esc(S.planets[st.pl].n)} (Lv ${S.planets[st.pl].lvl})</p><button class="btn ghost" data-act="findriv" data-v="${k}" style="min-height:44px;padding:6px 10px;font-size:14px">Show on map</button>`:''}</div>`}).join('')}</div>
+ ${codesCard()}`;
+}
+function frontierCard(){
+ if(frontierOpen())return `<div class="card dailycard"><div><p class="muted" style="font-weight:700">Second region</p><h3>The Frontier Arm</h3><p>A wild spiral arm with four new kinds of world, a dozen unknown species and a gang of rival collectors. Creatures there are level 22 to 40.</p></div><div class="row"><button class="btn red" data-act="region">Take the shuttle<small>${S.alt?'Back to Frontier Station':'First trip'}</small></button></div></div>`;
+ return `<div class="card dailycard"><div><p class="muted" style="font-weight:700">Second region</p><h3>The Frontier Arm \u00b7 locked</h3><p>Rumours speak of a wild spiral arm beyond the galaxy\u2019s edge. Defeat The Collector and the Museum will open a shuttle route there.</p></div></div>`;
+}
+
+/* ---------- comms terminal & gift codes ---------- */
+const GIFTS={
+ WELCOME:{d:'250\u00a2 and 2 Med Gels',f:()=>{earn(250);S.items.gel+=2}},
+ MOONBERRY:{d:'3 Moon Berries',f:()=>{S.held.berry=(S.held.berry||0)+3}},
+ ASTOUNDING:{d:'a Lucky Clover and 300\u00a2',f:()=>{S.held.clover=(S.held.clover||0)+1;earn(300)}},
+ STARGAZER:{d:'a Scope Lens',f:()=>{S.held.scope=(S.held.scope||0)+1}},
+ MUSEUM:{d:'a Mutagen Serum',f:()=>{S.items.serum++}},
+ SALVAGE:{d:'5 of every salvage',f:()=>{for(const k in S.salv)S.salv[k]+=5}},
+ FRONTIERKIT:{d:'a Survival Band, a Power Cell and a Rad Pill',f:()=>{for(const k of ['band','cell','pill'])S.held[k]=(S.held[k]||0)+1}}
+};
+const CHEATS={
+ RICHES:{d:'10,000\u00a2 and 30 of every salvage',f:()=>{S.cr+=10000;for(const k in S.salv)S.salv[k]+=30}},
+ CATALOGALL:{d:'every species added to the catalog',f:()=>{for(const c of CR){S.seen[c.id]=1;if(!S.caught[c.id]){S.caught[c.id]=1;noteFirst(c.id,{how:'cheat'})}}grant()}},
+ LEVELUP:{d:'+10 levels for your team',f:()=>{for(const m of S.team){m.lvl=Math.min(50,m.lvl+10);m.xp=0;m.hp=stats(m).hp;if(evoOpts(m).some(o=>o.ok))m.evoAsk=1}}},
+ MAXSHIP:{d:'every ship upgrade and a Mk III ray',f:()=>{S.ship={warp:3,scan:3,hull:3,cargo:3};S.ray=3}},
+ FRONTIER:{d:'the Frontier Arm unlocked',f:()=>{S.frontier=1}},
+ EVOLVENOW:{d:'your team raised to evolution level, plus both catalysts',f:()=>{S.held.gear=(S.held.gear||0)+1;S.held.shard=(S.held.shard||0)+1;for(const m of S.team){const o=evoOpts(m);if(o.length){m.lvl=Math.max(m.lvl,...o.map(x=>x.lv));m.hp=stats(m).hp;if(evoOpts(m).some(x=>x.ok))m.evoAsk=1}}}},
+ HEALALL:{d:'a healed team and 10 of every supply',f:()=>{for(const m of S.team)m.hp=stats(m).hp;for(const k in S.items)S.items[k]+=10}},
+ ALLITEMS:{d:'5 of every held item',f:()=>{for(const k in HELD)S.held[k]=(S.held[k]||0)+5}},
+ SHINYRAY:{d:'the next 5 wild creatures are colour variants',f:()=>{S.cheatShiny=5}},
+ STORMY:{d:'cosmic weather on every planet',f:()=>{S.planets.forEach((p,i)=>p.ev=i%2?'meteor':'eclipse')}},
+ BEATRIVALS:{d:'every rival marked as beaten',f:()=>{for(const k of [...RORDER,...RORDER2])if(S.rivals[k])S.rivals[k].beat=Math.max(1,S.rivals[k].beat)}}
+};
+const giftHash=(id,r)=>(hashStr('egg|'+id+'|'+r)%1679616).toString(36).toUpperCase().padStart(4,'0');
+function makeGift(id){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=A[rint(0,A.length-1)];return `EGG-${r}-${giftHash(id,r)}`}
+function redeem(raw){
+ const c=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return;
+ S.codes=S.codes||{};
+ if(S.daily)return toast('Codes can\u2019t be used during a daily challenge.');
+ if(CHEATS[c]||c.startsWith('SUMMON')){
+  if(c.startsWith('SUMMON')){const id=c.slice(6).toLowerCase();if(!CRM[id])return codeMsg('No species by that name. Try SUMMON followed by a name, like SUMMONGLOOP.');const m=mk(id,30);(S.team.length<6?S.team:S.vault).push(m);S.seen[id]=1;if(!S.caught[id]){S.caught[id]=1;noteFirst(id,{how:'cheat'})}grant();S.cheated=1;save();return codeMsg(`Testing code accepted: a level 30 ${CRM[id].n} joins you.`,1)}
+  CHEATS[c].f();S.cheated=1;save();return codeMsg(`Testing code accepted: ${CHEATS[c].d}.`,1);
+ }
+ if(GIFTS[c]){if(S.codes[c])return codeMsg('You\u2019ve already redeemed that code.');S.codes[c]=1;GIFTS[c].f();save();return codeMsg(`Gift code redeemed: ${GIFTS[c].d}!`,1)}
+ const g=c.match(/^EGG([A-Z0-9]{4})([A-Z0-9]{4})$/);
+ if(g){const key='EGG-'+g[1]+'-'+g[2];if((S.myCodes||[]).some(x=>x.c===key))return codeMsg('That\u2019s your own gift code. Send it to a friend!');if(S.codes[key])return codeMsg('That egg has already been collected.');
+  const sp=CR.find(x=>giftHash(x.id,g[1])===g[2]);if(!sp)return codeMsg('That gift code doesn\u2019t look right. Check it for typos.');
+  S.codes[key]=1;S.eggs.push({id:sp.id,mv:null,steps:3,gift:1});save();return codeMsg('A gift egg is on its way to your incubator! It hatches after 3 warp jumps.',1)}
+ codeMsg('Unknown code. Check it for typos.');
+}
+function codeMsg(t,ok){sfx(ok?'caught':'fail');if(ok&&view==='here')go('here');const el=$('#codemsg');if(el){el.textContent=t;el.className=ok?'ok':'bad'}else toast(t)}
+function codesCard(){return `<div class="card comms" style="margin-top:26px"><h3>Comms terminal</h3><p class="muted">Got a gift code from a friend or the Museum? Type it in here.</p>
+ <form class="row" style="margin-top:8px" data-form="code"><label for="code" class="sr">Gift code</label><input id="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Enter a code" style="flex:1;min-width:160px;text-transform:uppercase"><button class="btn red" type="submit">Redeem</button></form><p id="codemsg" role="status" aria-live="polite"></p></div>`}
+
 /* ---------- evolution ---------- */
-const evoReady=m=>EVO[m.id]&&m.lvl>=EVO[m.id][1];
-function evoNext(n=0){if(B||!S)return;if(document.querySelector('.dlg')){if(n<20)setTimeout(()=>evoNext(n+1),1500);return}const m=S.team.find(x=>x.evoAsk&&evoReady(x));if(!m)return;const to=EVO[m.id][0];
- sfx('lvl');dlg(`<div style="text-align:center"><h2 style="font-size:28px">Something is happening!</h2><div class="mutbox">${svgM(m)}</div><p style="font-size:18px">Your <b>${mn(m)}</b> is ready to evolve into ${S.seen[to]?'<b>'+CRM[to].n+'</b>':'something new'}.</p>
-  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn red" data-act="evolve" data-v="${m.u}">Evolve!</button><button class="btn ghost" data-act="evolater" data-v="${m.u}">Not now</button></div><p class="muted" style="font-size:14px;margin-top:8px">You can also evolve it later from the Team screen.</p></div>`,'Evolution')}
-function evolveDlg(u){
- const m=findMon(u);document.querySelector('.dlg')?.remove();if(!m||!evoReady(m))return;
- const to=EVO[m.id][0],old=mn(m),b=stats(m).hp;delete m.evoAsk;
+const evoReady=m=>evoOpts(m).some(o=>o.ok);
+function evoNext(n=0){if(B||!S)return;if(document.querySelector('.dlg')){if(n<20)setTimeout(()=>evoNext(n+1),1500);return}const m=S.team.find(x=>x.evoAsk&&evoReady(x));if(!m)return;const ops=evoOpts(m).filter(o=>o.ok);
+ sfx('lvl');dlg(`<div style="text-align:center"><h2 style="font-size:28px">Something is happening!</h2><div class="mutbox">${svgM(m)}</div><p style="font-size:18px">Your <b>${mn(m)}</b> is ready to evolve${ops.length>1?'. It could go two ways!':' into '+(S.seen[ops[0].to]?'<b>'+CRM[ops[0].to].n+'</b>':'something new')+'.'}</p>
+  <div class="row" style="justify-content:center;margin-top:12px">${ops.map(o=>`<button class="btn red" data-act="evolve" data-v="${m.u}|${o.to}">${ops.length>1?'Evolve into '+pathN(o):'Evolve!'}</button>`).join('')}<button class="btn ghost" data-act="evolater" data-v="${m.u}">Not now</button></div><p class="muted" style="font-size:14px;margin-top:8px">You can also evolve it later from the Team screen.</p></div>`,'Evolution')}
+function evolveDlg(u,to){
+ const m=findMon(u);document.querySelector('.dlg')?.remove();if(!m)return;const op=evoOpts(m).find(o=>o.ok&&(!to||o.to===to));if(!op)return;to=op.to;
+ const old=mn(m),b=stats(m).hp;delete m.evoAsk;if(op.c.it&&m.held===op.c.it)delete m.held;if(op.c.b||op.c.ev||op.c.it)S.st.branch=(S.st.branch||0)+1;
  const d=dlg(`<div style="text-align:center"><h2 style="font-size:28px">Evolution!</h2><div class="mutbox" id="evart">${svgM(m)}</div><p id="evtxt" style="font-size:18px;font-weight:700">${old} is evolving\u2026</p><div id="evbtn"></div></div>`,'Evolution');
- m.id=to;m.hp=Math.max(1,m.hp+stats(m).hp-b);const isNew=!S.caught[to];S.seen[to]=1;S.caught[to]=1;if(m.mut)S.mutlog[to]=1;if(m.shiny)S.shinylog[to]=1;noteFirst(to,{how:'evo',from:EVOF[to]});S.st.evos++;mHook('evo');
+ m.id=to;m.hp=Math.max(1,m.hp+stats(m).hp-b);const isNew=!S.caught[to];S.seen[to]=1;S.caught[to]=1;if(m.mut)S.mutlog[to]=1;if(m.shiny)S.shinylog[to]=1;noteFirst(to,{how:'evo',from:EVOF[to],why:op.c.b||op.c.ev||op.c.it?condTxt(op.c):''});S.st.evos++;mHook('evo');
  for(let i=0;i<10;i++)tone(300+i*70,.16,'triangle',.05,200,i*.12);
  const art=d.querySelector('#evart');art.classList.add('mutating');
  setTimeout(()=>{art.innerHTML=svgM(m);art.classList.remove('mutating');sfx('caught');
@@ -1737,11 +1987,11 @@ async function finishDaily(){
  if(!MAINS)return;const d=S,r=dScore(d);S=MAINS;MAINS=null;selPl=null;
  try{localStorage.removeItem(KEYD)}catch(e){}
  S.dailyLog[d.daily]={...r,t:Date.now()};S.st.dailies++;
- const sv=Math.max(2,r.sc),ks=Object.keys(SALV);for(let i=0;i<sv;i++)S.salv[ks[i%4]]++;const bonus=r.sc>=12?'serum':r.sc>=6?'spark':'gel';S.items[bonus]++;
+ const sv=Math.max(2,r.sc),ks=Object.keys(SALV);for(let i=0;i<sv;i++)S.salv[ks[i%4]]++;const bonus=r.sc>=12?'serum':r.sc>=6?'spark':'gel';S.items[bonus]++;const pay=earn(r.sc*15);
  const keep=Object.keys(S.dailyLog).sort().slice(-30);S.dailyLog=Object.fromEntries(keep.map(k=>[k,S.dailyLog[k]]));
  save();go('here');sfx('caught');
  dlg(`<div style="text-align:center"><h2 style="font-size:28px">Run complete!</h2><p style="font-size:20px;margin:8px 0">Score <b style="color:var(--gold);font-size:34px">${r.sc}</b></p><p>${r.n} species caught \u00b7 ${r.mu} mutated \u00b7 ${r.v} colour variant${r.v===1?'':'s'}</p>
-  <p class="muted" style="margin-top:8px">Reward sent to your expedition: ${sv} salvage and a ${ITEMN[bonus]}.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-act="dboard">See the leaderboard</button><button class="btn ghost" data-act="closedlg">Done</button></div></div>`,'Daily results');
+  <p class="muted" style="margin-top:8px">Reward sent to your expedition: ${sv} salvage, a ${ITEMN[bonus]} and ${cr(pay)}.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-act="dboard">See the leaderboard</button><button class="btn ghost" data-act="closedlg">Done</button></div></div>`,'Daily results');
  pushScore();
 }
 async function pushScore(){if(!NET.db||NET.ro)return;const days={};for(const k of Object.keys(S.dailyLog).sort().slice(-10))days[k]=S.dailyLog[k];try{await NET.db.doc('scores/'+NET.uid).set({cs:callsign(),days,at:Date.now()})}catch(e){if(e&&e.code==='invalid_argument')NET.ro=true}}
@@ -1759,7 +2009,7 @@ async function boardDlg(){
 /* ---------- actions ---------- */
 function travel(dest){
  const rk=$('#rk'),svg=$('#map');
- const done=()=>{S.loc=dest;S.jumps++;S.searched=0;weather();selPl=null;const h=hatchEggs();save();go('here');if(S.daily&&!dLeft()){toast('That was your last warp jump! Catch what you can here, then finish the run.');return}toast((dest==='station'?'Docked at the Museum Outpost.':`Arrived at ${S.planets[dest].n}.`)+h.map(m=>` An egg hatched: ${mn(m)}${m.shiny?', a colour variant!':'!'}`).join(''))};
+ const done=()=>{S.loc=dest;S.jumps++;S.searched=0;weather();selPl=null;const h=hatchEggs();save();go('here');if(S.daily&&!dLeft()){toast('That was your last warp jump! Catch what you can here, then finish the run.');return}toast((dest==='station'?(S.region?'Docked at Frontier Station.':'Docked at the Museum Outpost.'):`Arrived at ${S.planets[dest].n}.`)+h.map(m=>` An egg hatched: ${mn(m)}${m.shiny?', a colour variant!':'!'}`).join(''))};
  if(!rk||!svg||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
  const tall=svg.viewBox.baseVal.width<700,P=o=>tall?{x:o.y,y:o.x}:o;
  const a=S.loc==='station'?P({x:500,y:310}):P(S.planets[S.loc]),b=dest==='station'?P({x:500,y:310}):P(S.planets[dest]);
@@ -1800,13 +2050,13 @@ const ACT={
  heal:()=>{for(const m of S.team)m.hp=stats(m).hp;sfx('heal');save();vStation();toast('Your team is good as new.')},
  sel:v=>{selPl=v==='station'?'station':+v;sfx('click');vMap()},
  jump:v=>{const d=v==='station'?'station':+v;if(d!=='station'&&!reach(d))return;if(S.daily&&!dLeft())return;travel(d)},
- scan:()=>{const p=cur(),pool=natives(p).filter(c=>!c.cond||c.cond===p.ev);let tot=0;const w=pool.map(c=>{const x=RAR[c.r].w*(c.cond?3:1)*(c.r==='rare'||c.r==='legendary'?scanMul():1);tot+=x;return x});let r=Math.random()*tot,pick=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){pick=pool[i];break}}const w0=mk(pick.id,Math.max(2,p.lvl+rint(-2,p.lvl<=4?0:1)));if(Math.random()<(p.ev?.12:.04)){w0.mut=1;w0.hp=stats(w0).hp}if(Math.random()<scanMul()/150)w0.shiny=1;startBattle(w0)},
+ scan:()=>{const p=cur(),pool=natives(p).filter(c=>!c.cond||c.cond===p.ev);let tot=0;const w=pool.map(c=>{const x=RAR[c.r].w*(c.cond?3:1)*(c.r==='rare'||c.r==='legendary'?scanMul():1);tot+=x;return x});let r=Math.random()*tot,pick=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){pick=pool[i];break}}const w0=mk(pick.id,Math.max(2,p.lvl+rint(-2,p.lvl<=4?0:1)));if(Math.random()<(p.ev?.12:.04)){w0.mut=1;w0.hp=stats(w0).hp}if(Math.random()<scanMul()/150)w0.shiny=1;if(S.cheatShiny>0){S.cheatShiny--;w0.shiny=1}startBattle(w0)},
  search:()=>{const p=cur();if((S.searched||0)>=S.ship.cargo+2){toast('You\u2019ve picked this area clean. Travel somewhere else to search again.');return}S.searched=(S.searched||0)+1;S.st.searches++;mHook('search',{b:p.b});if(Math.random()<.3){toast('Something stirs in the undergrowth\u2026');setTimeout(()=>ACT.scan(),700);return}const k=BIO[p.b].sv,n=rint(1,3),x=Object.keys(SALV)[rint(0,3)];S.salv[k]+=n;let msg=`Found ${n} ${SALV[k].n.toLowerCase()}`;if(Math.random()<.3){S.salv[x]++;msg+=` and 1 ${SALV[x].n.toLowerCase()}`}sfx('win');save();vPlanet();toast(msg+'.')},
  entry:v=>{sfx('click');entryDlg(v)},
  closedlg:(v,el,e)=>{if(e.target===el||el.tagName==='BUTTON')el.closest('.dlg')?.remove()},
  ctab:v=>{catTab=v;sfx('click');vCatalog()},
  upg:k=>{const x=SHIP[k],l=slv(k);if(l>=3||myRank()<x.rank[l]||!hasCost(x.cost[l]))return;for(const[q,n]of Object.entries(x.cost[l]))S.salv[q]-=n;if(k==='ray')S.ray++;else S.ship[k]++;sfx('lvl');save();vLab();toast(`${x.n} upgraded to Mk ${MK[l+1]}!`)},
- claim:id=>{const m=S.missions.find(x=>x.id===id);if(!m||!mDone(m))return;for(const[k,n]of Object.entries(m.rw.sv))S.salv[k]+=n;if(m.rw.imp)S.implants[m.rw.imp]=(S.implants[m.rw.imp]||0)+1;else S.items[m.rw.it]++;S.missions.splice(S.missions.indexOf(m),1);S.st.missions++;fillMissions();sfx('caught');save();vStation();toast(`Reward claimed: ${rwText(m.rw)}.`)},
+ claim:id=>{const m=S.missions.find(x=>x.id===id);if(!m||!mDone(m))return;for(const[k,n]of Object.entries(m.rw.sv))S.salv[k]+=n;if(m.rw.imp)S.implants[m.rw.imp]=(S.implants[m.rw.imp]||0)+1;else S.items[m.rw.it]++;const pay=earn(60+myRank()*15);S.missions.splice(S.missions.indexOf(m),1);S.st.missions++;fillMissions();sfx('caught');save();go('here');toast(`Reward claimed: ${rwText(m.rw)} and ${cr(pay)}.`)},
  drop:id=>{const i=S.missions.findIndex(x=>x.id===id);if(i<0)return;S.missions.splice(i,1,newMission());sfx('click');save();vStation()},
  cs:()=>{const v=($('#cs').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,24);if(!v)return;S.online.cs=v;save();if(S.online.reg)pushTeam();if(S.online.list||Object.keys(S.online.offers||{}).length)pushTrade();toast('Callsign saved.')},
  reg:async()=>{S.online.reg=1;callsign();save();if(await pushTeam())toast('Your holo-team is registered!');if(view==='holo')vHolo()},
@@ -1840,7 +2090,16 @@ const ACT={
  swap:v=>turn({k:'switch',i:+v}),
  bitem:v=>turn({k:'item',it:v}),
  skip:()=>skip&&skip(),
- evolve:u=>evolveDlg(u),
+ evolve:v=>{const [u,to]=String(v).split('|');evolveDlg(u,to)},
+ helddlg:u=>heldDlg(u),
+ give:v=>{const [u,k]=v.split('|'),m=findMon(u);if(!m)return;if(k&&!(S.held[k]>0))return;if(m.held)S.held[m.held]=(S.held[m.held]||0)+1;const b=stats(m).hp;delete m.held;if(k){S.held[k]--;m.held=k}m.hp=Math.min(m.hp,stats(m).hp);document.querySelectorAll('.dlg').forEach(x=>x.remove());sfx('click');save();if(view==='team')vTeam();toast(k?`${mn(m)} is now holding a ${HELD[k].n}.`:'Item returned to your bag.')},
+ stab:v=>{shopTab=v;vShop()},
+ buy:v=>{const [t,k]=v.split('|'),p=t==='h'?HELD[k].p:SUPPLY[k];if(!p||S.cr<p)return;S.cr-=p;if(t==='h')S.held[k]=(S.held[k]||0)+1;else S.items[k]++;S.st.bought=(S.st.bought||0)+1;sfx('caught');save();vShop();toast(`Bought a ${t==='h'?HELD[k].n:ITEMN[k]}.`)},
+ buysv:k=>{if(S.cr<SV_BUY||!SALV[k])return;S.cr-=SV_BUY;S.salv[k]++;sfx('click');save();vShop()},
+ sellsv:k=>{if(!S.salv[k])return;S.salv[k]--;earn(SV_SELL);sfx('click');save();vShop()},
+ giftbuy:()=>{const id=$('#giftsp')&&$('#giftsp').value;if(!CRM[id]||S.cr<300)return;S.cr-=300;const c=makeGift(id);S.myCodes=S.myCodes||[];S.myCodes.push({c,id});save();vShop();sfx('caught');dlg(`<h2 style="font-size:26px">Gift code ready!</h2><p>Send this code to a friend. They type it into the comms terminal at their Outpost to get a ${CRM[id].n} egg.</p><p class="giftcode"><code>${c}</code></p><div class="row" style="margin-top:12px"><button class="btn red" data-act="copycode" data-v="${c}">Copy code</button><button class="btn ghost" data-act="closedlg">Done</button></div>`,'Gift code')},
+ copycode:v=>{try{navigator.clipboard.writeText(v).then(()=>toast('Code copied!'),()=>toast('Select the code to copy it.'))}catch(e){toast('Select the code to copy it.')}},
+ region:()=>{if(S.daily||!frontierOpen()||S.loc!=='station')return;const first=!S.alt;swapRegion();sfx('warp');save();go('here');toast(S.region?(first?'Welcome to the Frontier Arm!':'Back at Frontier Station.'):'Back at the Museum Outpost.')},
  evolater:u=>{const m=findMon(u);if(m)delete m.evoAsk;document.querySelector('.dlg')?.remove();save();evoNext()},
  evonext:()=>{document.querySelector('.dlg')?.remove();evoNext()},
  snext:()=>{if(!STQ)return;const ch=STORY[STQ.i];sfx('click');if(STQ.k<ch.sc.length-1){STQ.k++;storyPaint();return}const fresh=STQ.fresh;STQ=null;document.querySelector('.story')?.remove();if(fresh){const nx=STORY[S.story];if(view==='here')go('here');if(nx&&!document.querySelector('.story'))setTimeout(()=>toast('New objective: '+nx.obj),300)}},
@@ -1864,6 +2123,7 @@ document.addEventListener('click',e=>{
  if(el.disabled)return;
  const f=ACT[el.dataset.act];if(f)f(el.dataset.v,el,e);
 });
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form=code]');if(!f)return;e.preventDefault();const i=f.querySelector('input');redeem(i.value)});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(document.querySelector('.dlg')){[...document.querySelectorAll('.dlg')].pop().remove();return}if(B&&!B.busy&&B.mode!=='main'&&B.mode!=='force'){B.mode='main';acts()}return}
  if(!B||B.busy||document.querySelector('.dlg')||e.target.matches('input,textarea'))return;
